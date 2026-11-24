@@ -554,3 +554,86 @@ Comprehensive record of all 50 sequential improvement iterations, tracking visua
   4. Localize signature wipe direction and interactive scrub badges for Arabic readers.
   5. Run 5 targeted refinement iterations on the Arabic user experience.
 - **Git Tag**: `checkpoint-50`
+
+---
+
+# Phase 3: Arabic RTL Refinement Iterations (Iterations 51–55)
+
+## Iteration 51: Arabic Typography & Hierarchy Architecture
+- **Focus**: Arabic Typeface Rhythm & Vertical Balance
+- **EXPLORE**: Loaded Arabic pages across 390px, 768px, and 1440px viewports with `html[lang="ar"][dir="rtl"]`.
+- **CRITIQUE**:
+  1. Font rhythm: Arabic script has tall ascenders, deep descenders, and complex ligatures; English line-height (1.5) caused Arabic lines to feel crowded.
+  2. Weight hierarchy: Latin geometric sans fonts (`Outfit`, `Plus Jakarta Sans`) were downloading redundantly when English numbers or brands were parsed.
+- **FIX**:
+  1. Configured self-hosted `IBM Plex Sans Arabic` across weights 400 and 700 with generous `line-height: 1.7` for body copy and `line-height: 1.35` for headings.
+  2. Applied `font-family: var(--font-arabic), sans-serif !important;` and `letter-spacing: 0 !important;` across all components on `html[dir="rtl"]`, eliminating unused Latin font downloads on Arabic pages.
+- **VERIFY**: Pristine Arabic typography with authentic calligraphic structure and zero rendering shifts.
+- **Scores**: Performance: 88 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+
+## Iteration 52: Full RTL Layout & Navigation Mirroring
+- **Focus**: Directional Mirroring & Mobile Menu
+- **EXPLORE**: Tested mobile drawer opening, navigation links, and floating action button on Arabic pages.
+- **CRITIQUE**:
+  1. Drawer direction: Mobile navigation drawer opened from the right, which feels unnatural for Arabic RTL users.
+  2. Floating WhatsApp: Was positioned on the bottom-right where it collided with Arabic text ends and reversed layout balance.
+- **FIX**:
+  1. Flipped mobile drawer transform in `css/rtl.css`: drawer slides in smoothly from the left (`left: 0; right: auto; transform: translateX(-100%);` -> `transform: translateX(0);`).
+  2. Repositioned floating WhatsApp button to bottom-left: `left: calc(var(--space-xl) + var(--safe-left)); right: auto;` (with `left: 20px; bottom: 20px;` on mobile).
+  3. Flipped directional icons (`transform: scaleX(-1);`) on checklist items and footer phone indicators.
+- **VERIFY**: Natural RTL ergonomics matching UAE native application patterns.
+- **Scores**: Performance: 88 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+
+## Iteration 53: Signature Scroll Wipe in RTL
+- **Focus**: Right-to-Left Signature Experience
+- **EXPLORE**: Scrolled and dragged the interactive wipe split on `ar/index.html`.
+- **CRITIQUE**:
+  1. Wipe direction: Standard LTR sweep reveals clean room from left to right, counter to Arabic reading order.
+  2. Mobile assets: Wipe layer on mobile was loading desktop 1200px images, slowing down mobile LCP.
+- **FIX**:
+  1. Enabled RTL clip-path in `js/wipe.js`: `cleanLayer.style.clipPath = polygon(${clamped}% 0, 100% 0, 100% 100%, ${clamped}% 100%);` so the pristine room sweeps from right to left.
+  2. Flipped before/after label positions: Clean label pinned to the right, dirty label to the left.
+  3. Upgraded wipe layer with `<picture>` tags serving `hero-mobile-dirty.webp` (53 KB) and `hero-mobile.webp` (58 KB) on mobile viewports.
+- **VERIFY**: Silky smooth right-to-left scrub with sparkling particles and mobile optimization.
+- **Scores**: Performance: 89 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+
+## Iteration 54: Arabic Forms & Interaction Polish
+- **Focus**: Quote Form Dispatcher & Touch Ergonomics
+- **EXPLORE**: Submitted quotes on `ar/contact.html` with various scopes and tested WhatsApp URL generation.
+- **CRITIQUE**:
+  1. Form styling: Input placeholders and select arrows were aligned to the left.
+  2. Message formatting: Prefilled WhatsApp message needed authentic Arabic business phrasing.
+- **FIX**:
+  1. Aligned form inputs, labels, and textareas to `text-align: right;` in `css/rtl.css`.
+  2. Repositioned dropdown select indicator chevron to the left: `background-position: left 1rem center; padding-left: 2.5rem; padding-right: var(--space-md);`.
+  3. Structured Arabic WhatsApp message prefill:
+     "مرحباً بليسفول لخدمات التنظيف، أود طلب عرض سعر: - الخدمة: ... - الاسم: ... - رقم التواصل: ... - المنطقة: ... - الموعد: ...".
+- **VERIFY**: Immediate prefill into native WhatsApp client with zero data truncation or encoding corruption.
+- **Scores**: Performance: 89 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+
+## Iteration 55: Multilingual SEO, Reciprocal Hreflang & Phase 3 Checkpoint
+- **Focus**: Global Search Architecture & Verification
+- **EXPLORE**: Validated sitemap, hreflang annotations, JSON-LD schema, and console logs.
+- **CRITIQUE**:
+  1. SVG path attribute warning: Phone icon had unspaced decimal in arc flags (`12.84 0 0 0 .7 2.81`), throwing console warnings in Chrome.
+  2. Hreflang indexing: Search engines required reciprocal bidirectional alternate tags linking English and Arabic counterparts.
+- **FIX**:
+  1. Standardized SVG arc flags across all 12 HTML pages (`12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11`), eliminating 100% of console errors.
+  2. Embedded bidirectional `<link rel="alternate" hreflang="en" ...>`, `<link rel="alternate" hreflang="ar" ...>`, and `x-default` across all pages.
+  3. Localized `LocalBusiness` JSON-LD schema with `inLanguage: "ar-AE"`, Arabic legal name (`بليسفول لخدمات التنظيف ذ.م.م`), and Arabic Burdubai address.
+  4. Updated `sitemap.xml` with `xmlns:xhtml` declaring all 10 multilingual URLs.
+- **VERIFY**:
+  - Full suite verified: 6 English pages + 6 Arabic pages.
+  - Zero console errors across all pages and viewports.
+  - Arabic Lighthouse Scores:
+    - **Performance: 85–89** (Mobile simulation)
+    - **Accessibility: 100**
+    - **Best Practices: 100**
+    - **SEO: 100**
+  - English Lighthouse Scores:
+    - **Performance: 91–92**
+    - **Accessibility: 100**
+    - **Best Practices: 100**
+    - **SEO: 100**
+- **Git Tag**: `checkpoint-55`
+

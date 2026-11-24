@@ -1742,25 +1742,81 @@ html {
 
 
 /* === css/rtl.css === */
-/* Arabic RTL Layout Overrides */
-html[dir="rtl"] {
-  font-family: var(--font-arabic), sans-serif;
+/* ==============================================================================
+   Blissful Cleaning Services L.L.C — Arabic RTL Architecture Overrides
+   Self-Hosted Font: IBM Plex Sans Arabic (400, 600, 700)
+   ============================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6,
+html[dir="rtl"] .brand-name,
+html[dir="rtl"] .brand-sub,
+html[dir="rtl"] .nav-link,
+html[dir="rtl"] .mobile-nav-link,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .badge,
+html[dir="rtl"] .form-control,
+html[dir="rtl"] .form-label,
+html[dir="rtl"] .lead,
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .hero-subtitle,
+html[dir="rtl"] .service-card-title,
+html[dir="rtl"] .service-card-desc,
+html[dir="rtl"] .trust-card-title,
+html[dir="rtl"] .trust-card-detail,
+html[dir="rtl"] .step-num,
+html[dir="rtl"] .step-title,
+html[dir="rtl"] .step-desc,
+html[dir="rtl"] .area-pill,
+html[dir="rtl"] .wipe-label,
+html[dir="rtl"] .footer-heading,
+html[dir="rtl"] .footer-link,
+html[dir="rtl"] .floating-whatsapp {
+  direction: rtl;
+  font-family: var(--font-arabic), -apple-system, sans-serif !important;
+  letter-spacing: 0 !important;
 }
 
+html[dir="rtl"] body {
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* Typography Adjustments for Arabic Script */
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3,
 html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
 html[dir="rtl"] .brand-name,
-html[dir="rtl"] .sequence-marker {
+html[dir="rtl"] .step-num,
+html[dir="rtl"] .step-title,
+html[dir="rtl"] .service-card-title,
+html[dir="rtl"] .trust-card-title,
+html[dir="rtl"] .footer-heading {
   font-family: var(--font-arabic), sans-serif;
   letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[dir="rtl"] .hero-title {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+html[dir="rtl"] .hero-subtitle,
+html[dir="rtl"] p.lead {
+  line-height: 1.75;
 }
 
 html[dir="rtl"] .brand-sub {
   letter-spacing: 0;
+  font-size: 0.72rem;
 }
 
+/* Navigation Links & Animated Underline in RTL */
 html[dir="rtl"] .nav-link::after {
   left: auto;
   right: 0;
@@ -1772,19 +1828,33 @@ html[dir="rtl"] .nav-link.is-active::after {
   transform-origin: right;
 }
 
+/* Mobile Drawer (Slides in from Left in RTL) */
 html[dir="rtl"] .mobile-menu {
+  right: auto;
+  left: 0;
   transform: translateX(-100%);
+  text-align: right;
 }
 
 html[dir="rtl"] .mobile-menu.is-open {
   transform: translateX(0);
 }
 
+/* Floating WhatsApp Button Positioned on Bottom-Left in RTL */
 html[dir="rtl"] .floating-whatsapp {
-  right: auto;
-  left: calc(var(--space-xl) + var(--safe-left));
+  right: auto !important;
+  left: calc(var(--space-xl) + var(--safe-left)) !important;
 }
 
+@media (max-width: 640px) {
+  html[dir="rtl"] .floating-whatsapp {
+    left: 20px !important;
+    right: auto !important;
+    bottom: 20px !important;
+  }
+}
+
+/* Signature Wipe Reveal in RTL (Right-to-Left Reveal) */
 html[dir="rtl"] .wipe-layer-clean {
   clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
 }
@@ -1799,7 +1869,43 @@ html[dir="rtl"] .wipe-label-clean {
   right: var(--space-lg);
 }
 
+/* Directional Icons Flipping */
 html[dir="rtl"] .footer-contact-item svg,
 html[dir="rtl"] .service-feature-item svg {
   transform: scaleX(-1);
+}
+
+/* Form Controls in Arabic */
+html[dir="rtl"] .form-control {
+  text-align: right;
+  font-family: var(--font-arabic), sans-serif;
+}
+
+html[dir="rtl"] select.form-control {
+  background-position: left 1rem center;
+  padding-left: 2.5rem;
+  padding-right: var(--space-md);
+}
+
+html[dir="rtl"] .form-label {
+  text-align: right;
+}
+
+/* Badges & Checklists */
+html[dir="rtl"] .btn,
+html[dir="rtl"] .badge,
+html[dir="rtl"] .nav-link,
+html[dir="rtl"] .step-title,
+html[dir="rtl"] .footer-heading {
+  font-weight: 700 !important;
+}
+
+html[dir="rtl"] .service-feature-item {
+  text-align: right;
+}
+
+/* Stamp Container */
+html[dir="rtl"] .stamp-caption {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
 }
