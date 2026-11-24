@@ -24,7 +24,7 @@ export function initWipe() {
     return;
   }
 
-  // Setup Sparkles Particle System
+  // Sparkles Particle System
   let sparkles = [];
   let ctx = null;
   if (sparklesCanvas) {
@@ -39,15 +39,16 @@ export function initWipe() {
 
   function addSparkles(x, y) {
     if (!ctx) return;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       sparkles.push({
-        x: x + (Math.random() - 0.5) * 10,
-        y: y + (Math.random() - 0.5) * 30,
-        size: Math.random() * 3 + 1.5,
+        x: x + (Math.random() - 0.5) * 16,
+        y: y + (Math.random() - 0.5) * 40,
+        size: Math.random() * 3.5 + 1.2,
         alpha: 1,
-        speedX: (Math.random() - 0.5) * 2,
-        speedY: (Math.random() - 0.5) * 2 - 1,
-        life: 1
+        speedX: (Math.random() - 0.5) * 2.5,
+        speedY: (Math.random() - 0.5) * 2.5 - 0.8,
+        life: 1,
+        isStar: Math.random() > 0.5
       });
     }
   }
@@ -59,14 +60,28 @@ export function initWipe() {
       const p = sparkles[i];
       p.x += p.speedX;
       p.y += p.speedY;
-      p.life -= 0.03;
+      p.life -= 0.025;
       p.alpha = Math.max(0, p.life);
 
       ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
       ctx.shadowColor = '#0066DB';
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      if (p.isStar) {
+        // Draw 4-point sparkle star
+        const r = p.size;
+        ctx.moveTo(p.x, p.y - r);
+        ctx.lineTo(p.x + r * 0.3, p.y - r * 0.3);
+        ctx.lineTo(p.x + r, p.y);
+        ctx.lineTo(p.x + r * 0.3, p.y + r * 0.3);
+        ctx.lineTo(p.x, p.y + r);
+        ctx.lineTo(p.x - r * 0.3, p.y + r * 0.3);
+        ctx.lineTo(p.x - r, p.y);
+        ctx.lineTo(p.x - r * 0.3, p.y - r * 0.3);
+        ctx.closePath();
+      } else {
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      }
       ctx.fill();
 
       if (p.life <= 0) {

@@ -133,6 +133,8 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   aspect-ratio: 16 / 9;
   user-select: none;
+  touch-action: pan-y;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .wipe-canvas-container {
