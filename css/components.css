@@ -4,9 +4,10 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--header-height);
+  height: calc(var(--header-height) + var(--safe-top));
+  padding-top: var(--safe-top);
   z-index: 1000;
-  background-color: rgba(250, 251, 251, 0.85);
+  background-color: rgba(250, 251, 251, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
@@ -14,8 +15,8 @@
 }
 
 .site-header.is-condensed {
-  height: var(--header-height-condensed);
-  background-color: rgba(255, 255, 255, 0.95);
+  height: calc(var(--header-height-condensed) + var(--safe-top));
+  background-color: rgba(255, 255, 255, 0.96);
   border-bottom-color: var(--color-border);
   box-shadow: var(--shadow-sm);
 }
@@ -347,28 +348,29 @@
   flex-direction: column;
   align-items: center;
   padding: var(--space-md);
-  border: 1px dashed rgba(0, 102, 219, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-lg);
-  background-color: rgba(235, 243, 252, 0.5);
+  background-color: #FFFFFF;
   max-width: 220px;
+  align-self: flex-start;
 }
 
 .stamp-img {
-  width: 140px;
-  height: 140px;
+  width: 130px;
+  height: 130px;
   object-fit: contain;
-  opacity: 0.9;
+  opacity: 0.95;
   filter: contrast(1.1);
   transition: transform var(--transition-fast);
 }
 
 .stamp-caption {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-primary-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #004DB5;
   text-align: center;
   margin-top: var(--space-xs);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
 /* Footer Architecture */
@@ -402,7 +404,8 @@
 
 .footer-heading {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: #FFFFFF;
   margin-bottom: var(--space-lg);
 }
@@ -414,7 +417,7 @@
 }
 
 .footer-link {
-  color: #94A3B8;
+  color: #CBD5E1;
   font-size: 0.95rem;
   transition: color var(--transition-fast);
 }
@@ -427,8 +430,8 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
-  color: #94A3B8;
-  font-size: 0.9rem;
+  color: #CBD5E1;
+  font-size: 0.95rem;
   margin-bottom: var(--space-sm);
   line-height: 1.5;
 }
@@ -439,8 +442,8 @@
   justify-content: space-between;
   padding-top: var(--space-xl);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
-  color: #64748B;
+  font-size: 0.9rem;
+  color: #CBD5E1;
 }
 
 /* Responsive Media Queries */
