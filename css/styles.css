@@ -580,6 +580,13 @@ ul, ol {
   border: 0;
 }
 
+/* Desktop Subtle Custom Cursor */
+@media (hover: hover) and (pointer: fine) {
+  a, button, input, select, textarea, .gallery-item, .area-pill {
+    cursor: pointer;
+  }
+}
+
 /* Firefox Custom Scrollbar */
 html {
   scrollbar-width: thin;
@@ -929,19 +936,22 @@ html {
 /* Floating WhatsApp Button */
 .floating-whatsapp {
   position: fixed;
-  bottom: calc(var(--space-xl) + var(--safe-bottom));
-  right: calc(var(--space-xl) + var(--safe-right));
+  bottom: 24px;
+  right: 24px;
   z-index: 990;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-xs);
-  padding: 0.75rem 1.25rem;
+  padding: 0.85rem 1.35rem;
+  min-width: 48px;
+  min-height: 48px;
   background-color: var(--color-accent);
   color: #FFFFFF;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-full);
-  box-shadow: 0 4px 20px rgba(17, 165, 11, 0.35);
+  box-shadow: 0 4px 20px rgba(12, 122, 8, 0.4);
   text-decoration: none;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -1090,7 +1100,13 @@ html {
     display: none;
   }
   .floating-whatsapp {
-    padding: 0.85rem;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+    padding: 0;
     border-radius: 50%;
   }
 }

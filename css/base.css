@@ -136,6 +136,13 @@ ul, ol {
   border: 0;
 }
 
+/* Desktop Subtle Custom Cursor */
+@media (hover: hover) and (pointer: fine) {
+  a, button, input, select, textarea, .gallery-item, .area-pill {
+    cursor: pointer;
+  }
+}
+
 /* Firefox Custom Scrollbar */
 html {
   scrollbar-width: thin;

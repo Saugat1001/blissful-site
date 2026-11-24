@@ -83,11 +83,70 @@ export async function initApp() {
     });
   }
 
-  // 5. Hide unconfirmed data placeholders per strict business guidelines
+  // 5. Gallery Modal Lightbox Viewer
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  if (galleryItems.length > 0) {
+    // Create modal element
+    const modal = document.createElement('div');
+    modal.className = 'gallery-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Full-size image view');
+    modal.style.cssText = `
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(10, 14, 19, 0.95);
+      backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center;
+      padding: var(--space-xl);
+    `;
+
+    const img = document.createElement('img');
+    img.style.cssText = 'max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: var(--radius-lg); box-shadow: 0 25px 60px rgba(0,0,0,0.5);';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.setAttribute('aria-label', 'Close image viewer');
+    closeBtn.style.cssText = `
+      position: absolute; top: var(--space-xl); right: var(--space-xl);
+      color: #FFFFFF; font-size: 2.5rem; line-height: 1;
+      cursor: pointer; padding: 0.5rem; background: none; border: none;
+    `;
+
+    modal.appendChild(img);
+    modal.appendChild(closeBtn);
+    document.body.appendChild(modal);
+
+    const closeModal = () => {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    };
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const thumb = item.querySelector('img');
+        if (thumb) {
+          img.src = thumb.src.replace('-800.webp', '-1200.webp').replace('-400.webp', '.webp');
+          img.alt = thumb.alt;
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+    });
+  }
+
+  // 6. Hide unconfirmed data placeholders per strict business guidelines
   document.querySelectorAll('[data-placeholder]').forEach(el => {
     const val = el.getAttribute('data-placeholder');
     if (val && val.startsWith('TODO_')) {
-      // Hide container on live UI until client confirms real verified metric
       const container = el.closest('.placeholder-container') || el;
       container.style.display = 'none';
     }
