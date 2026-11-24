@@ -481,24 +481,28 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-ink);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
 }
 
 h1 {
   font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
   font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: clamp(2rem, 3.5vw + 0.5rem, 3.25rem);
+  letter-spacing: -0.028em;
 }
 
 h3 {
   font-size: clamp(1.4rem, 2vw + 0.2rem, 2rem);
+  letter-spacing: -0.022em;
 }
 
 h4 {
   font-size: 1.25rem;
+  letter-spacing: -0.015em;
 }
 
 p {
@@ -507,6 +511,7 @@ p {
   margin-bottom: var(--space-md);
   font-size: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
   line-height: 1.68;
+  letter-spacing: -0.006em;
 }
 
 p.lead {
@@ -879,17 +884,20 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.95rem;
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: var(--radius-full);
   background-color: var(--color-primary-light);
   color: var(--color-primary-dark);
+  border: 1px solid rgba(0, 102, 219, 0.15);
+  letter-spacing: 0.01em;
 }
 
 .badge-green {
   background-color: var(--color-accent-light);
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
+  border-color: rgba(12, 122, 8, 0.18);
 }
 
 .badge-dot {
@@ -897,6 +905,7 @@ ul, ol {
   height: 6px;
   border-radius: 50%;
   background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
 }
 
 /* Floating WhatsApp Button */
@@ -1610,18 +1619,19 @@ ul, ol {
 
 .form-control {
   width: 100%;
-  padding: 0.85rem 1.15rem;
+  padding: 0.9rem 1.25rem;
   font-size: 0.95rem;
   color: var(--color-ink);
   background-color: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .form-control:focus {
   background-color: #FFFFFF;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 219, 0.12);
   outline: none;
 }
 

@@ -538,18 +538,19 @@
 
 .form-control {
   width: 100%;
-  padding: 0.85rem 1.15rem;
+  padding: 0.9rem 1.25rem;
   font-size: 0.95rem;
   color: var(--color-ink);
   background-color: var(--color-surface-subtle);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .form-control:focus {
   background-color: #FFFFFF;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 102, 219, 0.12);
   outline: none;
 }
 

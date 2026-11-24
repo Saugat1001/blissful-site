@@ -290,17 +290,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.95rem;
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: var(--radius-full);
   background-color: var(--color-primary-light);
   color: var(--color-primary-dark);
+  border: 1px solid rgba(0, 102, 219, 0.15);
+  letter-spacing: 0.01em;
 }
 
 .badge-green {
   background-color: var(--color-accent-light);
-  color: var(--color-accent-dark);
+  color: var(--color-accent);
+  border-color: rgba(12, 122, 8, 0.18);
 }
 
 .badge-dot {
@@ -308,6 +311,7 @@
   height: 6px;
   border-radius: 50%;
   background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
 }
 
 /* Floating WhatsApp Button */
