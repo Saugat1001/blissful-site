@@ -1,0 +1,89 @@
+/**
+ * Blissful Cleaning Services L.L.C — Core Application Logic
+ */
+
+export async function initApp() {
+  const lang = document.documentElement.getAttribute('lang') || 'en';
+  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+
+  // 1. Header scroll effect
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const handleScroll = () => {
+      if (window.scrollY > 30) {
+        header.classList.add('is-condensed');
+      } else {
+        header.classList.remove('is-condensed');
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+  }
+
+  // 2. Mobile navigation toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.classList.toggle('is-active');
+      mobileMenu.classList.toggle('is-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close when clicking any nav link
+    mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('is-active');
+        mobileMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // 3. Language switcher logic
+  const langBtns = document.querySelectorAll('[data-action="toggle-lang"]');
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const currentUrl = new URL(window.location.href);
+      const targetLang = lang === 'en' ? 'ar' : 'en';
+      currentUrl.searchParams.set('lang', targetLang);
+      window.location.href = currentUrl.toString();
+    });
+  });
+
+  // 4. Quote form dispatch to WhatsApp / Email
+  const quoteForm = document.getElementById('quote-form');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const service = quoteForm.querySelector('[name="service"]')?.value || 'Cleaning Service';
+      const name = quoteForm.querySelector('[name="name"]')?.value || 'Client';
+      const phone = quoteForm.querySelector('[name="phone"]')?.value || '';
+      const area = quoteForm.querySelector('[name="area"]')?.value || 'Dubai';
+      const date = quoteForm.querySelector('[name="date"]')?.value || 'Earliest available';
+      const notes = quoteForm.querySelector('[name="notes"]')?.value || 'None';
+
+      const message = `Hello Blissful Cleaning Services,\n\nI would like to request a quote:\n- Service: ${service}\n- Name: ${name}\n- Contact Phone: ${phone}\n- Area/Location: ${area}\n- Preferred Date: ${date}\n- Details: ${notes}\n\nThank you!`;
+      
+      const whatsappUrl = `https://wa.me/971547369321?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  // 5. Hide unconfirmed data placeholders per strict business guidelines
+  document.querySelectorAll('[data-placeholder]').forEach(el => {
+    const val = el.getAttribute('data-placeholder');
+    if (val && val.startsWith('TODO_')) {
+      // Hide container on live UI until client confirms real verified metric
+      const container = el.closest('.placeholder-container') || el;
+      container.style.display = 'none';
+    }
+  });
+
+  console.log(`[Blissful Cleaning] Core initialized (Lang: ${lang}, RTL: ${isRTL})`);
+}
+
+document.addEventListener('DOMContentLoaded', initApp);

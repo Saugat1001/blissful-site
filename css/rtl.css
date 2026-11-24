@@ -1,0 +1,61 @@
+/* Arabic RTL Layout Overrides */
+html[dir="rtl"] {
+  font-family: var(--font-arabic), sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .brand-name,
+html[dir="rtl"] .sequence-marker {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .brand-sub {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .nav-link::after {
+  left: auto;
+  right: 0;
+  transform-origin: left;
+}
+
+html[dir="rtl"] .nav-link:hover::after,
+html[dir="rtl"] .nav-link.is-active::after {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .mobile-menu {
+  transform: translateX(-100%);
+}
+
+html[dir="rtl"] .mobile-menu.is-open {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .floating-whatsapp {
+  right: auto;
+  left: calc(var(--space-xl) + var(--safe-left));
+}
+
+html[dir="rtl"] .wipe-layer-clean {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+html[dir="rtl"] .wipe-label-dirty {
+  right: auto;
+  left: var(--space-lg);
+}
+
+html[dir="rtl"] .wipe-label-clean {
+  left: auto;
+  right: var(--space-lg);
+}
+
+html[dir="rtl"] .footer-contact-item svg,
+html[dir="rtl"] .service-feature-item svg {
+  transform: scaleX(-1);
+}

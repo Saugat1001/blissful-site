@@ -1,0 +1,77 @@
+:root {
+  /* Brand Palette Tokens extracted from Logo */
+  --color-primary: #0066DB;
+  --color-primary-dark: #004DB5;
+  --color-primary-deep: #003780;
+  --color-primary-light: #EBF3FC;
+  --color-primary-subtle: rgba(0, 102, 219, 0.08);
+
+  --color-accent: #11A50B;
+  --color-accent-dark: #0D8209;
+  --color-accent-light: #E8F8E7;
+  --color-accent-subtle: rgba(17, 165, 11, 0.10);
+
+  /* Deep Ink & Slate Typographic Scale */
+  --color-ink: #0E141B;
+  --color-ink-secondary: #2B3642;
+  --color-slate: #566574;
+  --color-slate-light: #8E9CA8;
+
+  /* Surfaces & Warm Whites */
+  --color-bg: #FAFBFB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F5F7;
+  --color-surface-hover: #EDF1F5;
+
+  /* Dividers & Borders */
+  --color-border: rgba(14, 20, 27, 0.08);
+  --color-border-focus: rgba(0, 102, 219, 0.4);
+
+  /* Typography Families */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing Scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  /* Container & Max Widths */
+  --container-max: 1280px;
+  --container-narrow: 960px;
+  --header-height: 80px;
+  --header-height-condensed: 64px;
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 1px 3px rgba(14, 20, 27, 0.04);
+  --shadow-md: 0 4px 16px rgba(14, 20, 27, 0.06);
+  --shadow-lg: 0 12px 36px rgba(14, 20, 27, 0.08);
+  --shadow-glow-blue: 0 8px 32px rgba(0, 102, 219, 0.2);
+  --shadow-glow-green: 0 8px 32px rgba(17, 165, 11, 0.2);
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions & Timing Curves */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Safe Area Insets for Mobile Devices */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}

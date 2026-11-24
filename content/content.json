@@ -1,0 +1,332 @@
+{
+  "business": {
+    "name_en": "Blissful Cleaning Services L.L.C",
+    "name_ar": "بليسفول لخدمات التنظيف ذ.م.م",
+    "legal_entity": "Limited Liability Company (L.L.C)",
+    "jurisdiction": "Dubai, United Arab Emirates",
+    "phone_landline": "+971 4 231 2956",
+    "phone_mobile": "+971 54 736 9321",
+    "whatsapp": "971547369321",
+    "email": "info.blissfulcleaningsrv@gmail.com",
+    "address": {
+      "building": "Al Hamsa A Building (Office Tower)",
+      "floor": "3rd Floor",
+      "office": "Office 56",
+      "landmark": "Next to Ansar Gallery",
+      "area": "Burdubai / Karama",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "full_en": "Al Hamsa A Building (Office Tower), 3rd Floor, Office 56, next to Ansar Gallery, Burdubai / Karama, Dubai, UAE",
+      "full_ar": "مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56، بجوار أنصار جاليري، بر دبي / الكرامة، دبي، الإمارات العربية المتحدة",
+      "google_maps_url": "https://maps.google.com/?q=Al+Hamsa+A+Building+Burdubai+Dubai+UAE"
+    },
+    "placeholders": {
+      "years_in_business": "TODO_YEARS_IN_BUSINESS",
+      "client_count": "TODO_CLIENT_COUNT",
+      "staff_count": "TODO_STAFF_COUNT",
+      "certifications": "TODO_CERTIFICATIONS",
+      "testimonials": "TODO_TESTIMONIALS",
+      "reviews": "TODO_REVIEWS",
+      "awards": "TODO_AWARDS"
+    }
+  },
+  "navigation": {
+    "en": [
+      { "id": "nav-home", "label": "Home", "href": "index.html" },
+      { "id": "nav-services", "label": "Services", "href": "services.html" },
+      { "id": "nav-about", "label": "About", "href": "about.html" },
+      { "id": "nav-gallery", "label": "Gallery", "href": "gallery.html" },
+      { "id": "nav-contact", "label": "Contact", "href": "contact.html" }
+    ],
+    "ar": [
+      { "id": "nav-home", "label": "الرئيسية", "href": "index.html?lang=ar" },
+      { "id": "nav-services", "label": "خدماتنا", "href": "services.html?lang=ar" },
+      { "id": "nav-about", "label": "عن الشركة", "href": "about.html?lang=ar" },
+      { "id": "nav-gallery", "label": "معرض الصور", "href": "gallery.html?lang=ar" },
+      { "id": "nav-contact", "label": "اتصل بنا", "href": "contact.html?lang=ar" }
+    ]
+  },
+  "services": [
+    {
+      "id": "home-cleaning",
+      "title_en": "Home Cleaning",
+      "title_ar": "تنظيف المنازل",
+      "tagline_en": "Comprehensive residential care for villas and apartments",
+      "tagline_ar": "عناية سكنية متكاملة للفلل والشقق الفاخرة",
+      "description_en": "Scheduled and deep residential cleaning conducted by trained professionals using surface-safe materials. Every room receives thorough sanitation, from high-touch surfaces to gleaming floors.",
+      "description_ar": "تنظيف سكني دوري وعميق يتم بأيدي طاقم متخصص وباستخدام مواد آمنة للأسطح. نحرص على تعقيم شامل لكل زاوية، من الأسطح الحساسة إلى الأرضيات اللامعة.",
+      "image": "assets/images/service-home.webp",
+      "alt_en": "Sunlit luxury kitchen and living space gleaming after thorough home cleaning",
+      "alt_ar": "مطبخ وغرفة معيشة فاخرة تتلألأ بعد خدمة تنظيف شاملة",
+      "features_en": [
+        "Kitchen counters, appliances, and cabinetry detailing",
+        "Sanitization of bathrooms, fixtures, and tile grout",
+        "Dusting and conditioning of furniture surfaces",
+        "Floor vacuuming, mopping, and marble-safe polishing"
+      ],
+      "features_ar": [
+        "تنظيف وتلميع أسطح المطبخ والأجهزة وخزائن الأواني",
+        "تعقيم متكامل للحمامات والأرضيات وفواصل السيراميك",
+        "إزالة الغبار والعناية بأسطح المفروشات والأثاث",
+        "شفط الأتربة والمسح والتلميع الآمن للرخام"
+      ]
+    },
+    {
+      "id": "office-cleaning",
+      "title_en": "Office Cleaning",
+      "title_ar": "تنظيف المكاتب والشركات",
+      "tagline_en": "Quiet, discreet upkeep for corporate offices and executive suites",
+      "tagline_ar": "عناية متقنة وهادئة لبيئات العمل والمكاتب التنفيذية",
+      "description_en": "Professional workspace maintenance designed around commercial operating hours. We ensure conference rooms, executive suites, and collaborative hubs remain immaculate.",
+      "description_ar": "خدمات صيانة وتنظيف احترافية متوافقة مع أوقات عمل الشركات. نضمن الحفاظ على غرف الاجتماعات والمكاتب وقاعات العمل في قمة التألق والنظام.",
+      "image": "assets/images/service-office.webp",
+      "alt_en": "Modern sunlit corporate office and conference room with polished surfaces",
+      "alt_ar": "مكتب تنفيذي وقاعة اجتماعات حديثة بأسطح لامعة ونظافة تامة",
+      "features_en": [
+        "Workstation sanitization and electronics-safe dusting",
+        "Conference room detailing and boardroom readiness",
+        "Pantry maintenance, espresso station care, and dish sanitation",
+        "Daily trash disposal, recycling segregation, and fresh air standards"
+      ],
+      "features_ar": [
+        "تعقيم المكاتب وإزالة الغبار الآمنة عن الأجهزة والكمبيوترات",
+        "تجهيز وتلميع قاعات الاجتماعات وصالات الاستقبال",
+        "العناية بالبوفيه والمطابخ المكتبية وتعقيم الأواني",
+        "تفريغ النفايات يومياً وفرزها وضمان بيئة عمل نقية وصحية"
+      ]
+    },
+    {
+      "id": "move-in-move-out",
+      "title_en": "Move-In / Move-Out",
+      "title_ar": "تنظيف الانتقال والجاهزية",
+      "tagline_en": "Turnkey deep sanitization before handover or occupancy",
+      "tagline_ar": "تنظيف شامل متكامل لتسليم العقارات أو الانتقال إليها",
+      "description_en": "Rigorous top-to-bottom turnover cleaning designed for tenants, landlords, and property managers across Dubai. We restore interiors to pristine handover condition.",
+      "description_ar": "تنظيف دقيق وشامل من السقف إلى الأرض مصمم للمستأجرين وملاك العقارات ومديري العقارات في دبي لضمان استلام العقار أو تسليمه بأعلى المعايير.",
+      "image": "assets/images/service-move-out.webp",
+      "alt_en": "Pristine empty sunlit apartment ready for immediate occupancy",
+      "alt_ar": "شقة سكنية فارغة ومضيئة جاهزة تماماً للانتقال والسكن الفوري",
+      "features_en": [
+        "Deep scrub of interior closets, shelves, and built-in wardrobes",
+        "Inside-out oven, refrigerator, and range hood degreasing",
+        "Baseboard, door frame, switch plate, and trim detailing",
+        "Comprehensive floor buffing and balcony washdown"
+      ],
+      "features_ar": [
+        "تنظيف دقيق للخزائن المدمجة والأرفف الداخلية",
+        "إزالة الدهون والترسبات من الأفران والأجهزة بالكامل",
+        "تلميع الوزرات والأبواب ومفاتيح الإضاءة والزوايا",
+        "غسيل الشرفات وتلميع الأرضيات لاستعادة بريقها الأصلي"
+      ]
+    },
+    {
+      "id": "sofa-and-carpet",
+      "title_en": "Sofa & Carpet",
+      "title_ar": "تنظيف الكنب والسجاد",
+      "tagline_en": "Hot-water extraction and gentle fabric rejuvenation",
+      "tagline_ar": "استخلاص عميق بالأجهزة المتطورة وإنعاش آمن للأقمشة",
+      "description_en": "Specialized fabric and upholstery extraction eliminating trapped dust, allergen buildup, and deep stains without weakening delicate weaves or discoloring fibers.",
+      "description_ar": "عناية متخصصة بالأقمشة والمفروشات تزيل الأتربة المتغلغلة وحبوب اللقاح والبقع الصعبة دون التأثير على تماسك الأنسجة أو بريق الألوان.",
+      "image": "assets/images/service-sofa-carpet.webp",
+      "alt_en": "Detailed view of fresh upholstery and clean plush carpet fibers",
+      "alt_ar": "صورة تفصيلية لنسيج كنب منتعش وسجاد فاخر نظيف تماماً",
+      "features_en": [
+        "Fabric pre-inspection and material-safe spot testing",
+        "High-pressure steam and extraction for upholstery",
+        "Neutralization of odors, pet dander, and fine desert silt",
+        "Accelerated drying techniques for rapid space reuse"
+      ],
+      "features_ar": [
+        "فحص أولي لنوع النسيج واختبار آمن لملاءمة المنظفات",
+        "استخلاص عميق للأوساخ والشوائب بتقنيات متقدمة",
+        "إزالة الروائح وحبيبات الغبار الدقيقة ومسببات الحساسية",
+        "تجفيف سريع لتمكين استخدام المساحات بأقصر وقت ممكن"
+      ]
+    },
+    {
+      "id": "windows-and-glass",
+      "title_en": "Windows & Glass",
+      "title_ar": "تنظيف الزجاج والواجهات",
+      "tagline_en": "Streak-free clarity for panoramic glazing, balustrades, and mirrors",
+      "tagline_ar": "صفاء تام وخالٍ من الخطوط للنوافذ والواجهات والدرابزين",
+      "description_en": "Architectural glass washing removing desert dust film, rain spots, and airborne deposits. We restore clarity to floor-to-ceiling glass, partitions, and balconies.",
+      "description_ar": "غسيل وتلميع هندسي للزجاج يزيل طبقات الغبار الصحراوي وبقع المياه والترسبات الهوائية لاستعادة الصفاء الكامل للإطلالات البانورامية.",
+      "image": "assets/images/service-windows.webp",
+      "alt_en": "Crystal-clear high-rise panoramic windows overlooking Dubai skyline",
+      "alt_ar": "نوافذ بانورامية كريستالية النقاء تطل على أفق مدينة دبي",
+      "features_en": [
+        "Squeegee and purified water techniques for streakless finish",
+        "Window track vacuuming and sill degreasing",
+        "Balcony glass balustrade and shower screen descaling",
+        "Interior glass partition detailing for sunlit brightness"
+      ],
+      "features_ar": [
+        "تقنيات مسح متطورة ومياه نقية لنتيجة خالية من أي آثار",
+        "شفط مجاري النوافذ وتنظيف الإطارات والزوايا المعدنية",
+        "إزالة التكلسات عن زجاج الشرفات وكبائن الاستحمام",
+        "تلميع القواطع الزجاجية الداخلية لنفاذية ضوء استثنائية"
+      ]
+    },
+    {
+      "id": "post-construction",
+      "title_en": "Post-Construction",
+      "title_ar": "تنظيف ما بعد البناء والتشطيب",
+      "tagline_en": "Heavy residue removal and fine particle clearance after works",
+      "tagline_ar": "إزالة مخلفات البناء الدقيقة والطلاء وتجهيز المساحات للتسليم",
+      "description_en": "Intensive clearance of plaster residue, paint overspray, grout haze, and airborne construction dust. Essential for newly built or remodeled Dubai residences and offices.",
+      "description_ar": "معالجة مكثفة لغبار الجبس وبقايا الدهان وضباب الإسمنت والغبار الناعم بعد أعمال الديكور أو التشييد في الفلل والمكاتب بدبي.",
+      "image": "assets/images/service-post-construction.webp",
+      "alt_en": "Spotless luxury architectural interior following post-construction deep clean",
+      "alt_ar": "مساحة معمارية فخمة بعد إتمام التنظيف النهائي لما بعد التشطيب",
+      "features_en": [
+        "Scrape-free removal of paint splatters and silicone residue",
+        "HEPA air filtration and multi-pass surface extraction",
+        "Tile grout restoration and stone surface de-dusting",
+        "Detailed inspection of recessed fixtures, vents, and conduits"
+      ],
+      "features_ar": [
+        "إزالة آمنة لبقايا الطلاء والسيليكون دون خدش الأسطح",
+        "شفط غبار البناء الدقيق بفلاتر عالية الكفاءة (HEPA)",
+        "تنظيف الفواصل وإزالة الضباب الكلسي عن الرخام والسيراميك",
+        "تنظيف فتحات التكييف والإنارة المخفية والزوايا الدقيقة"
+      ]
+    }
+  ],
+  "how_it_works": {
+    "en": [
+      {
+        "step": "1",
+        "title": "Select your scope",
+        "text": "Choose your required service vertical and specify the square footage or room count via our quick WhatsApp dispatcher or online quote tool."
+      },
+      {
+        "step": "2",
+        "title": "Confirmed dispatch",
+        "text": "Our vetted cleaning technicians arrive on time with industry-grade equipment, eco-conscious supplies, and task checklists tailored to your space."
+      },
+      {
+        "step": "3",
+        "title": "Handover walkthrough",
+        "text": "We review each cleaned area alongside you before final sign-off, ensuring every surface, glass panel, and corner meets our pristine standard."
+      }
+    ],
+    "ar": [
+      {
+        "step": "1",
+        "title": "تحديد متطلبات الخدمة",
+        "text": "اختر الخدمة المطلوبة وحدد مساحة العقار أو عدد الغرف عبر محادثة واتساب المباشرة أو نموذج طلب التقدير."
+      },
+      {
+        "step": "2",
+        "title": "وصول الطاقم في الموعد",
+        "text": "يصل فريقنا في الموعد المحدد مجهزاً بأحدث المعدات ومواد التنظيف الصديقة للبيئة وقوائم المهام المخصصة لمساحتك."
+      },
+      {
+        "step": "3",
+        "title": "المعاينة والتسليم",
+        "text": "نقوم بمعاينة كل مساحة تم تنظيفها برفقتكم قبل اعتماد التسليم للتأكد من مطابقة النتائج لأعلى معايير النظافة والبريق."
+      }
+    ]
+  },
+  "areas_served": {
+    "city": "Dubai",
+    "confirmed_areas_en": [
+      "Burdubai & Karama",
+      "Downtown Dubai",
+      "Business Bay",
+      "DIFC",
+      "Dubai Marina & JBR",
+      "Jumeirah & Umm Suqeim",
+      "Palm Jumeirah",
+      "Dubai Hills Estate"
+    ],
+    "confirmed_areas_ar": [
+      "بر دبي والكرامة",
+      "وسط مدينة دبي (داون تاون)",
+      "الخليج التجاري (بيزنس باي)",
+      "مركز دبي المالي العالمي (DIFC)",
+      "دبي مارينا وجي بي آر",
+      "جميرا وأم سقيم",
+      "نخلة جميرا",
+      "دبي هيلز استيت"
+    ],
+    "note_en": "Centrally based next to Ansar Gallery, Burdubai. Prompt dispatch across core residential and commercial districts.",
+    "note_ar": "مقرنا الرئيسي بجوار أنصار جاليري في بر دبي، مما يتيح استجابة سريعة وانطلاقاً سلساً لجميع أحياء دبي الرئيسية."
+  },
+  "trust_facts": {
+    "en": [
+      {
+        "title": "Registered UAE LLC",
+        "detail": "Formally registered and licensed in the Emirate of Dubai under commercial legal frameworks."
+      },
+      {
+        "title": "Central Burdubai Hub",
+        "detail": "Physical operational headquarters at Al Hamsa A Building, Karama, maintaining reliable logistics."
+      },
+      {
+        "title": "Bilingual Coordination",
+        "detail": "Direct client communication in English and Arabic for transparent scheduling and requirements."
+      },
+      {
+        "title": "Surface-Safe Protocols",
+        "detail": "Dedicated chemicals calibrated specifically for delicate Italian marble, solid timber, and glass."
+      }
+    ],
+    "ar": [
+      {
+        "title": "شركة ذات مسؤولية محدودة مرخصة",
+        "detail": "مسجلة ومرخصة رسمياً في إمارة دبي وتعمل وفق الضوابط والأنظمة التجارية المعتمدة بدولة الإمارات."
+      },
+      {
+        "title": "مقر مركزي في بر دبي",
+        "detail": "إدارة تشغيلية ومركز دعم في مبنى الهمسة أ بالكرامة لضمان انتظام المواعيد وكفاءة الإمداد."
+      },
+      {
+        "title": "تواصل باللغتين العربية والإنجليزية",
+        "detail": "فريق خدمة ودعم يجيب على استفساراتكم بكل شفافية وسرعة عبر الهاتف والواتساب."
+      },
+      {
+        "title": "مواد معتمدة وآمنة على الأسطح",
+        "detail": "بروتوكولات تنظيف تراعي سلامة الرخام الطبيعي والأخشاب الفاخرة والزجاج الحساس."
+      }
+    ]
+  },
+  "faqs": {
+    "en": [
+      {
+        "q": "Do you provide your own cleaning materials and machines?",
+        "a": "Yes. Our team arrives fully equipped with specialized industrial equipment, microfiber sets, and professional-grade, surface-tested cleaning solutions."
+      },
+      {
+        "q": "How do I book or request a quote for my space?",
+        "a": "You can send us a message via WhatsApp (+971 54 736 9321) or fill out our online quote form with your location, space size, and preferred schedule. We confirm availability promptly."
+      },
+      {
+        "q": "Which areas of Dubai do you cover?",
+        "a": "We operate from Burdubai / Karama and serve residential and commercial properties throughout Dubai, including Downtown, Business Bay, DIFC, Jumeirah, and Dubai Marina."
+      },
+      {
+        "q": "Can you coordinate building access and security permits?",
+        "a": "Yes. Please share any building management pass requirements or gate entry details with us in advance so our crew can complete security check-ins without delay."
+      }
+    ],
+    "ar": [
+      {
+        "q": "هل توفرون جميع مواد ومعدات التنظيف؟",
+        "a": "نعم، يصل فريق العمل مجهزاً بالكامل بكافة المعدات التخصصية، ومناشف المايكروفايبر، ومواد التنظيف الاحترافية المختبرة لسلامة مختلف الأسطح."
+      },
+      {
+        "q": "كيف يمكنني حجز موعد أو طلب عرض سعر؟",
+        "a": "يمكنكم مراسلتنا مباشرة عبر واتساب (+971 54 736 9321) أو تعبئة نموذج الطلب على الموقع مع توضيح الموقع ونوع الخدمة والموعد المناسب."
+      },
+      {
+        "q": "ما هي المناطق التي تغطونها في إمارة دبي؟",
+        "a": "انطلاقاً من مقرنا في بر دبي / الكرامة، نلبي طلبات العملاء في كافة المناطق الرئيسية بما فيها وسط دبي، الخليج التجاري، مركز دبي المالي، جميرا، والمارينا."
+      },
+      {
+        "q": "هل يمكنكم التنسيق مع إدارة المبنى أو حراس الأمن للدخول؟",
+        "a": "نعم، نرجو تزويدنا بأي متطلبات أو تصاريح دخول يطلبها أمن المبنى مسبقاً لضمان وصول الفريق وبدء العمل دون أي تأخير."
+      }
+    ]
+  }
+}
