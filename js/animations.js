@@ -192,7 +192,7 @@ export function initAnimations() {
     }
   }
 
-  // 5. Desktop Domain-Crafted Cleanliness Sparkle & Aqua Droplet Cursor
+  // 5. Desktop Domain-Crafted Cleanliness Sparkle & Luster Cursor
   if (isDesktop) {
     const cursorGleam = document.createElement('div');
     cursorGleam.className = 'custom-cursor-gleam';
@@ -210,17 +210,22 @@ export function initAnimations() {
       </svg>
     `;
 
-    const cursorDroplet = document.createElement('div');
-    cursorDroplet.className = 'custom-cursor-droplet';
-    cursorDroplet.setAttribute('aria-hidden', 'true');
+    const cursorTrail = document.createElement('div');
+    cursorTrail.className = 'custom-cursor-trail';
+    cursorTrail.setAttribute('aria-hidden', 'true');
+    cursorTrail.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 8 16 12 22 12C16 12 12 16 12 22C12 16 8 12 2 12C8 12 12 8 12 2Z" fill="#00D2FF" opacity="0.85"/>
+      </svg>
+    `;
 
     document.body.appendChild(cursorGleam);
-    document.body.appendChild(cursorDroplet);
+    document.body.appendChild(cursorTrail);
 
     let mouseX = -100;
     let mouseY = -100;
-    let dropletX = -100;
-    let dropletY = -100;
+    let trailX = -100;
+    let trailY = -100;
 
     window.addEventListener('pointermove', (e) => {
       mouseX = e.clientX;
@@ -237,13 +242,13 @@ export function initAnimations() {
       document.body.appendChild(ripple);
       setTimeout(() => {
         ripple.remove();
-      }, 500);
+      }, 650);
     }, { passive: true });
 
     function renderCursor() {
-      dropletX += (mouseX - dropletX) * 0.16;
-      dropletY += (mouseY - dropletY) * 0.16;
-      cursorDroplet.style.transform = `translate(${dropletX}px, ${dropletY}px)`;
+      trailX += (mouseX - trailX) * 0.18;
+      trailY += (mouseY - trailY) * 0.18;
+      cursorTrail.style.transform = `translate(${trailX}px, ${trailY}px)`;
       requestAnimationFrame(renderCursor);
     }
     requestAnimationFrame(renderCursor);
@@ -253,11 +258,11 @@ export function initAnimations() {
     interactives.forEach(el => {
       el.addEventListener('mouseenter', () => {
         cursorGleam.classList.add('is-hovering');
-        cursorDroplet.classList.add('is-hovering');
+        cursorTrail.classList.add('is-hovering');
       });
       el.addEventListener('mouseleave', () => {
         cursorGleam.classList.remove('is-hovering');
-        cursorDroplet.classList.remove('is-hovering');
+        cursorTrail.classList.remove('is-hovering');
       });
     });
   }

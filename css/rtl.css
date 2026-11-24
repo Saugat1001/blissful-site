@@ -104,3 +104,33 @@ html[dir="rtl"] .nav-link::after {
   left: auto;
   right: 0;
 }
+
+/* Architectural Grid & Ledger Mirrored Borders in RTL */
+html[dir="rtl"] .hero-ledger-cell {
+  border-right: none;
+  border-left: 1px solid var(--color-border);
+}
+
+html[dir="rtl"] .hero-ledger-cell:last-child {
+  border-left: none;
+}
+
+html[dir="rtl"] .sequence-grid {
+  border-left: none;
+  border-right: 1px solid var(--color-border-dark);
+}
+
+html[dir="rtl"] .sequence-step {
+  border-right: none;
+  border-left: 1px solid var(--color-border-dark);
+}
+
+html[dir="rtl"] .districts-matrix {
+  border-left: none;
+  border-right: 1px solid var(--color-border);
+}
+
+html[dir="rtl"] .district-cell {
+  border-right: none;
+  border-left: 1px solid var(--color-border);
+}

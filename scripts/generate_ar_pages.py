@@ -275,17 +275,20 @@ def generate_index_ar():
     
     # Services cards markup
     services_markup = ""
-    for s in services:
+    for idx, s in enumerate(services):
         services_markup += f"""        <article class="service-card">
           <div class="service-card-media">
             <img src="../{s['image'].replace('.webp', '-800.webp')}" alt="{s['alt_ar']}" width="800" height="500" loading="lazy">
           </div>
           <div class="service-card-body">
+            <div class="service-card-header">
+              <span class="service-card-code">القسم 0{idx+1} // مواصفة معمارية</span>
+            </div>
             <h3 class="service-card-title">{s['title_ar']}</h3>
             <div class="service-card-tagline">{s['tagline_ar']}</div>
             <p class="service-card-desc">{s['description_ar']}</p>
             <div class="service-card-cta">
-              <a href="services.html#{s['id']}" class="nav-link" style="font-weight: 600;">تفاصيل الخدمة &larr;</a>
+              <a href="services.html#{s['id']}" class="service-card-link">تفاصيل الخدمة &larr;</a>
               <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود حجز خدمة ' + s['title_ar'])}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">حجز واتساب</a>
             </div>
           </div>
@@ -298,44 +301,54 @@ def generate_index_ar():
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-tag">شركة مرخصة رسمياً بدبي &bull; مركز عمليات بر دبي</div>
-          <h1 id="hero-heading" class="hero-title">خدمات تنظيف تجارية وسكنية في دبي</h1>
-          <p class="hero-lead">تقدم بليسفول لخدمات التنظيف ذ.م.م حلول نظافة دقيقة للمساحات السكنية الراقية، والمكاتب التنفيذية، واستلام وتسليم العقارات في إمارة دبي، وفق بروتوكولات تراعي سلامة الأسطح الحساسة وبإشراف طواقم مدربة وموثوقة.</p>
+          <div class="editorial-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>بليسفول دبي // مركز اللوجستيات بر دبي &bull; 25.2474&deg; N, 55.3047&deg; E</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">خدمات تنظيف تجارية وسكنية بمستوى معماري في دبي</h1>
+          <p class="hero-lead">تقدم بليسفول لخدمات التنظيف ذ.م.م حلول نظافة دقيقة للمساحات السكنية الراقية، والمكاتب التنفيذية، واستلام وتسليم العقارات في إمارة دبي، وفق بروتوكولات هندسية تحمي خامات الرخام والزجاج المعماري.</p>
 
           <div class="hero-actions">
-            <a href="contact.html" class="btn btn-primary btn-lg">طلب عرض سعر</a>
-            <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود طلب عرض سعر.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
-              <span>واتساب: 9321 736 54 971+</span>
+            <a href="contact.html" class="btn btn-primary btn-lg">طلب تقدير للمساحة</a>
+            <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود طلب عرض سعر.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
+              <span>تنسيق واتساب المباشر</span>
             </a>
           </div>
 
-          <div class="hero-trust-bar">
-            <div class="hero-trust-item">
-              <span class="hero-trust-val" dir="ltr">+971 4 231 2956</span>
-              <span class="hero-trust-lbl">الهاتف المكتبي</span>
+          <!-- Hero Ledger Grid -->
+          <div class="hero-ledger-grid">
+            <div class="hero-ledger-cell">
+              <span class="ledger-label">الهاتف المكتبي</span>
+              <span class="ledger-value" dir="ltr">+971 4 231 2956</span>
             </div>
-            <div class="hero-trust-item">
-              <span class="hero-trust-val" dir="ltr">+971 54 736 9321</span>
-              <span class="hero-trust-lbl">متحرك وواتساب</span>
+            <div class="hero-ledger-cell">
+              <span class="ledger-label">متحرك وواتساب</span>
+              <span class="ledger-value" dir="ltr">+971 54 736 9321</span>
             </div>
-            <div class="hero-trust-item">
-              <span class="hero-trust-val">مبنى الهمسة أ</span>
-              <span class="hero-trust-lbl">بر دبي / الكرامة</span>
+            <div class="hero-ledger-cell">
+              <span class="ledger-label">المقر المركزي</span>
+              <span class="ledger-value">مبنى الهمسة أ، بر دبي</span>
             </div>
-            <div class="hero-trust-item">
-              <span class="hero-trust-val">مرخصة ذ.م.م</span>
-              <span class="hero-trust-lbl">حكومة دبي</span>
+            <div class="hero-ledger-cell">
+              <span class="ledger-label">الترخيص التجاري</span>
+              <span class="ledger-value">شركة ذات مسؤولية محدودة</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <picture>
-            <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
-            <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
-            <img src="../assets/images/hero-living-room.webp" alt="غرفة معيشة فاخرة بدبي بأرضيات رخامية وإضاءة نهارية صافية" width="1672" height="941" fetchpriority="high">
-          </picture>
+        <div class="hero-frame-wrap">
+          <div class="hero-visual">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
+              <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
+              <img src="../assets/images/hero-living-room.webp" alt="غرفة معيشة فاخرة بدبي بأرضيات رخامية وإضاءة نهارية صافية" width="1672" height="941" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="hero-plate-caption">
+            <span>لوحة 01.0 // تشطيب المساحات السكنية الفاخرة</span>
+            <span>وسط مدينة دبي</span>
+          </div>
         </div>
       </div>
     </section>
@@ -344,16 +357,16 @@ def generate_index_ar():
     <section class="wipe-section" aria-label="مقارنة مستوى النظافة قبل وبعد التدخل التخصصي">
       <div class="container">
         <div class="section-divider-line" aria-hidden="true"></div>
-        <div class="section-head" style="margin-bottom: var(--space-xl); text-align: center;">
-          <div class="section-head-content" style="max-width: 720px; margin-inline: auto;">
-            <div class="hero-tag">معيار النقاء المعماري</div>
-            <h2>التحول الدقيق: من غبار الصحراء إلى البريق المتألق</h2>
-            <p>اسحب المؤشر أفقياً أو مرر الصفحة لرؤية تأثير معاييرنا الاحترافية في إزالة الغبار الدقيق وتلميع الرخام الإيطالي واستعادة نقاء المكان.</p>
+        <div class="wipe-header">
+          <div class="editorial-tag" style="justify-content: center;">
+            <span>معيار النقاء المعماري // مختبر دبي</span>
           </div>
+          <h2>التحول الدقيق: استعادة نقاء السطح الأصلي</h2>
+          <p>اسحب المؤشر أفقياً أو مرر الصفحة لرؤية تأثير معاييرنا الاحترافية في إزالة الغبار الدقيق وتلميع الرخام الإيطالي واستعادة نقاء المكان.</p>
         </div>
 
         <div class="wipe-stage-wrapper" role="region" aria-label="مقارنة بصرية بين حالة المكان قبل وبعد التنظيف">
-          <div class="wipe-percent-readout">50% تم الإنجاز</div>
+          <div class="wipe-percent-readout">[ نسبة الإنجاز: 50% ]</div>
 
           <!-- Dusty Room Base Layer -->
           <div class="wipe-layer wipe-layer-dirty">
@@ -361,7 +374,7 @@ def generate_index_ar():
               <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile-dirty.webp" type="image/webp">
               <img src="../assets/images/living-room-dirty.webp" alt="غرفة معيشة يعلوها غبار الصحراء الدقيق قبل التنظيف المتخصص" width="1672" height="941" loading="lazy">
             </picture>
-            <div class="wipe-label wipe-label-dirty">قبل: غبار وترسبات</div>
+            <div class="wipe-label wipe-label-dirty">الحالة 01 // ترسبات غبار الصحراء</div>
           </div>
 
           <!-- Pristine Room Clean Layer (Clipped via Scroll & Drag) -->
@@ -370,7 +383,7 @@ def generate_index_ar():
               <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile.webp" type="image/webp">
               <img src="../assets/images/hero-living-room.webp" alt="غرفة معيشة متألقة بأرضيات رخامية ناصعة بعد إتمام التنظيف المتخصص" width="1672" height="941" loading="lazy">
             </picture>
-            <div class="wipe-label wipe-label-clean">بعد: تشطيب بليسفول الفائق</div>
+            <div class="wipe-label wipe-label-clean">الحالة 02 // تشطيب متجدد ومصقول</div>
           </div>
 
           <!-- Divider & Metallic Drag Handle -->
@@ -513,26 +526,29 @@ def generate_index_ar():
       <div class="container">
         <div class="section-head">
           <div class="section-head-content">
-            <h2 id="sequence-heading">منهجية العمل والتشغيل</h2>
-            <p>إجراءات منظمة من ثلاث مراحل تضمن دقة المواعيد وسلاسة التنفيذ وأعلى درجات الرضا.</p>
+            <div class="editorial-tag">
+              <span>بروتوكول الانتشار // خطة التنفيذ الميداني</span>
+            </div>
+            <h2 id="sequence-heading">منهجية العمل والتشغيل الميداني</h2>
+            <p>إجراءات تشغيلية قياسية من ثلاث مراحل تضمن دقة المواعيد وسلاسة التنفيذ وأعلى درجات الرضا.</p>
           </div>
         </div>
 
         <div class="sequence-grid">
           <div class="sequence-step">
-            <span class="sequence-marker">1</span>
+            <div class="sequence-step-code">المرحلة 01 // المواصفة</div>
             <h3>تحديد المتطلبات والحجز</h3>
             <p>اختر نوع الخدمة وحدد مواصفات المساحة عبر نموذج طلب السعر المباشر أو من خلال التنسيق مع موظف العمليات عبر واتساب.</p>
           </div>
 
           <div class="sequence-step">
-            <span class="sequence-marker">2</span>
+            <div class="sequence-step-code">المرحلة 02 // الانتشار</div>
             <h3>الانطلاق الملتزم</h3>
             <p>يصل فريق العمل في الوقت المحدد مجهزاً بأحدث المعدات ومواد التنظيف المتخصصة والآمنة تماماً على خامات المكان.</p>
           </div>
 
           <div class="sequence-step">
-            <span class="sequence-marker">3</span>
+            <div class="sequence-step-code">المرحلة 03 // الاعتماد</div>
             <h3>المعاينة واعتماد التسليم</h3>
             <p>تتم مراجعة كافة المساحات المنجزة معكم قبل المغادرة للتأكد من مطابقة العمل لأعلى معايير النظافة والبريق المتفق عليها.</p>
           </div>
@@ -540,25 +556,52 @@ def generate_index_ar():
       </div>
     </section>
 
-    <!-- Areas We Serve Section -->
+    <!-- Areas We Serve Section (Architectural Districts Matrix) -->
     <section class="areas-section" aria-labelledby="areas-heading">
       <div class="container">
         <div class="section-head">
           <div class="section-head-content">
+            <div class="editorial-tag">
+              <span>نطاق التغطية // إمارة دبي</span>
+            </div>
             <h2 id="areas-heading">نطاق التغطية والخدمة في دبي</h2>
-            <p>انطلاق منتظم من مقرنا المركزي في مبنى الهمسة أ، بر دبي / الكرامة إلى كافة المناطق الحيوية.</p>
+            <p>انطلاق منتظم من مقرنا المركزي في مبنى الهمسة أ، بر دبي / الكرامة إلى كافة المجمعات السكنية والتجارية الحيوية.</p>
           </div>
         </div>
 
-        <div class="areas-grid">
-          <div class="area-pill">بر دبي والكرامة</div>
-          <div class="area-pill">وسط مدينة دبي (داون تاون)</div>
-          <div class="area-pill">الخليج التجاري (بزنس باي)</div>
-          <div class="area-pill">مركز دبي المالي العالمي (DIFC)</div>
-          <div class="area-pill">دبي مارينا و JBR</div>
-          <div class="area-pill">جميرا وأم سقيم</div>
-          <div class="area-pill">نخلة جميرا</div>
-          <div class="area-pill">دبي هيلز استيت</div>
+        <div class="districts-matrix">
+          <div class="district-cell">
+            <span class="district-code">منطقة 01 // وسط المدينة</span>
+            <span class="district-name">وسط مدينة دبي (داون تاون)</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 02 // مالي وتجاري</span>
+            <span class="district-name">مركز دبي المالي (DIFC) &bull; الخليج التجاري</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 03 // المقر المركزي</span>
+            <span class="district-name">بر دبي &bull; الكرامة</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 04 // واجهات ساحلية</span>
+            <span class="district-name">دبي مارينا &bull; JBR</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 05 // واجهات بحرية</span>
+            <span class="district-name">نخلة جميرا &bull; الميناء</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 06 // أحياء سكنية فاخرة</span>
+            <span class="district-name">جميرا &bull; أم سقيم</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 07 // مجمعات الفلل</span>
+            <span class="district-name">دبي هيلز استيت &bull; المرابع</span>
+          </div>
+          <div class="district-cell">
+            <span class="district-code">منطقة 08 // تغطية ممتدة</span>
+            <span class="district-name">كافة مجمعات إمارة دبي الحيوية</span>
+          </div>
         </div>
       </div>
     </section>
@@ -568,6 +611,9 @@ def generate_index_ar():
       <div class="container">
         <div class="section-head">
           <div class="section-head-content">
+            <div class="editorial-tag">
+              <span>الاعتماد والموثوقية // بيانات تجارية مؤكدة</span>
+            </div>
             <h2 id="trust-heading">معايير الموثوقية والوجود الفعلي</h2>
             <p>حقائق تجارية وتشغيلية مثبتة تعزز ثقة عملائنا في إمارة دبي.</p>
           </div>
@@ -575,18 +621,22 @@ def generate_index_ar():
 
         <div class="trust-facts-grid">
           <div class="trust-fact-card">
+            <span class="trust-fact-code">معيار 01 // الترخيص التجاري</span>
             <h3>شركة مرخصة رسمياً بدبي</h3>
             <p>كيان تجاري مسجل ومرخص بالكامل تحت مظلة دائرة الاقتصاد والسياحة في إمارة دبي.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">معيار 02 // التواجد الفعلي</span>
             <h3>مقر فعلي في بر دبي</h3>
             <p>مكاتب إدارة وعمليات في مبنى الهمسة أ، مكتب 56، بجوار أنصار جاليري، بر دبي / الكرامة.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">معيار 03 // التنسيق التشغيلي</span>
             <h3>تنسيق باللغتين العربية والإنجليزية</h3>
             <p>تواصل وتنسيق مباشر باللغتين لضمان دقة المواعيد وفهم أدق تفاصيل واحتياجات عقاركم.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">معيار 04 // معايير المواد</span>
             <h3>مواد آمنة ومعتمدة</h3>
             <p>تركيبات كيميائية غير كاشطة مخصصة لحماية الرخام الإيطالي والأخشاب والواجهات الزجاجية.</p>
           </div>
@@ -594,13 +644,16 @@ def generate_index_ar():
       </div>
     </section>
 
-    <!-- Quote CTA Band -->
+    <!-- Quote CTA Band (Solid Obsidian Canvas) -->
     <div class="container" style="padding-block: var(--space-3xl);">
-      <aside class="cta-banner" aria-label="حجز خدمة تنظيف">
+      <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="حجز خدمة تنظيف">
+        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
+          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
+        </div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
-        <p>تواصل مع فريق العمليات في بر دبي للحصول على تقدير فوري يناسب احتياجاتكم عبر الهاتف أو واتساب.</p>
+        <p style="color: #CBD5E1;">تواصل مع فريق العمليات في بر دبي للحصول على تقدير فوري يناسب احتياجاتكم عبر الهاتف أو واتساب.</p>
         <div class="cta-banner-actions">
-          <a href="contact.html" class="btn btn-outline" style="border-color: #FFFFFF; color: #FFFFFF;">طلب عرض سعر إلكتروني</a>
+          <a href="contact.html" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.4); color: #FFFFFF;">طلب عرض سعر إلكتروني</a>
           <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود الاستفسار عن حجز خدمة تنظيف.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
             <span>واتساب: 9321 736 54 971+</span>
@@ -637,42 +690,56 @@ def generate_services_ar():
 
         wa_service_msg = urllib_quote(f"مرحباً بليسفول لخدمات التنظيف، أود الاستفسار وحجز خدمة ({s['title_ar']}).")
 
+        order_attr_text = " style='order: 2;'" if idx % 2 == 1 else ""
+        order_attr_media = " style='order: 1;'" if idx % 2 == 1 else ""
+
         services_detail_markup += f"""        <!-- {idx+1}. {s['title_ar']} -->
         <article id="{s['id']}" class="service-detail-row">
-          <div>
-            <div class="hero-tag">{s['tagline_ar']}</div>
-            <h2 style="font-size: 1.75rem; margin-bottom: var(--space-xs);">{s['title_ar']}</h2>
+          <div{order_attr_text}>
+            <div class="editorial-tag">
+              <span>القسم 0{idx+1} // مواصفة معمارية</span>
+            </div>
+            <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">{s['title_ar']}</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">{s['description_ar']}</p>
             <ul class="service-features-list" style="margin-block: var(--space-lg);">
 {features_li}
             </ul>
             <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
-              <a href="https://wa.me/971547369321?text={wa_service_msg}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <a href="https://wa.me/971547369321?text={wa_service_msg}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 <span>طلب حجز عبر واتساب</span>
               </a>
-              <a href="contact.html#{s['id']}" class="btn btn-outline">
+              <a href="contact.html#{s['id']}" class="btn btn-outline btn-sm">
                 <span>طلب عرض سعر مفصل</span>
               </a>
             </div>
           </div>
 
-          <div class="service-detail-media">
-            <img src="../{s['image'].replace('.webp', '-800.webp')}" alt="{s['alt_ar']}" width="800" height="500" loading="lazy">
+          <div{order_attr_media}>
+            <div class="service-detail-media">
+              <img src="../{s['image'].replace('.webp', '-800.webp')}" alt="{s['alt_ar']}" width="800" height="500" loading="lazy">
+            </div>
+            <div class="plate-caption">
+              <span>لوحة 02.0{idx+1} // مواصفة التشطيب المعماري</span>
+              <span>دبي</span>
+            </div>
           </div>
         </article>\n"""
 
     faqs_markup = "".join([f"""        <div>
           <h3 style="font-size: 1.125rem; margin-bottom: var(--space-xs); color: var(--color-ink);">{faq['q']}</h3>
-          <p style="color: var(--color-ink-secondary); font-size: 0.95rem; line-height: 1.6;">{faq['a']}</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6;">{faq['a']}</p>
         </div>\n""" for faq in faqs])
 
     body = f"""{head}
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
-    <section class="container" style="margin-bottom: var(--space-3xl);">
-      <div class="hero-tag">قدرات تخصصية</div>
-      <h1 style="font-size: clamp(2.25rem, 3.5vw + 0.5rem, 3.25rem); font-weight: 800; color: var(--color-ink); margin-bottom: var(--space-sm);">خدمات التنظيف الاحترافية في دبي</h1>
-      <p class="lead" style="max-width: 760px; color: var(--color-ink-secondary); font-size: 1.125rem; line-height: 1.6;">خدمات هندسية متكاملة مصممة للحفاظ على القيمة المعمارية وجمالية الأسطح الفاخرة للفلل والشقق والمكاتب في دبي.</p>
+    <section class="container page-header">
+      <div class="editorial-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>سجل المواصفات المعمارية // 6 أقسام تشغيلية &bull; دبي</span>
+      </div>
+      <h1 class="page-title">أقسام التنظيف <span class="font-serif">التجاري والسكني</span></h1>
+      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">خدمات هندسية متكاملة مصممة للحفاظ على القيمة المعمارية وجمالية الأسطح الفاخرة للفلل والشقق والمكاتب في دبي.</p>
     </section>
 
     <!-- Services Breakdown -->
@@ -688,7 +755,9 @@ def generate_services_ar():
         <div class="section-divider-line" aria-hidden="true"></div>
         <div class="section-head">
           <div class="section-head-content">
-            <div class="hero-tag">حاسبة تقدير النطاق والوقت</div>
+            <div class="editorial-tag">
+              <span>حاسبة التقدير الهندسي والوقت // مختبر دبي</span>
+            </div>
             <h2 id="estimator-heading">احسب نطاق تنظيف عقاركم والمدة التقديرية</h2>
             <p>اختر تصنيف عقاركم وحدد المساحة بالقدم المربع للاطلاع الفوري على حجم الطاقم المتخصص المقترح، والبروتوكول الفني المعتمد، والمدة الزمنية المتوقعة.</p>
           </div>
@@ -722,14 +791,16 @@ def generate_services_ar():
 
             <div>
               <label class="form-label">3. البروتوكول الفني المخصص للأسطح</label>
-              <p id="estimator-protocol" class="estimator-protocol-preview" style="color: var(--color-ink-secondary); margin-bottom: 0;">
+              <p id="estimator-protocol" class="estimator-protocol-preview" style="color: var(--color-slate); margin-bottom: 0;">
                 تلميع رخام بمحاليل محايدة، إزالة دهون المطبخ، تعقيم ترويبة الحمام، تنظيف زجاج كامل
               </p>
             </div>
           </div>
 
           <div class="estimator-results-card">
-            <div class="hero-tag" style="color: #60A5FA;">التقدير الميداني</div>
+            <div class="editorial-tag" style="margin-bottom: 0;">
+              <span style="color: #60A5FA;">التقدير الميداني الهندسي</span>
+            </div>
             <div class="estimator-stat-grid">
               <div>
                 <div class="estimator-stat-val" id="estimator-duration">3.5 ساعات تقريباً</div>
@@ -757,8 +828,10 @@ def generate_services_ar():
     <!-- FAQ Section -->
     <section class="section" style="background-color: #FFFFFF; border-top: 1px solid var(--color-border); margin-top: var(--space-4xl);">
       <div class="container" style="max-width: 860px;">
-        <div class="hero-tag">الأسئلة الشائعة</div>
-        <h2 style="font-size: 1.75rem; margin-bottom: var(--space-2xl);">إجابات على استفساراتكم المتكررة</h2>
+        <div class="editorial-tag">
+          <span>الأسئلة الشائعة // الاستفسارات الفنية</span>
+        </div>
+        <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-2xl);">إجابات على استفساراتكم المتكررة</h2>
         <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
 {faqs_markup}
         </div>
@@ -767,11 +840,14 @@ def generate_services_ar():
 
     <!-- Bottom CTA Banner -->
     <div class="container" style="padding-block: var(--space-3xl);">
-      <aside class="cta-banner" aria-label="حجز خدمة تنظيف">
+      <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="حجز خدمة تنظيف">
+        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
+          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
+        </div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
-        <p>فريقنا في بر دبي مستعد للإجابة على كافة متطلباتكم والتنسيق الفوري لمساحتكم.</p>
+        <p style="color: #CBD5E1;">فريقنا في بر دبي مستعد للإجابة على كافة متطلباتكم والتنسيق الفوري لمساحتكم.</p>
         <div class="cta-banner-actions">
-          <a href="contact.html" class="btn btn-outline" style="border-color: #FFFFFF; color: #FFFFFF;">نموذج طلب السعر</a>
+          <a href="contact.html" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.4); color: #FFFFFF;">نموذج طلب السعر</a>
           <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود الاستفسار عن حجز موعد تنظيف.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <span>تواصل عبر واتساب: 9321 736 54 971+</span>
           </a>
@@ -802,32 +878,45 @@ def generate_about_ar():
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <!-- About Hero -->
-    <section class="container" style="margin-bottom: var(--space-3xl);">
-      <div class="hero-tag">الملف التعريفي للشركة</div>
-      <h1 style="font-size: clamp(2.25rem, 3.5vw + 0.5rem, 3.25rem); font-weight: 800; color: var(--color-ink); margin-bottom: var(--space-sm);">عن بليسفول لخدمات التنظيف ذ.م.م</h1>
-      <p class="lead" style="max-width: 760px; color: var(--color-ink-secondary); font-size: 1.125rem; line-height: 1.6;">تقدم بليسفول لخدمات التنظيف ذ.م.م (Blissful Cleaning Services L.L.C) مستويات متفوقة من النظافة الهادئة والمشرقة للفلل والشقق السكنية الفاخرة والمكاتب التنفيذية في إمارة دبي.</p>
+    <section class="container page-header">
+      <div class="editorial-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>الملف المؤسسي // كيان تجاري مرخص &bull; دبي</span>
+      </div>
+      <h1 class="page-title">عن بليسفول <span class="font-serif">لخدمات التنظيف ذ.م.م</span></h1>
+      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">تقدم بليسفول لخدمات التنظيف ذ.م.م (Blissful Cleaning Services L.L.C) مستويات متفوقة من النظافة الهادئة والمشرقة للفلل والشقق السكنية الفاخرة والمكاتب التنفيذية في إمارة دبي.</p>
     </section>
 
     <!-- Operational Hub Showcase -->
     <section class="container" style="margin-bottom: var(--space-4xl);">
-      <div class="contact-layout" style="align-items: center;">
-        <div style="border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(226, 232, 240, 0.8);">
-          <img src="../assets/images/about-company.webp" alt="مقر وصالة الاستقبال والعمليات لشركة بليسفول لخدمات التنظيف" width="800" height="534" loading="lazy">
-        </div>
+      <div class="dossier-grid">
         <div>
-          <div class="hero-tag">مقر العمليات الرئيسي</div>
-          <h2 style="font-size: 1.75rem; margin-bottom: var(--space-sm);">موقع استراتيجي في قلب بر دبي</h2>
-          <p style="color: var(--color-ink-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-md);">يقع مقرنا الرئيسي في مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56، بجوار أنصار جاليري في منطقة بر دبي / الكرامة. يتيح لنا هذا الموقع الاستراتيجي انطلاقاً منظماً وسريعاً لكافة المناطق والأحياء في إمارة دبي.</p>
-          <p style="color: var(--color-ink-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-lg);">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
+          <div class="service-detail-media">
+            <img src="../assets/images/about-company.webp" alt="مقر وصالة الاستقبال والعمليات لشركة بليسفول لخدمات التنظيف" width="800" height="534" loading="lazy">
+          </div>
+          <div class="plate-caption">
+            <span>لوحة 03.1 // مركز العمليات واللوجستيات</span>
+            <span>بر دبي / الكرامة &bull; مبنى الهمسة أ</span>
+          </div>
+        </div>
+
+        <div class="dossier-card">
+          <div class="editorial-tag">
+            <span>المواصفة المؤسسية والترخيص // دائرة الاقتصاد بدبي</span>
+          </div>
+          <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-sm);">موقع استراتيجي في قلب بر دبي</h2>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-md);">يقع مقرنا الرئيسي في مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56، بجوار أنصار جاليري في منطقة بر دبي / الكرامة. يتيح لنا هذا الموقع الاستراتيجي انطلاقاً منظماً وسريعاً لكافة المناطق والأحياء في إمارة دبي.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-lg);">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
 
           <!-- Company Stamp Presentation -->
-          <div style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-xl); background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+          <div style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs);">
             <div class="stamp-container" style="margin: 0; background: none; border: none; padding: 0;">
-              <img src="../assets/brand/stamp.png" alt="الختم الرسمي لشركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="110" height="110" loading="lazy">
+              <img src="../assets/brand/stamp.png" alt="الختم الرسمي لشركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="90" height="90" loading="lazy">
             </div>
             <div>
-              <div style="font-weight: 700; color: var(--color-ink); font-size: 1rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
-              <div style="font-size: 0.875rem; color: var(--color-slate); line-height: 1.5;">امتثال قانوني وتجاري كامل وفق ضوابط واشتراطات دائرة الاقتصاد والسياحة في حكومة دبي.</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.25rem;">سجل المنشأة المعتمد</div>
+              <div style="font-weight: 700; color: var(--color-ink); font-size: 1rem; margin-bottom: 0.2rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
+              <div style="font-size: 0.8125rem; color: var(--color-slate); line-height: 1.5;">امتثال قانوني وتجاري كامل وفق ضوابط واشتراطات دائرة الاقتصاد والسياحة في حكومة دبي.</div>
             </div>
           </div>
         </div>
@@ -839,26 +928,32 @@ def generate_about_ar():
       <div class="container">
         <div class="section-head">
           <div class="section-head-content">
-            <div class="hero-tag">ركائز العمل والالتزام</div>
-            <h2 style="font-size: 1.75rem;">معاييرنا الثابتة في كل زيارة</h2>
-            <p style="color: var(--color-ink-secondary);">نلتزم بالوضوح والانضباط والجودة الملموسة دون أي مبالغات تسويقية.</p>
+            <div class="editorial-tag">
+              <span>ركائز العمل والالتزام // الميثاق التشغيلي</span>
+            </div>
+            <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink);">معاييرنا الثابتة في كل زيارة</h2>
+            <p style="color: var(--color-slate);">نلتزم بالوضوح والانضباط والجودة الملموسة دون أي مبالغات تسويقية.</p>
           </div>
         </div>
 
         <div class="trust-facts-grid">
           <div class="trust-fact-card">
+            <span class="trust-fact-code">مبدأ 01 // سلامة الخامات</span>
             <h3>مواد آمنة ومعتمدة</h3>
             <p>نستخدم تركيبات منظفة خالية من المواد الكاوية الضارة، مخصصة لحماية الرخام الإيطالي، والأخشاب الطبيعية، والمعادن المصقولة.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">مبدأ 02 // الانضباط</span>
             <h3>انضباط والتزام بالمواعيد</h3>
             <p>جدولة مرنة تناسب أوقاتكم مع تأكيد مسبق للوصول والانتهاء في الوقت المحدد دون تعطيل لجدول أعمالكم.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">مبدأ 03 // المهنية</span>
             <h3>فريق محترف وموثوق</h3>
             <p>طاقم مؤهل تم تدريبه على أعلى معايير اللباقة وحفظ الخصوصية والتعامل الاحترافي مع تفاصيل الممتلكات.</p>
           </div>
           <div class="trust-fact-card">
+            <span class="trust-fact-code">مبدأ 04 // الجودة الميدانية</span>
             <h3>معاينة مشتركة قبل الانصراف</h3>
             <p>مراجعة دقيقة لكافة الأعمال المنجزة لضمان استيفاء كافة المواصفات المتفق عليها قبل مغادرة الموقع.</p>
           </div>
@@ -868,11 +963,14 @@ def generate_about_ar():
 
     <!-- Bottom CTA -->
     <div class="container" style="padding-block: var(--space-3xl);">
-      <aside class="cta-banner" aria-label="تواصل معنا">
+      <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="تواصل معنا">
+        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
+          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
+        </div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
-        <p>تفضلوا بالتواصل مع مكتبنا في بر دبي أو مراسلتنا مباشرة عبر واتساب.</p>
+        <p style="color: #CBD5E1;">تفضلوا بالتواصل مع مكتبنا في بر دبي أو مراسلتنا مباشرة عبر واتساب.</p>
         <div class="cta-banner-actions">
-          <a href="contact.html" class="btn btn-outline" style="border-color: #FFFFFF; color: #FFFFFF;">تفاصيل الاتصال والموقع</a>
+          <a href="contact.html" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.4); color: #FFFFFF;">تفاصيل الاتصال والموقع</a>
           <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود الاستفسار عن خدماتكم.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <span>محادثة واتساب: 9321 736 54 971+</span>
           </a>
@@ -900,32 +998,41 @@ def generate_gallery_ar():
     header = header_ar("gallery")
 
     gallery_items = [
-        ("../assets/images/hero-living-room-800.webp", "غرفة معيشة مضيئة في دبي بأرضيات رخامية ناصعة"),
-        ("../assets/images/service-home-800.webp", "مطبخ عصري أنيق بأسطح براقة خالية من الشوائب"),
-        ("../assets/images/service-office-800.webp", "قاعة اجتماعات تنفيذية جاهزة للعمل والاستقبال"),
-        ("../assets/images/service-move-out-800.webp", "شقة سكنية فاخرة جاهزة للتسليم والانتقال الفوري"),
-        ("../assets/images/service-sofa-carpet-800.webp", "مفروشات وسجاد بعد الاستخلاص العميق والتنقية"),
-        ("../assets/images/service-windows-800.webp", "واجهات زجاجية كريستالية تطل على أفق مدينة دبي"),
-        ("../assets/images/service-post-construction-800.webp", "مساحة بعد إتمام أعمال التنظيف لما بعد البناء"),
-        ("../assets/images/about-company-800.webp", "صالة الاستقبال ومركز العمليات في بر دبي"),
-        ("../assets/images/texture-water-light-800.webp", "تأثيرات انعكاس الضوء والماء على الأسطح النظيفة")
+        ("../assets/images/hero-living-room-800.webp", "غرفة معيشة مضيئة في دبي بأرضيات رخامية ناصعة", "لوحة 01.1 // تشطيب صالات الاستقبال", "وسط مدينة دبي"),
+        ("../assets/images/service-home-800.webp", "مطبخ عصري أنيق بأسطح براقة خالية من الشوائب", "لوحة 01.2 // تلميع رخام المطابخ", "تلال الإمارات"),
+        ("../assets/images/service-office-800.webp", "قاعة اجتماعات تنفيذية جاهزة للعمل والاستقبال", "لوحة 01.3 // قاعات ومكاتب تنفيذية", "مركز دبي المالي (DIFC)"),
+        ("../assets/images/service-move-out-800.webp", "شقة سكنية فاخرة جاهزة للتسليم والانتقال الفوري", "لوحة 01.4 // جاهزية تسليم العقارات", "دبي مارينا"),
+        ("../assets/images/service-sofa-carpet-800.webp", "مفروشات وسجاد بعد الاستخلاص العميق والتنقية", "لوحة 01.5 // استخلاص الأقمشة والسجاد", "نخلة جميرا"),
+        ("../assets/images/service-windows-800.webp", "واجهات زجاجية كريستالية تطل على أفق مدينة دبي", "لوحة 01.6 // تنظيف الواجهات الزجاجية", "الخليج التجاري"),
+        ("../assets/images/service-post-construction-800.webp", "مساحة بعد إتمام أعمال التنظيف لما بعد البناء", "لوحة 01.7 // إزالة مخلفات البناء الدقيقة", "سيتي ووك"),
+        ("../assets/images/about-company-800.webp", "صالة الاستقبال ومركز العمليات في بر دبي", "لوحة 01.8 // مركز العمليات ببر دبي", "مبنى الهمسة أ"),
+        ("../assets/images/texture-water-light-800.webp", "تأثيرات انعكاس الضوء والماء على الأسطح النظيفة", "لوحة 01.9 // نقاء انعكاس الضوء والرخام", "بريق الأسطح")
     ]
 
-    gallery_markup = "".join([f"""        <div class="gallery-item">
-          <img src="{item[0]}" alt="{item[1]}" width="800" height="600" loading="lazy">
+    gallery_markup = "".join([f"""        <div class="gallery-plate-item gallery-item">
+          <div class="gallery-plate-media">
+            <img src="{item[0]}" alt="{item[1]}" width="800" height="600" loading="lazy">
+          </div>
+          <div class="plate-caption">
+            <span>{item[2]}</span>
+            <span>{item[3]}</span>
+          </div>
         </div>\n""" for item in gallery_items])
 
     body = f"""{head}
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
-    <section class="container" style="margin-bottom: var(--space-2xl);">
-      <div class="hero-tag">معرض المساحات المعمارية</div>
-      <h1 style="font-size: clamp(2.25rem, 3.5vw + 0.5rem, 3.25rem); font-weight: 800; color: var(--color-ink); margin-bottom: var(--space-sm);">معرض معايير وتشطيب المساحات</h1>
-      <p class="lead" style="max-width: 760px; color: var(--color-ink-secondary); font-size: 1.125rem; line-height: 1.6;">نتائج ملموسة تعكس دقة المعايير في الفلل والشقق والمقرات التنفيذية في إمارة دبي.</p>
+    <section class="container page-header">
+      <div class="editorial-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>أرشيف التشطيب المعماري // دليل المعايير البصرية &bull; دبي</span>
+      </div>
+      <h1 class="page-title">معرض معايير <span class="font-serif">وتشطيب المساحات</span></h1>
+      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">نتائج ملموسة تعكس دقة المعايير في الفلل والشقق والمقرات التنفيذية في إمارة دبي.</p>
 
       <!-- Transparency Note -->
-      <div style="padding: var(--space-md) var(--space-xl); background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.95)); border-right: 3px solid var(--color-primary); border-top: 1px solid rgba(226, 232, 240, 0.7); border-left: 1px solid rgba(226, 232, 240, 0.7); border-bottom: 1px solid rgba(226, 232, 240, 0.7); border-radius: var(--radius-lg); margin-top: var(--space-lg); font-size: 0.875rem; color: var(--color-slate); line-height: 1.5; box-shadow: var(--shadow-sm);">
-        <strong style="color: var(--color-ink);">ملاحظة الشفافية:</strong> توضح هذه الصور المعايير الهندسية وجودة التشطيب التي تلتزم بليسفول لخدمات التنظيف بتقديمها. ويتم توثيق صور المواقع قبل وبعد التنظيف لعملائنا وفق الموافقات الرسمية للمشاريع المستمرة.
+      <div style="padding: var(--space-md) var(--space-lg); background-color: var(--color-surface-subtle); border-right: 3px solid var(--color-primary); border-top: 1px solid var(--color-border); border-left: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); border-radius: var(--radius-xs); margin-top: var(--space-lg); font-size: 0.8125rem; color: var(--color-slate); line-height: 1.5;">
+        <strong style="color: var(--color-ink); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase;">ملاحظة الشفافية التوثيقية:</strong> توضح هذه اللوحات المصورة المعايير الهندسية وجودة التشطيب التي تلتزم بليسفول لخدمات التنظيف بتقديمها. ويتم توثيق صور المواقع قبل وبعد التنظيف لعملائنا وفق الموافقات الرسمية للمشاريع المستمرة.
       </div>
     </section>
 
@@ -938,11 +1045,14 @@ def generate_gallery_ar():
 
     <!-- Bottom CTA -->
     <div class="container" style="padding-block: var(--space-3xl);">
-      <aside class="cta-banner" aria-label="طلب خدمة">
+      <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="طلب خدمة">
+        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
+          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
+        </div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
-        <p>احجز جلسة تنظيف مخصصة أو تواصل مع فريقنا في بر دبي اليوم.</p>
+        <p style="color: #CBD5E1;">احجز جلسة تنظيف مخصصة أو تواصل مع فريقنا في بر دبي اليوم.</p>
         <div class="cta-banner-actions">
-          <a href="contact.html" class="btn btn-outline" style="border-color: #FFFFFF; color: #FFFFFF;">طلب عرض سعر</a>
+          <a href="contact.html" class="btn btn-outline" style="border-color: rgba(255, 255, 255, 0.4); color: #FFFFFF;">طلب عرض سعر</a>
           <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، شاهدت معرض الصور وأود حجز خدمة.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <span>واتساب: 9321 736 54 971+</span>
           </a>
@@ -972,25 +1082,30 @@ def generate_contact_ar():
     body = f"""{head}
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
-    <section class="container" style="margin-bottom: var(--space-2xl);">
-      <div class="hero-tag">مركز العمليات والتواصل في بر دبي</div>
-      <h1 style="font-size: clamp(2.25rem, 3.5vw + 0.5rem, 3.25rem); font-weight: 800; color: var(--color-ink); margin-bottom: var(--space-sm);">طلب تقدير مجاني وتواصل مباشر</h1>
-      <p class="lead" style="max-width: 760px; color: var(--color-ink-secondary); font-size: 1.125rem; line-height: 1.6;">حدد تفاصيل المساحة المطلوبة لإنشاء رسالة استفسار مسبقة الإعداد عبر واتساب، أو تفضل بالاتصال بمقرنا الرئيسي مباشرة.</p>
+    <section class="container page-header">
+      <div class="editorial-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>مكتب العمليات واللوجستيات // بر دبي &bull; 25.2474&deg; N, 55.3047&deg; E</span>
+      </div>
+      <h1 class="page-title">طلب تقدير مجاني <span class="font-serif">وتواصل مباشر</span></h1>
+      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">حدد تفاصيل المساحة المطلوبة لإنشاء رسالة استفسار مسبقة الإعداد عبر واتساب، أو تفضل بالاتصال بمقرنا الرئيسي مباشرة.</p>
     </section>
 
     <section class="container" style="margin-bottom: var(--space-4xl);">
       <div class="contact-layout">
         <!-- Direct Contacts & Office Map Link -->
         <div>
-          <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-2xl); padding: var(--space-2xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-md);">
-            <div class="hero-tag">المقر الرئيسي</div>
-            <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">بيانات المقر الرئيسي</h2>
+          <div class="contact-info-card" style="margin-bottom: var(--space-xl);">
+            <div class="editorial-tag">
+              <span>الملف المكتبي واللوجستي // بر دبي والكرامة</span>
+            </div>
+            <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-lg);">بيانات المقر الرئيسي</h2>
             
             <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
               <div class="footer-contact-item" style="color: var(--color-ink);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong>العنوان الفعلي:</strong><br>
+                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">العنوان الفعلي والإحداثيات:</strong>
                   مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56<br>
                   بجوار أنصار جاليري، بر دبي / الكرامة<br>
                   دبي، الإمارات العربية المتحدة
@@ -998,36 +1113,37 @@ def generate_contact_ar():
               </div>
 
               <!-- Clickable Google Maps Link -->
-              <div style="margin-top: -0.25rem; padding-right: 2rem;">
+              <div style="padding-right: 1.75rem;">
                 <a href="https://maps.google.com/?q=Al+Hamsa+A+Building+Burdubai+Dubai+UAE" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   <span>عرض الموقع على خرائط جوجل &larr;</span>
                 </a>
               </div>
 
               <div class="footer-contact-item" style="color: var(--color-ink);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong>أرقام الهاتف المباشرة:</strong><br>
-                  <a href="tel:+97142312956" style="color: var(--color-primary); font-weight: 600;" dir="ltr">+971 4 231 2956</a> (الهاتف المكتبي)<br>
-                  <a href="tel:+971547369321" style="color: var(--color-primary); font-weight: 600;" dir="ltr">+971 54 736 9321</a> (هاتف متحرك وواتساب)
+                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">أرقام الهاتف المباشرة:</strong>
+                  <a href="tel:+97142312956" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;" dir="ltr">+971 4 231 2956</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(الهاتف المكتبي)</span><br>
+                  <a href="tel:+971547369321" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;" dir="ltr">+971 54 736 9321</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(هاتف متحرك وواتساب)</span>
                 </div>
               </div>
 
               <div class="footer-contact-item" style="color: var(--color-ink);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong>البريد الإلكتروني الرسمي:</strong><br>
-                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-primary); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
+                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">البريد الإلكتروني للعمليات:</strong>
+                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Official Stamp Placement -->
-          <div class="stamp-container" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-xl); padding: var(--space-xl); display: flex; align-items: center; gap: var(--space-md); box-shadow: var(--shadow-sm);">
-            <img src="../assets/brand/stamp.png" alt="ختم شركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="100" height="100" loading="lazy">
+          <div class="stamp-container" style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); margin-top: 0;">
+            <img src="../assets/brand/stamp.png" alt="ختم شركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="84" height="84" loading="lazy">
             <div>
+              <div style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">الاعتماد التجاري</div>
               <div style="font-weight: 700; color: var(--color-ink); font-size: 0.9375rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
               <div style="font-size: 0.8125rem; color: var(--color-slate);">كيان تجاري مرخص ومسجل في إمارة دبي، دولة الإمارات.</div>
             </div>
@@ -1036,9 +1152,11 @@ def generate_contact_ar():
 
         <!-- Quote Form -->
         <div class="quote-card">
-          <div class="hero-tag">طلب فوري</div>
-          <h2 style="font-size: 1.5rem; margin-bottom: var(--space-xs);">إرسال طلب تقدير</h2>
-          <p style="font-size: 0.9375rem; color: var(--color-ink-secondary); margin-bottom: var(--space-xl); line-height: 1.5;">حدد تفاصيل الخدمة؛ الضغط على الإرسال يفتح محادثة واتساب مع رسالة جاهزة تتضمن كافة البيانات.</p>
+          <div class="editorial-tag">
+            <span>المواصفة الإلكترونية // توجيه مباشر</span>
+          </div>
+          <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">إرسال طلب تقدير</h2>
+          <p style="font-size: 0.9375rem; color: var(--color-slate); margin-bottom: var(--space-xl); line-height: 1.5;">حدد تفاصيل الخدمة؛ الضغط على الإرسال يفتح محادثة واتساب مع رسالة جاهزة تتضمن كافة البيانات.</p>
 
           <form id="quote-form-ar">
             <div class="form-group">
@@ -1080,8 +1198,7 @@ def generate_contact_ar():
               <textarea id="client-notes-ar" name="notes" rows="3" class="form-control" placeholder="مثال: شقة غرفتين وصالة مع زجاج الشرفة، وأرضيات رخام..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-whatsapp btn-lg" style="width: 100%; justify-content: center;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
+            <button type="submit" class="btn btn-primary btn-md" style="width: 100%; justify-content: center;">
               <span>إرسال الطلب عبر واتساب</span>
             </button>
           </form>
@@ -1163,14 +1280,17 @@ def generate_404_ar():
 
   <main id="main-content" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; padding-block: var(--space-4xl);">
     <div class="container text-center" style="max-width: 640px; text-align: center;">
-      <div class="hero-tag" style="margin-bottom: var(--space-xs);">خطأ 404</div>
-      <h1 style="font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: 1; margin-bottom: var(--space-sm); color: var(--color-primary);">404</h1>
-      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-xs);">الصفحة غير موجودة</h2>
-      <p style="color: var(--color-ink-secondary); font-size: 1rem; margin-inline: auto; margin-bottom: var(--space-2xl); line-height: 1.6;">لم نتمكن من العثور على الصفحة المطلوبة، ربما تم تغيير مسارها أو نقلها. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا مباشرة.</p>
+      <div class="editorial-meta" style="justify-content: center; margin-bottom: var(--space-sm);">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>رمز الخطأ // المسار غير متوفر &bull; مركز عمليات بر دبي</span>
+      </div>
+      <h1 style="font-family: var(--font-display); font-size: clamp(4rem, 8vw, 7rem); font-weight: 400; line-height: 1; margin-bottom: var(--space-xs); color: var(--color-ink);">404</h1>
+      <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: var(--space-xs); color: var(--color-primary);"><span class="font-serif">الصفحة غير موجودة في السجل</span></h2>
+      <p style="color: var(--color-slate); font-size: 1rem; max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-2xl); line-height: 1.6;">لم نتمكن من العثور على الصفحة المطلوبة، ربما تم تغيير مسارها أو نقلها. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا مباشرة.</p>
       
       <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
-        <a href="index.html" class="btn btn-primary btn-lg">الصفحة الرئيسية</a>
-        <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، لدي استفسار.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">مراسلة عبر واتساب</a>
+        <a href="index.html" class="btn btn-primary btn-md">العودة للرئيسية</a>
+        <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، لدي استفسار.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-md">مراسلة عبر واتساب</a>
       </div>
     </div>
   </main>
