@@ -9,11 +9,18 @@ export async function initApp() {
   // 1. Header scroll effect
   const header = document.querySelector('.site-header');
   if (header) {
+    let ticking = false;
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        header.classList.add('is-condensed');
-      } else {
-        header.classList.remove('is-condensed');
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 30) {
+            header.classList.add('is-condensed');
+          } else {
+            header.classList.remove('is-condensed');
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
