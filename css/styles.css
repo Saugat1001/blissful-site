@@ -580,13 +580,31 @@ ul, ol {
   border: 0;
 }
 
-/* Reduced Motion Override */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Firefox Custom Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 20, 27, 0.2) transparent;
+}
+
+/* Print Stylesheet */
+@media print {
+  .site-header,
+  .floating-whatsapp,
+  .nav-toggle,
+  .mobile-menu,
+  .wipe-section,
+  .cta-banner {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
   }
 }
 

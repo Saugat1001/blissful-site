@@ -54,9 +54,19 @@ export async function initApp() {
     });
   });
 
-  // 4. Quote form dispatch to WhatsApp / Email
+  // 4. Quote form dispatch to WhatsApp / Email & URL hash pre-selection
   const quoteForm = document.getElementById('quote-form');
   if (quoteForm) {
+    const serviceSelect = quoteForm.querySelector('[name="service"]');
+    if (serviceSelect && window.location.hash) {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      const serviceOptions = Array.from(serviceSelect.options);
+      const match = serviceOptions.find(opt => opt.value.toLowerCase().includes(hash.replace(/-/g, ' ')));
+      if (match) {
+        serviceSelect.value = match.value;
+      }
+    }
+
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const service = quoteForm.querySelector('[name="service"]')?.value || 'Cleaning Service';
