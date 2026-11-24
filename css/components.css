@@ -49,6 +49,81 @@
   }
 }
 
+/* Live Dubai Status Dot in Top Bar */
+.live-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  margin-inline-end: 0.35rem;
+  animation: pulseLive 2s infinite ease-in-out;
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* Section Hairline Draw */
+.section-divider-line {
+  height: 1px;
+  background-color: var(--color-border);
+  width: 100%;
+  margin-bottom: var(--space-xl);
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .section-divider-line {
+  transform-origin: right center;
+}
+
+/* Custom Minimalist Magnetic Cursor (Desktop Only) */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-100px, -100px);
+  will-change: transform;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0, 102, 219, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-100px, -100px);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  will-change: transform;
+}
+
+.custom-cursor-ring.is-hovering {
+  width: 48px;
+  height: 48px;
+  top: -24px;
+  left: -24px;
+  border-color: var(--color-primary);
+  background: rgba(0, 102, 219, 0.08);
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
 /* Site Header */
 .site-header {
   position: sticky;

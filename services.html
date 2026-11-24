@@ -72,8 +72,9 @@
           <span>WhatsApp: +971 54 736 9321</span>
         </a>
       </div>
-      <div class="top-bar-location">
-        <span>Al Hamsa A Building, Burdubai / Karama, Dubai</span>
+      <div class="top-bar-location" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="live-status-dot" aria-hidden="true"></span>
+        <span>Dubai <span id="dubai-live-time">14:50 GST</span> &bull; Burdubai Operations Active</span>
       </div>
     </div>
   </div>
@@ -346,6 +347,78 @@
       </div>
     </div>
 
+    <!-- INTERACTIVE SCOPE & DURATION ESTIMATOR WORKBENCH -->
+    <section class="estimator-section" id="scope-estimator" aria-labelledby="estimator-heading" style="margin-top: var(--space-4xl);">
+      <div class="container">
+        <div class="section-divider-line" aria-hidden="true"></div>
+        <div class="section-head">
+          <div class="section-head-content">
+            <div class="hero-tag">Bespoke Scope Configurator</div>
+            <h2 id="estimator-heading">Calculate Your Property Scope & Duration</h2>
+            <p>Select your property vertical and adjust square footage to view suggested specialist crew allocation, protocol checklist, and estimated duration.</p>
+          </div>
+        </div>
+
+        <div class="estimator-workbench">
+          <div>
+            <label class="form-label">1. Select Property Classification</label>
+            <div class="estimator-type-selector">
+              <button type="button" class="estimator-type-btn is-active" data-property-type="apartment">
+                Residential Apartment
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="villa">
+                Private Villa / Penthouse
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="office">
+                Corporate Office
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="handover">
+                Handover / Move-In
+              </button>
+            </div>
+
+            <div class="estimator-slider-wrapper">
+              <div class="estimator-slider-header">
+                <label for="estimator-size-slider" class="form-label" style="margin-bottom: 0;">2. Property Area (Square Feet)</label>
+                <span id="estimator-size-display" class="estimator-slider-val">1,200 sq ft</span>
+              </div>
+              <input type="range" id="estimator-size-slider" class="estimator-range" min="500" max="8000" step="100" value="1200" aria-label="Property square footage range slider">
+            </div>
+
+            <div>
+              <label class="form-label">3. Core Material Protocols</label>
+              <p id="estimator-protocol" class="estimator-protocol-preview" style="color: var(--color-ink-secondary); margin-bottom: 0;">
+                Marble floor pH-neutral polish, kitchen degreasing, bathroom grout sanitization, glazing wipe
+              </p>
+            </div>
+          </div>
+
+          <div class="estimator-results-card">
+            <div class="hero-tag" style="color: #60A5FA;">Scope Calculation</div>
+            <div class="estimator-stat-grid">
+              <div>
+                <div class="estimator-stat-val" id="estimator-duration">3.5 hours approx.</div>
+                <div class="estimator-stat-lbl">Estimated Session Time</div>
+              </div>
+              <div>
+                <div class="estimator-stat-val" id="estimator-crew">2 vetted specialists</div>
+                <div class="estimator-stat-lbl">Recommended Crew Allocation</div>
+              </div>
+            </div>
+
+            <p style="font-size: 0.8125rem; color: #94A3B8; margin-bottom: 0; line-height: 1.4;">
+              Includes commercial-grade HEPA filtration, surface-safe formulas, and supervisor handover sign-off.
+            </p>
+
+            <a id="estimator-whatsapp-btn" href="https://wa.me/971547369321" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" style="width: 100%; justify-content: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
+              <span>Verify Availability on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Practical FAQ Section -->
     <section class="section" style="background-color: #FFFFFF; border-top: 1px solid var(--color-border); margin-top: var(--space-4xl);">
       <div class="container" style="max-width: 860px;">
@@ -460,7 +533,12 @@
     <span>WhatsApp</span>
   </a>
 
-  <!-- Application Logic (Zero Animation Bloat) -->
+  <!-- Motion & Smooth Scroll Vendors (Deferred) -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+
+  <!-- Application Modules -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

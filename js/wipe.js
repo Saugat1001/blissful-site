@@ -1,6 +1,6 @@
 /**
- * Blissful Cleaning Services L.L.C — Signature Scroll-Driven Wipe Reveal
- * Reveals pristine clean room over dusty/sand version via GSAP ScrollTrigger + Sparkles
+ * Blissful Cleaning Services L.L.C — Architectural Horizon Wipe Reveal
+ * Crafted with GSAP ScrollTrigger + Dual Interactive Drag & Touch
  */
 
 export function initWipe() {
@@ -9,7 +9,7 @@ export function initWipe() {
   const cleanLayer = document.querySelector('.wipe-layer-clean');
   const divider = document.querySelector('.wipe-divider');
   const handle = document.querySelector('.wipe-handle');
-  const sparklesCanvas = document.querySelector('.wipe-sparkles');
+  const percentBadge = document.querySelector('.wipe-percent-readout');
 
   if (!wipeStage || !cleanLayer || !divider) return;
 
@@ -17,84 +17,18 @@ export function initWipe() {
   const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
 
   if (isReducedMotion) {
-    // Show pristine room directly without motion
     cleanLayer.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
     divider.style.display = 'none';
     if (handle) handle.style.display = 'none';
     return;
   }
 
-  // Sparkles Particle System
-  let sparkles = [];
-  let ctx = null;
-  if (sparklesCanvas) {
-    ctx = sparklesCanvas.getContext('2d');
-    const resizeCanvas = () => {
-      sparklesCanvas.width = wipeStage.clientWidth;
-      sparklesCanvas.height = wipeStage.clientHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-  }
+  let currentPercent = 50;
 
-  function addSparkles(x, y) {
-    if (!ctx) return;
-    for (let i = 0; i < 5; i++) {
-      sparkles.push({
-        x: x + (Math.random() - 0.5) * 16,
-        y: y + (Math.random() - 0.5) * 40,
-        size: Math.random() * 3.5 + 1.2,
-        alpha: 1,
-        speedX: (Math.random() - 0.5) * 2.5,
-        speedY: (Math.random() - 0.5) * 2.5 - 0.8,
-        life: 1,
-        isStar: Math.random() > 0.5
-      });
-    }
-  }
-
-  function renderSparkles() {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, sparklesCanvas.width, sparklesCanvas.height);
-    for (let i = sparkles.length - 1; i >= 0; i--) {
-      const p = sparkles[i];
-      p.x += p.speedX;
-      p.y += p.speedY;
-      p.life -= 0.025;
-      p.alpha = Math.max(0, p.life);
-
-      ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-      ctx.shadowColor = '#0066DB';
-      ctx.shadowBlur = 10;
-      ctx.beginPath();
-      if (p.isStar) {
-        // Draw 4-point sparkle star
-        const r = p.size;
-        ctx.moveTo(p.x, p.y - r);
-        ctx.lineTo(p.x + r * 0.3, p.y - r * 0.3);
-        ctx.lineTo(p.x + r, p.y);
-        ctx.lineTo(p.x + r * 0.3, p.y + r * 0.3);
-        ctx.lineTo(p.x, p.y + r);
-        ctx.lineTo(p.x - r * 0.3, p.y + r * 0.3);
-        ctx.lineTo(p.x - r, p.y);
-        ctx.lineTo(p.x - r * 0.3, p.y - r * 0.3);
-        ctx.closePath();
-      } else {
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      }
-      ctx.fill();
-
-      if (p.life <= 0) {
-        sparkles.splice(i, 1);
-      }
-    }
-    requestAnimationFrame(renderSparkles);
-  }
-  renderSparkles();
-
-  // Function to update wipe position (0 to 100)
-  function setWipePosition(percent) {
+  function updateWipe(percent) {
     const clamped = Math.max(0, Math.min(100, percent));
+    currentPercent = clamped;
+
     if (isRTL) {
       cleanLayer.style.clipPath = `polygon(${clamped}% 0, 100% 0, 100% 100%, ${clamped}% 100%)`;
       divider.style.left = `${clamped}%`;
@@ -103,54 +37,82 @@ export function initWipe() {
       divider.style.left = `${clamped}%`;
     }
 
-    if (sparklesCanvas) {
-      const px = (clamped / 100) * wipeStage.clientWidth;
-      const py = wipeStage.clientHeight * Math.random();
-      addSparkles(px, py);
+    if (handle) {
+      handle.setAttribute('aria-valuenow', Math.round(clamped));
+    }
+
+    if (percentBadge) {
+      const rounded = Math.round(isRTL ? (100 - clamped) : clamped);
+      percentBadge.textContent = isRTL ? `${rounded}% تم الإنجاز` : `${rounded}% Restored`;
     }
   }
 
-  // Check if GSAP and ScrollTrigger are available
-  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+  // 1. Initial position: 50%
+  updateWipe(50);
+
+  // 2. GSAP ScrollTrigger Scrubbing
+  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined' && wipeSection) {
     window.gsap.registerPlugin(window.ScrollTrigger);
 
     window.ScrollTrigger.create({
       trigger: wipeSection,
       start: 'top top',
-      end: '+=150%',
+      end: '+=130%',
       pin: true,
-      scrub: 0.5,
+      pinSpacing: true,
+      scrub: 0.6,
       onUpdate: (self) => {
-        const progress = self.progress; // 0.0 to 1.0
-        setWipePosition(progress * 100);
+        if (!isDragging) {
+          // Map scroll progress 0 -> 1 to percentage 10% -> 90%
+          const target = isRTL ? (90 - self.progress * 80) : (10 + self.progress * 80);
+          updateWipe(target);
+        }
       }
     });
-  } else {
-    // Fallback: Default to 50% split with interactive drag handle
-    setWipePosition(50);
   }
 
-  // Interactive Drag & Touch Support
+  // 3. Interactive Manual Drag & Touch
   let isDragging = false;
-  function handlePointerMove(e) {
+
+  function onPointerDown(e) {
+    isDragging = true;
+    wipeStage.classList.add('is-dragging');
+    window.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+  }
+
+  function onPointerMove(e) {
     if (!isDragging) return;
+    if (e.cancelable) e.preventDefault();
     const rect = wipeStage.getBoundingClientRect();
     const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-    if (!clientX) return;
     const x = clientX - rect.left;
     const percent = (x / rect.width) * 100;
-    setWipePosition(percent);
+    updateWipe(percent);
   }
 
-  wipeStage.addEventListener('mousedown', () => isDragging = true);
-  window.addEventListener('mouseup', () => isDragging = false);
-  window.addEventListener('mousemove', handlePointerMove);
+  function onPointerUp() {
+    isDragging = false;
+    wipeStage.classList.remove('is-dragging');
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
+  }
 
-  wipeStage.addEventListener('touchstart', () => isDragging = true, { passive: true });
-  window.addEventListener('touchend', () => isDragging = false);
-  window.addEventListener('touchmove', handlePointerMove, { passive: true });
+  wipeStage.addEventListener('pointerdown', onPointerDown);
 
-  console.log('[Blissful Cleaning] Signature scroll wipe initialized');
+  // 4. Keyboard Accessibility
+  if (handle) {
+    handle.addEventListener('keydown', (e) => {
+      let step = 5;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateWipe(currentPercent - step);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateWipe(currentPercent + step);
+      }
+    });
+  }
 }
-
-document.addEventListener('DOMContentLoaded', initWipe);

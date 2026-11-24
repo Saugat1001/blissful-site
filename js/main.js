@@ -1,6 +1,11 @@
 /**
  * Blissful Cleaning Services L.L.C — Core Application Logic
+ * Orchestrates navigation, forms, lightbox, interactive estimator & creative animations
  */
+
+import { initAnimations } from './animations.js';
+import { initWipe } from './wipe.js';
+import { initEstimator } from './estimator.js';
 
 export async function initApp() {
   const lang = document.documentElement.getAttribute('lang') || 'en';
@@ -93,7 +98,6 @@ export async function initApp() {
   // 5. Gallery Modal Lightbox Viewer
   const galleryItems = document.querySelectorAll('.gallery-item');
   if (galleryItems.length > 0) {
-    // Create modal element
     const modal = document.createElement('div');
     modal.className = 'gallery-modal';
     modal.setAttribute('role', 'dialog');
@@ -108,7 +112,7 @@ export async function initApp() {
     `;
 
     const img = document.createElement('img');
-    img.style.cssText = 'max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: var(--radius-lg); box-shadow: 0 25px 60px rgba(0,0,0,0.5);';
+    img.style.cssText = 'max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: var(--radius-md); box-shadow: 0 25px 60px rgba(0,0,0,0.5);';
 
     const closeBtn = document.createElement('button');
     closeBtn.innerHTML = '&times;';
@@ -159,7 +163,16 @@ export async function initApp() {
     }
   });
 
-  console.log(`[Blissful Cleaning] Core initialized (Lang: ${lang}, RTL: ${isRTL})`);
+  // 7. Initialize Creative Motion & Interactive Systems
+  try {
+    initAnimations();
+    initWipe();
+    initEstimator();
+  } catch (err) {
+    console.warn('[Blissful Cleaning] Motion init notice:', err);
+  }
+
+  console.log(`[Blissful Cleaning] Application initialized (Lang: ${lang}, RTL: ${isRTL})`);
 }
 
 document.addEventListener('DOMContentLoaded', initApp);

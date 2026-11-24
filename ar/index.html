@@ -85,8 +85,9 @@
           <span dir="ltr">+971 54 736 9321</span>
         </a>
       </div>
-      <div class="top-bar-location">
-        <span>مبنى الهمسة أ، بر دبي / الكرامة، دبي</span>
+      <div class="top-bar-location" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="live-status-dot" aria-hidden="true"></span>
+        <span>دبي <span id="dubai-live-time">14:50 GST</span> &bull; مركز عمليات بر دبي نشط</span>
       </div>
     </div>
   </div>
@@ -192,9 +193,124 @@
       </div>
     </section>
 
+    <!-- SIGNATURE HORIZON WIPE REVEAL (Interactive & Scroll-Driven) -->
+    <section class="wipe-section" aria-label="مقارنة مستوى النظافة قبل وبعد التدخل التخصصي">
+      <div class="container">
+        <div class="section-divider-line" aria-hidden="true"></div>
+        <div class="section-head" style="margin-bottom: var(--space-xl); text-align: center;">
+          <div class="section-head-content" style="max-width: 720px; margin-inline: auto;">
+            <div class="hero-tag">معيار النقاء المعماري</div>
+            <h2>التحول الدقيق: من غبار الصحراء إلى البريق المتألق</h2>
+            <p>اسحب المؤشر أفقياً أو مرر الصفحة لرؤية تأثير معاييرنا الاحترافية في إزالة الغبار الدقيق وتلميع الرخام الإيطالي واستعادة نقاء المكان.</p>
+          </div>
+        </div>
+
+        <div class="wipe-stage-wrapper" role="region" aria-label="مقارنة بصرية بين حالة المكان قبل وبعد التنظيف">
+          <div class="wipe-percent-readout">50% تم الإنجاز</div>
+
+          <!-- Dusty Room Base Layer -->
+          <div class="wipe-layer wipe-layer-dirty">
+            <picture>
+              <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile-dirty.webp" type="image/webp">
+              <img src="../assets/images/living-room-dirty.webp" alt="غرفة معيشة يعلوها غبار الصحراء الدقيق قبل التنظيف المتخصص" width="1672" height="941" loading="lazy">
+            </picture>
+            <div class="wipe-label wipe-label-dirty">قبل: غبار وترسبات</div>
+          </div>
+
+          <!-- Pristine Room Clean Layer (Clipped via Scroll & Drag) -->
+          <div class="wipe-layer wipe-layer-clean">
+            <picture>
+              <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile.webp" type="image/webp">
+              <img src="../assets/images/hero-living-room.webp" alt="غرفة معيشة متألقة بأرضيات رخامية ناصعة بعد إتمام التنظيف المتخصص" width="1672" height="941" loading="lazy">
+            </picture>
+            <div class="wipe-label wipe-label-clean">بعد: تشطيب بليسفول الفائق</div>
+          </div>
+
+          <!-- Divider & Metallic Drag Handle -->
+          <div class="wipe-divider" aria-hidden="true"></div>
+          <div class="wipe-handle" role="slider" aria-label="مؤشر سحب مقارنة مستوى النظافة" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5V7zm8 0v10l5-5-5-5z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCOPE & DURATION ESTIMATOR WORKBENCH -->
+    <section class="estimator-section" id="scope-estimator" aria-labelledby="estimator-heading">
+      <div class="container">
+        <div class="section-divider-line" aria-hidden="true"></div>
+        <div class="section-head">
+          <div class="section-head-content">
+            <div class="hero-tag">حاسبة تقدير النطاق والوقت</div>
+            <h2 id="estimator-heading">احسب نطاق تنظيف عقاركم والمدة التقديرية</h2>
+            <p>اختر تصنيف عقاركم وحدد المساحة بالقدم المربع للاطلاع الفوري على حجم الطاقم المتخصص المقترح، والبروتوكول الفني المعتمد، والمدة الزمنية المتوقعة.</p>
+          </div>
+        </div>
+
+        <div class="estimator-workbench">
+          <div>
+            <label class="form-label">1. اختر تصنيف العقار</label>
+            <div class="estimator-type-selector">
+              <button type="button" class="estimator-type-btn is-active" data-property-type="apartment">
+                شقة سكنية
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="villa">
+                فيلا خاصة / بنتهاوس
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="office">
+                مكتب تجاري / شركة
+              </button>
+              <button type="button" class="estimator-type-btn" data-property-type="handover">
+                تسليم واستلام / انتقال
+              </button>
+            </div>
+
+            <div class="estimator-slider-wrapper">
+              <div class="estimator-slider-header">
+                <label for="estimator-size-slider" class="form-label" style="margin-bottom: 0;">2. المساحة التقريبية (قدم مربع)</label>
+                <span id="estimator-size-display" class="estimator-slider-val">1,200 قدم²</span>
+              </div>
+              <input type="range" id="estimator-size-slider" class="estimator-range" min="500" max="8000" step="100" value="1200" aria-label="شريط تمرير تحديد مساحة العقار">
+            </div>
+
+            <div>
+              <label class="form-label">3. البروتوكول الفني المخصص للأسطح</label>
+              <p id="estimator-protocol" class="estimator-protocol-preview" style="color: var(--color-ink-secondary); margin-bottom: 0;">
+                تلميع رخام بمحاليل محايدة، إزالة دهون المطبخ، تعقيم ترويبة الحمام، تنظيف زجاج كامل
+              </p>
+            </div>
+          </div>
+
+          <div class="estimator-results-card">
+            <div class="hero-tag" style="color: #60A5FA;">التقدير الميداني</div>
+            <div class="estimator-stat-grid">
+              <div>
+                <div class="estimator-stat-val" id="estimator-duration">3.5 ساعات تقريباً</div>
+                <div class="estimator-stat-lbl">المدة الزمنية المتوقعة</div>
+              </div>
+              <div>
+                <div class="estimator-stat-val" id="estimator-crew">2 فنيين متخصصين</div>
+                <div class="estimator-stat-lbl">الطاقم المتخصص المقترح</div>
+              </div>
+            </div>
+
+            <p style="font-size: 0.8125rem; color: #94A3B8; margin-bottom: 0; line-height: 1.4;">
+              يشمل استخدام فلاتر HEPA عالية الكفاءة، ومركبات غير كاشطة، وإشراف ميداني كامل قبل اعتماد التسليم.
+            </p>
+
+            <a id="estimator-whatsapp-btn" href="https://wa.me/971547369321" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" style="width: 100%; justify-content: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
+              <span>تأكيد الموعد عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Cleaning Standards & Finish Quality -->
     <section class="benchmark-section" aria-labelledby="benchmark-heading">
       <div class="container">
+        <div class="section-divider-line" aria-hidden="true"></div>
         <div class="section-head">
           <div class="section-head-content">
             <h2 id="benchmark-heading">معايير النظافة وجودة التشطيب</h2>
@@ -507,7 +623,12 @@
     <span>واتساب</span>
   </a>
 
-  <!-- Application Modules (Zero Animation Bloat) -->
+  <!-- Motion & Smooth Scroll Vendors (Deferred) -->
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+
+  <!-- Application Modules -->
   <script type="module" src="../js/main.js"></script>
 
 </body>

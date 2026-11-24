@@ -72,8 +72,9 @@
           <span>WhatsApp: +971 54 736 9321</span>
         </a>
       </div>
-      <div class="top-bar-location">
-        <span>Al Hamsa A Building, Burdubai / Karama, Dubai</span>
+      <div class="top-bar-location" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="live-status-dot" aria-hidden="true"></span>
+        <span>Dubai <span id="dubai-live-time">14:50 GST</span> &bull; Burdubai Operations Active</span>
       </div>
     </div>
   </div>
@@ -332,7 +333,12 @@
     <span>WhatsApp</span>
   </a>
 
-  <!-- Application Logic (Zero Animation Bloat) -->
+  <!-- Motion & Smooth Scroll Vendors (Deferred) -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+
+  <!-- Application Modules -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
