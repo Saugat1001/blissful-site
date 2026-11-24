@@ -192,40 +192,73 @@ export function initAnimations() {
     }
   }
 
-  // 5. Desktop Subtle Magnetic Cursor
+  // 5. Desktop Domain-Crafted Cleanliness Sparkle & Aqua Droplet Cursor
   if (isDesktop) {
-    const cursorDot = document.createElement('div');
-    cursorDot.className = 'custom-cursor-dot';
-    const cursorRing = document.createElement('div');
-    cursorRing.className = 'custom-cursor-ring';
+    const cursorGleam = document.createElement('div');
+    cursorGleam.className = 'custom-cursor-gleam';
+    cursorGleam.setAttribute('aria-hidden', 'true');
+    cursorGleam.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0C12 7.5 16.5 12 24 12C16.5 12 12 16.5 12 24C12 16.5 7.5 12 0 12C7.5 12 12 7.5 12 0Z" fill="url(#sparkle-grad-cursor)"/>
+        <circle cx="12" cy="12" r="2.5" fill="#FFFFFF"/>
+        <defs>
+          <linearGradient id="sparkle-grad-cursor" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00D2FF"/>
+            <stop offset="100%" stop-color="#0066DB"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    `;
 
-    document.body.appendChild(cursorDot);
-    document.body.appendChild(cursorRing);
+    const cursorDroplet = document.createElement('div');
+    cursorDroplet.className = 'custom-cursor-droplet';
+    cursorDroplet.setAttribute('aria-hidden', 'true');
+
+    document.body.appendChild(cursorGleam);
+    document.body.appendChild(cursorDroplet);
 
     let mouseX = -100;
     let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let dropletX = -100;
+    let dropletY = -100;
 
     window.addEventListener('pointermove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      cursorGleam.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+    }, { passive: true });
+
+    // Clean Water Ripple on Click
+    window.addEventListener('pointerdown', (e) => {
+      const ripple = document.createElement('div');
+      ripple.className = 'cursor-water-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      document.body.appendChild(ripple);
+      setTimeout(() => {
+        ripple.remove();
+      }, 500);
     }, { passive: true });
 
     function renderCursor() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      dropletX += (mouseX - dropletX) * 0.16;
+      dropletY += (mouseY - dropletY) * 0.16;
+      cursorDroplet.style.transform = `translate(${dropletX}px, ${dropletY}px)`;
       requestAnimationFrame(renderCursor);
     }
     requestAnimationFrame(renderCursor);
 
     // Interactive Hover States
-    const interactives = document.querySelectorAll('a, button, .service-card, .benchmark-card, .wipe-handle');
+    const interactives = document.querySelectorAll('a, button, .service-card, .benchmark-card, .wipe-handle, .estimator-type-btn, input[type="range"]');
     interactives.forEach(el => {
-      el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hovering'));
-      el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hovering'));
+      el.addEventListener('mouseenter', () => {
+        cursorGleam.classList.add('is-hovering');
+        cursorDroplet.classList.add('is-hovering');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorGleam.classList.remove('is-hovering');
+        cursorDroplet.classList.remove('is-hovering');
+      });
     });
   }
 }
