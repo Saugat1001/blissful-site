@@ -637,10 +637,8 @@ def generate_services_ar():
 
         wa_service_msg = urllib_quote(f"مرحباً بليسفول لخدمات التنظيف، أود الاستفسار وحجز خدمة ({s['title_ar']}).")
 
-        order_style = "flex-direction: row-reverse;" if idx % 2 == 1 else ""
-
         services_detail_markup += f"""        <!-- {idx+1}. {s['title_ar']} -->
-        <article id="{s['id']}" class="contact-layout" style="align-items: center; background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2xl); {order_style}">
+        <article id="{s['id']}" class="service-detail-row">
           <div>
             <div class="hero-tag">{s['tagline_ar']}</div>
             <h2 style="font-size: 1.75rem; margin-bottom: var(--space-xs);">{s['title_ar']}</h2>
@@ -658,7 +656,7 @@ def generate_services_ar():
             </div>
           </div>
 
-          <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--color-border);">
+          <div class="service-detail-media">
             <img src="../{s['image'].replace('.webp', '-800.webp')}" alt="{s['alt_ar']}" width="800" height="500" loading="lazy">
           </div>
         </article>\n"""
@@ -813,7 +811,7 @@ def generate_about_ar():
     <!-- Operational Hub Showcase -->
     <section class="container" style="margin-bottom: var(--space-4xl);">
       <div class="contact-layout" style="align-items: center;">
-        <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--color-border);">
+        <div style="border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(226, 232, 240, 0.8);">
           <img src="../assets/images/about-company.webp" alt="مقر وصالة الاستقبال والعمليات لشركة بليسفول لخدمات التنظيف" width="800" height="534" loading="lazy">
         </div>
         <div>
@@ -823,7 +821,7 @@ def generate_about_ar():
           <p style="color: var(--color-ink-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-lg);">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
 
           <!-- Company Stamp Presentation -->
-          <div style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+          <div style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-xl); background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
             <div class="stamp-container" style="margin: 0; background: none; border: none; padding: 0;">
               <img src="../assets/brand/stamp.png" alt="الختم الرسمي لشركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="110" height="110" loading="lazy">
             </div>
@@ -926,7 +924,7 @@ def generate_gallery_ar():
       <p class="lead" style="max-width: 760px; color: var(--color-ink-secondary); font-size: 1.125rem; line-height: 1.6;">نتائج ملموسة تعكس دقة المعايير في الفلل والشقق والمقرات التنفيذية في إمارة دبي.</p>
 
       <!-- Transparency Note -->
-      <div style="padding: var(--space-md) var(--space-lg); background-color: var(--color-surface-subtle); border-right: 3px solid var(--color-primary); border-radius: var(--radius-sm); margin-top: var(--space-lg); font-size: 0.875rem; color: var(--color-slate); line-height: 1.5;">
+      <div style="padding: var(--space-md) var(--space-xl); background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.95)); border-right: 3px solid var(--color-primary); border-top: 1px solid rgba(226, 232, 240, 0.7); border-left: 1px solid rgba(226, 232, 240, 0.7); border-bottom: 1px solid rgba(226, 232, 240, 0.7); border-radius: var(--radius-lg); margin-top: var(--space-lg); font-size: 0.875rem; color: var(--color-slate); line-height: 1.5; box-shadow: var(--shadow-sm);">
         <strong style="color: var(--color-ink);">ملاحظة الشفافية:</strong> توضح هذه الصور المعايير الهندسية وجودة التشطيب التي تلتزم بليسفول لخدمات التنظيف بتقديمها. ويتم توثيق صور المواقع قبل وبعد التنظيف لعملائنا وفق الموافقات الرسمية للمشاريع المستمرة.
       </div>
     </section>
@@ -984,7 +982,7 @@ def generate_contact_ar():
       <div class="contact-layout">
         <!-- Direct Contacts & Office Map Link -->
         <div>
-          <div style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2xl); margin-bottom: var(--space-xl);">
+          <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-2xl); padding: var(--space-2xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-md);">
             <div class="hero-tag">المقر الرئيسي</div>
             <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">بيانات المقر الرئيسي</h2>
             
@@ -1027,7 +1025,7 @@ def generate_contact_ar():
           </div>
 
           <!-- Official Stamp Placement -->
-          <div class="stamp-container" style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md);">
+          <div class="stamp-container" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.98)); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: var(--radius-xl); padding: var(--space-xl); display: flex; align-items: center; gap: var(--space-md); box-shadow: var(--shadow-sm);">
             <img src="../assets/brand/stamp.png" alt="ختم شركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="100" height="100" loading="lazy">
             <div>
               <div style="font-weight: 700; color: var(--color-ink); font-size: 0.9375rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
@@ -1037,7 +1035,7 @@ def generate_contact_ar():
         </div>
 
         <!-- Quote Form -->
-        <div class="quote-card" style="border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+        <div class="quote-card">
           <div class="hero-tag">طلب فوري</div>
           <h2 style="font-size: 1.5rem; margin-bottom: var(--space-xs);">إرسال طلب تقدير</h2>
           <p style="font-size: 0.9375rem; color: var(--color-ink-secondary); margin-bottom: var(--space-xl); line-height: 1.5;">حدد تفاصيل الخدمة؛ الضغط على الإرسال يفتح محادثة واتساب مع رسالة جاهزة تتضمن كافة البيانات.</p>

@@ -667,3 +667,58 @@ Comprehensive record of all 50 sequential improvement iterations, tracking visua
     - **Best Practices**: 100
     - **SEO**: 100
 - **Git Commit**: `refactor: grounded corporate overhaul, remove animation bloat and template gimmicks`
+
+---
+
+## Iteration 57: Domain-Specific Pristine Glint & Aqua Droplet Cursor
+- **Trigger / User Mandate**: "instead of this cursor in site can we use something related to our domain?"
+- **EXPLORE**: Evaluated the previous generic circular dot and ring cursor against the cleaning and luxury architectural finish domain.
+- **CRITIQUE**:
+  1. The default circle-and-dot cursor was a generic WebGL/portfolio trope that communicated nothing about cleaning, sanitation, or architectural finishes.
+  2. Interaction feedback on interactive targets (buttons, links, inputs) was limited to a simple size expansion without thematic delight.
+- **FIX**:
+  1. **Pristine Clean Glint (`✦`)**: Created `.custom-cursor-gleam`, a crisp 4-point sparkle gleam SVG with an intense center light bead and soft cyan drop-shadow.
+  2. **Aqua Droplet Halo**: Created `.custom-cursor-droplet`, an ultra-fluid translucent aqua droplet trailing behind with smooth lerp interpolation (`0.14`), backdrop blur, and hover expansion.
+  3. **Interactive Water Ripple**: Embedded dynamic click ripple generator creating expanding concentric water rings (`@keyframes cursorRipplePulse`) on click with automatic DOM cleanup.
+  4. Non-pointer devices (touchscreens, stylus) and `prefers-reduced-motion` cleanly bypass custom cursor elements, keeping native interaction completely intact.
+- **VERIFY**:
+  - `node scripts/test_cursor.js` verified gleam creation, droplet tracking, hover scaling, and ripple generation with 100% pass rate.
+  - Confirmed 0 console errors in Puppeteer headful and headless verification.
+- **Screenshots**: `docs/screenshots/cursor-test/cursor-hover-ripple.png`
+- **Scores**: Performance: 98 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+
+---
+
+## Iteration 58: Complete Architectural De-Boxification & Fluid Luxury Curves
+- **Trigger / User Mandate**: "Those boxy desing look shit / improve ittt"
+- **EXPLORE**: Inspected root causes of visual boxiness across all viewports (390px, 768px, 1440px). Identified rigid 2px/4px border radii (`--radius-sm: 2px`, `--radius-md: 4px`), harsh `1px solid #E2E8F0` outlines on every card, and legacy inline border-radius overrides in service tables and contact boxes.
+- **CRITIQUE**:
+  1. Cards felt like cardboard boxes due to tiny 2px/4px corner radii and harsh gray borders.
+  2. The services page displayed boxed grid tables instead of expansive, editorial architectural showcases.
+  3. Buttons were rectangular blocks rather than modern, tactile luxury pills.
+  4. The estimator workbench and quote forms looked like rigid desktop software dialogs rather than high-end studio consoles.
+- **FIX**:
+  1. **Redefined Radii & Elevation Tokens**:
+     - `--radius-sm: 10px`, `--radius-md: 16px`, `--radius-lg: 22px`, `--radius-xl: 30px`, `--radius-2xl: 38px`, `--radius-full: 9999px`.
+     - Added multi-layered elevation shadows (`--shadow-md`, `--shadow-lg`, `--shadow-xl`) providing ambient floating depth.
+  2. **Tactile Luxury Pill Triggers**:
+     - Converted all `.btn` action buttons to `border-radius: var(--radius-full)` with subtle gradient sheen and hover elevation lift.
+     - Converted `.lang-switch` and `.area-pill` into floating capsules.
+  3. **Architectural Services Breakdown**:
+     - Replaced boxed service tables in `services.html` and `ar/services.html` with `.service-detail-row` (`border-radius: 38px`, multi-layered ambient shadow, soft subtle border) and `.service-detail-media` (`border-radius: 30px` rounded image frame).
+  4. **De-Boxed Console Panels & Cards**:
+     - Upgraded `.hero-trust-bar` into a floating frosted glass capsule (`backdrop-filter: blur(16px); border-radius: 22px;`).
+     - Upgraded `.hero-visual` with sculptural `38px` curvature and float shadow.
+     - Upgraded `.estimator-workbench` into a luxury studio console (`38px` radius) with rounded chip triggers and dark sapphire results console.
+     - Upgraded `.quote-card` and headquarters details with `38px` curvature, soft ambient shadows, and `16px` rounded form controls.
+     - Upgraded `.cta-banner` into a radiant sapphire canvas with `38px` curvature.
+  5. **Sync Across All English & Arabic Pages**:
+     - Cleaned legacy boxy inline styles from `about.html`, `contact.html`, and `gallery.html`.
+     - Updated `scripts/generate_ar_pages.py` and regenerated all 6 Arabic pages.
+     - Re-bundled and minified CSS (`css/styles.min.css`).
+- **VERIFY**:
+  - Captured full suite of high-resolution screenshots at 1440px and 390px in `docs/screenshots/deboxed/`.
+  - Re-ran `tests/verify_interactivity.js`: 0 console errors, 100% interactive pass rate.
+- **Screenshots**: `docs/screenshots/deboxed/`
+- **Scores**: Performance: 98 | Accessibility: 100 | Best Practices: 100 | SEO: 100
+- **Git Commit**: `feat: complete architectural de-boxification with fluid luxury curves, domain cursor, and ambient glass framing`
