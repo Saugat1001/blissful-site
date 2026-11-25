@@ -76,60 +76,61 @@ export function initAnimations() {
   const heroLedgerCells = document.querySelectorAll('.hero-ledger-cell');
   const heroVisualCard = document.querySelector('.hero-visual-card');
   const heroFloatingCard = document.querySelector('.hero-floating-card');
+  const heroFloatingBadge = document.querySelector('.hero-floating-badge');
 
   if (heroTitle) {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    tl.fromTo(heroTitle, 
-      { opacity: 0, y: 30 }, 
-      { opacity: 1, y: 0, duration: 0.65, delay: 0.05 }
+    tl.fromTo(heroTitle,
+      { opacity: 0, y: 35 },
+      { opacity: 1, y: 0, duration: 0.9, delay: 0.1 }
     );
 
     if (heroLead) {
-      tl.fromTo(heroLead, 
-        { opacity: 0, y: 15 }, 
-        { opacity: 1, y: 0, duration: 0.5 }, 
-        '-=0.45'
+      tl.fromTo(heroLead,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.65 },
+        '-=0.65'
       );
     }
 
     if (heroPills.length > 0) {
       tl.fromTo(heroPills,
-        { opacity: 0, y: 12, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05 },
-        '-=0.35'
+        { opacity: 0, y: 15, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.06 },
+        '-=0.5'
       );
     }
 
     if (heroActions) {
-      tl.fromTo(heroActions, 
-        { opacity: 0, y: 12 }, 
-        { opacity: 1, y: 0, duration: 0.45 }, 
-        '-=0.3'
+      tl.fromTo(heroActions,
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.6 },
+        '-=0.4'
       );
     }
 
     if (heroLedgerCells.length > 0) {
-      tl.fromTo(heroLedgerCells, 
-        { opacity: 0, y: 10 }, 
-        { opacity: 1, y: 0, duration: 0.4, stagger: 0.04 }, 
-        '-=0.3'
+      tl.fromTo(heroLedgerCells,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 },
+        '-=0.45'
       );
     }
 
     if (heroVisualCard) {
       tl.fromTo(heroVisualCard,
-        { opacity: 0, scale: 0.96, y: 15 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-        '-=0.65'
+        { opacity: 0, scale: 0.94, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'power2.out' },
+        '-=1.0'
       );
     }
 
     if (heroFloatingCard) {
       tl.fromTo(heroFloatingCard,
-        { opacity: 0, y: 15, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.2)' },
-        '-=0.4'
+        { opacity: 0, y: 25, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.4)' },
+        '-=0.5'
       );
       // Subtle ambient hover float
       gsap.to(heroFloatingCard, {
@@ -138,8 +139,16 @@ export function initAnimations() {
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-        delay: 0.6
+        delay: 1.2
       });
+    }
+
+    if (heroFloatingBadge) {
+      tl.fromTo(heroFloatingBadge,
+        { opacity: 0, y: -15, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'power2.out' },
+        '-=0.6'
+      );
     }
   }
 

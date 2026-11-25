@@ -139,3 +139,38 @@ html[dir="rtl"] .district-cell {
   border-right: none;
   border-left: 1px solid var(--color-border);
 }
+
+/* Editorial Atelier RTL Refinements */
+html[dir="rtl"] .editorial-kicker,
+html[dir="rtl"] .spec-tag,
+html[dir="rtl"] .protocol-box-label,
+html[dir="rtl"] .standard-spec-footer,
+html[dir="rtl"] .division-code-badge,
+html[dir="rtl"] .ledger-header-code,
+html[dir="rtl"] .ledger-header-note,
+html[dir="rtl"] .ledger-tag,
+html[dir="rtl"] .phase-meta-label,
+html[dir="rtl"] .sector-code,
+html[dir="rtl"] .sector-action,
+html[dir="rtl"] .dossier-cell-lbl,
+html[dir="rtl"] .stamp-meta {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .section-title-large,
+html[dir="rtl"] .flagship-service-title,
+html[dir="rtl"] .standard-spec-title,
+html[dir="rtl"] .ledger-row-title,
+html[dir="rtl"] .phase-title,
+html[dir="rtl"] .hub-command-title {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 901px) {
+  html[dir="rtl"] .timeline-phase-item:not(:last-child)::after {
+    left: 0;
+    right: calc(36px + var(--space-md));
+  }
+}
