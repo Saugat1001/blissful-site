@@ -528,39 +528,40 @@
 
 /* === css/variables.css === */
 :root {
-  /* Brand Palette Tokens extracted from Logo & Letterhead */
-  --color-primary: #0056C6;
-  --color-primary-dark: #00429C;
-  --color-primary-deep: #002D6E;
-  --color-primary-light: #F0F5FD;
-  --color-primary-subtle: rgba(0, 86, 198, 0.06);
+  /* Brand Palette Tokens — CoolFix Inspired Precision Cyan/Cerulean Blue */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-dark: #1E40AF;
+  --color-primary-deep: #172554;
+  --color-primary-light: #EFF6FF;
+  --color-primary-subtle: rgba(37, 99, 235, 0.08);
 
-  --color-accent: #0A6836;
-  --color-accent-dark: #074F29;
-  --color-accent-light: #F0FDF4;
-  --color-accent-subtle: rgba(10, 104, 54, 0.06);
+  --color-accent: #059669;
+  --color-accent-dark: #047857;
+  --color-accent-light: #ECFDF5;
+  --color-accent-subtle: rgba(5, 150, 105, 0.08);
 
   /* Deep Ink, Neutral Slate & Text Scale (Architectural Print Contrast) */
-  --color-ink: #0E131F;
-  --color-ink-secondary: #3A4354;
-  --color-slate: #5E697C;
-  --color-slate-light: #8491A5;
-  --color-slate-subtle: #CBD5E1;
+  --color-ink: #0A0F1D;
+  --color-ink-secondary: #334155;
+  --color-slate: #64748B;
+  --color-slate-light: #94A3B8;
+  --color-slate-subtle: #E2E8F0;
 
   /* Surfaces & Clean Whites */
-  --color-bg: #FDFDFD;
+  --color-bg: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F7F8F9;
-  --color-surface-warm: #F4F5F2;
-  --color-surface-hover: #F1F4F8;
-  --color-dark-bg: #0B0F17;
-  --color-dark-surface: #121824;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-warm: #F1F5F9;
+  --color-surface-hover: #EFF6FF;
+  --color-dark-bg: #0A0F1D;
+  --color-dark-surface: #111827;
 
   /* Hairline Architectural Dividers & Precision Rules */
-  --color-border: #E5E7EB;
-  --color-border-subtle: #F0F2F5;
+  --color-border: #E2E8F0;
+  --color-border-subtle: #F1F5F9;
   --color-border-dark: #CBD5E1;
-  --color-border-focus: #0056C6;
+  --color-border-focus: #2563EB;
 
   /* Minimal Architectural Typography System */
   --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -587,20 +588,21 @@
   --topbar-height: 38px;
   --header-height: 72px;
 
-  /* Disciplined Architectural Elevation (Tactile, Non-Bloated) */
-  --shadow-xs: 0 1px 2px rgba(14, 19, 31, 0.04);
-  --shadow-sm: 0 2px 6px rgba(14, 19, 31, 0.05);
-  --shadow-md: 0 6px 18px -2px rgba(14, 19, 31, 0.06);
-  --shadow-lg: 0 14px 34px -6px rgba(14, 19, 31, 0.08);
+  /* CoolFix Refined Card & Elevation System */
+  --shadow-xs: 0 1px 2px rgba(10, 15, 29, 0.03);
+  --shadow-sm: 0 2px 8px rgba(10, 15, 29, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(10, 15, 29, 0.06);
+  --shadow-lg: 0 20px 40px -8px rgba(10, 15, 29, 0.09);
 
-  /* Tailored Architectural Radii (Crisp, Non-Boxy, Anti-Balloon) */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  /* CoolFix Corner Radii: Signature Pill & 20px Cards */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-full: 9999px;
+  --radius-pill: 9999px;
 
   /* Native Micro-Feedback */
   --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -801,22 +803,22 @@ ul, ol {
    Bespoke Editorial Agency Direction — Zero AI Clichés — High-Character UI
    ============================================================================== */
 
-/* Top Business Utility Bar (Authentic Dubai Corporate Presence) */
+/* Top Corporate Business Bar — Minimal Sleek Utility */
 .top-bar {
   background-color: var(--color-ink);
   color: #CBD5E1;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .top-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--topbar-height);
-  padding-block: 0.35rem;
+  height: 36px;
+  padding-block: 0.25rem;
 }
 
 .top-bar-contact {
@@ -828,9 +830,10 @@ ul, ol {
 .top-bar-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #CBD5E1;
+  gap: 0.45rem;
+  color: #94A3B8;
   text-decoration: none;
+  font-weight: 500;
   transition: color var(--transition-fast);
 }
 
@@ -843,6 +846,8 @@ ul, ol {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
@@ -868,13 +873,10 @@ ul, ol {
 }
 
 @keyframes pulseLive {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
-
   50% {
     opacity: 0.4;
     transform: scale(0.8);
@@ -910,37 +912,50 @@ ul, ol {
   right: 0;
 }
 
-/* Header & Primary Navigation */
+/* Header & Primary Navigation — CoolFix Floating Island Pill */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 1000;
-  background-color: rgba(253, 253, 253, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
-  transition: padding var(--transition-fast), background-color var(--transition-fast);
+  margin: 0.75rem auto;
+  max-width: min(1200px, 94%);
+  background-color: transparent;
+  transition: all var(--transition-normal);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
+  height: 64px;
+  padding: 0.4rem 1rem 0.4rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 20px -2px rgba(10, 15, 29, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.site-header.is-condensed .header-inner {
+  box-shadow: 0 10px 30px -4px rgba(10, 15, 29, 0.1);
+  background-color: rgba(255, 255, 255, 0.96);
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.75rem;
   text-decoration: none;
   color: var(--color-ink);
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
+  border-radius: 50%;
 }
 
 .brand-text {
@@ -950,7 +965,7 @@ ul, ol {
 
 .brand-name {
   font-family: var(--font-body);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-ink);
   line-height: 1.1;
@@ -959,13 +974,13 @@ ul, ol {
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   color: var(--color-slate);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   font-weight: 500;
 }
 
-/* Navigation Menu */
+/* Nav Links Centered Pill Cluster */
 .nav-desktop {
   display: flex;
   align-items: center;
@@ -975,65 +990,84 @@ ul, ol {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 0.25rem;
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-ink-secondary);
-  padding: var(--space-xs) 0;
-  position: relative;
-  transition: color var(--transition-fast);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: all var(--transition-fast);
 }
 
-.nav-link:hover,
-.nav-link.is-active {
+.nav-link:hover {
   color: var(--color-ink);
+  background-color: var(--color-surface-warm);
+}
+
+.nav-link.is-active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
   font-weight: 600;
 }
 
 .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1.5px;
-  background-color: var(--color-ink);
-  transition: width var(--transition-fast);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  width: 100%;
+  display: none;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.65rem;
+}
+
+/* Header Phone Pill */
+.header-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-warm);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.header-phone-pill:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.header-phone-pill .live-status-dot {
+  width: 7px;
+  height: 7px;
 }
 
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--color-ink);
+  color: var(--color-ink-secondary);
   background-color: transparent;
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   text-decoration: none;
   transition: all var(--transition-fast);
 }
 
 .lang-switch:hover {
-  background-color: var(--color-surface);
-  border-color: var(--color-ink);
+  background-color: var(--color-surface-warm);
+  border-color: var(--color-border-dark);
+  color: var(--color-ink);
 }
 
 /* Mobile Nav Toggle */
@@ -1048,7 +1082,7 @@ ul, ol {
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-pill);
   z-index: 1002;
 }
 
@@ -1082,6 +1116,30 @@ ul, ol {
   }
 }
 
+@media (max-width: 768px) {
+  .header-phone-pill {
+    display: none;
+  }
+
+  .header-actions .btn {
+    display: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .site-header {
+    top: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .header-inner {
+    height: 56px;
+    padding: 0.35rem 0.75rem 0.35rem 1rem;
+  }
+}
+
 /* Mobile Menu Drawer */
 .mobile-menu {
   position: fixed;
@@ -1098,6 +1156,19 @@ ul, ol {
   transform: translateX(100%);
   transition: transform var(--transition-normal);
   overflow-y: auto;
+}
+
+@media (min-width: 1025px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+html[dir="rtl"] .mobile-menu {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
 }
 
 .mobile-menu.is-open {
@@ -1125,8 +1196,7 @@ ul, ol {
 }
 
 /* ==============================================================================
-   Buttons — Tailored Architectural Geometry & Restrained Precision
-   No Bubble Pills — No Glowing Rainbow Gradients
+   Buttons — CoolFix Precision Pill Buttons
    ============================================================================== */
 .btn {
   display: inline-flex;
@@ -1136,10 +1206,10 @@ ul, ol {
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   line-height: 1;
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-xs);
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -1155,30 +1225,30 @@ ul, ol {
 }
 
 .btn-primary {
-  background-color: var(--color-ink);
+  background-color: var(--color-primary);
   color: #FFFFFF;
-  border-color: var(--color-ink);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
 }
 
 .btn-primary:hover {
-  background-color: #000000;
-  border-color: #000000;
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
   color: #FFFFFF;
 }
 
 .btn-whatsapp {
-  background-color: var(--color-accent);
+  background-color: #059669;
   color: #FFFFFF;
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-sm);
+  border-color: #059669;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.22);
 }
 
 .btn-whatsapp:hover {
-  background-color: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
-  box-shadow: var(--shadow-md);
+  background-color: #047857;
+  border-color: #047857;
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.32);
   color: #FFFFFF;
 }
 
@@ -1189,20 +1259,118 @@ ul, ol {
 }
 
 .btn-outline:hover {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface-warm);
   border-color: var(--color-ink);
   color: var(--color-ink);
-  box-shadow: var(--shadow-xs);
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 .btn-sm {
-  padding: 0.55rem 1.15rem;
+  padding: 0.5rem 1.05rem;
   font-size: 0.8125rem;
 }
 
 .btn-lg {
   padding: 0.95rem 1.95rem;
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
+}
+
+/* ==============================================================================
+   CoolFix Signature Design Elements: Kickers, Avatar Stacks, Badges
+   ============================================================================== */
+.coolfix-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.coolfix-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.coolfix-kicker-dark {
+  color: #60A5FA;
+}
+
+.coolfix-kicker-dark::before {
+  background-color: #60A5FA;
+}
+
+.coolfix-kicker-center {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+/* Team Avatar Stack (Advantages Section) */
+.team-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--space-lg);
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(10, 15, 29, 0.04);
+}
+
+.avatar-bubbles {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  margin-right: -8px;
+  object-fit: cover;
+  background-color: var(--color-surface-warm);
+}
+
+[dir="rtl"] .avatar-bubble {
+  margin-right: 0;
+  margin-left: -8px;
+}
+
+.avatar-label {
+  margin-left: 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+[dir="rtl"] .avatar-label {
+  margin-left: 0;
+  margin-right: 14px;
+}
+
+.avatar-label-sub {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* Section Header Typography */
@@ -3400,6 +3568,709 @@ html[dir="rtl"] .estimator-type-btn {
 
 .gallery-plate-item:hover .gallery-plate-media img {
   transform: scale(1.03);
+}
+
+/* ==============================================================================
+   COOLFIX DESIGN SYSTEM — PHENOMENON STUDIO ARCHITECTURAL SUITE
+   Aesthetics: 20px/28px radii, Cerulean Blue (#2563EB), Pill geometry,
+   Interactive sticky accordion, 5-step cards, Obsidian dark canvas (#0A0F1D)
+   ============================================================================== */
+
+/* CoolFix Centered Hero */
+.coolfix-hero {
+  position: relative;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-4xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+.coolfix-hero-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.coolfix-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-md);
+  max-width: 20ch;
+}
+
+.coolfix-hero-lead {
+  font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.2rem);
+  color: var(--color-slate);
+  line-height: 1.6;
+  max-width: 64ch;
+  margin-bottom: var(--space-xl);
+}
+
+.coolfix-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3xl);
+}
+
+.coolfix-hero-frame {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(10, 15, 29, 0.12);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  position: relative;
+}
+
+.coolfix-hero-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Advantages Section (Title & Avatar stack left, Giant Typographic stats right) */
+.coolfix-advantages-section {
+  padding-block: var(--space-4xl);
+  background-color: #FFFFFF;
+}
+
+.coolfix-advantages-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-4xl);
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .coolfix-advantages-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.advantages-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.advantages-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw + 0.5rem, 3rem);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-md);
+}
+
+.advantages-lead {
+  font-size: 1.05rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+}
+
+/* CoolFix Giant Stat Ticker */
+.coolfix-stats-reel {
+  display: flex;
+  flex-direction: column;
+}
+
+.coolfix-stat-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.coolfix-stat-row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .coolfix-stat-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding-block: var(--space-lg);
+  }
+}
+
+.stat-giant-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 4vw, 4rem);
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stat-desc-wrap h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 0.25rem;
+}
+
+.stat-desc-wrap p {
+  font-size: 0.925rem;
+  color: var(--color-slate);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* ==============================================================================
+   CoolFix Interactive Services Accordion (Sticky Showcase Left, Accordion Right)
+   ============================================================================== */
+.coolfix-services-section {
+  padding-block: var(--space-4xl);
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-accordion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-3xl);
+  align-items: flex-start;
+  margin-top: var(--space-3xl);
+}
+
+@media (max-width: 960px) {
+  .services-accordion-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+/* Sticky Visual Card */
+.services-visual-sticky {
+  position: sticky;
+  top: 6.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -4px rgba(10, 15, 29, 0.06);
+}
+
+.services-visual-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-surface-warm);
+}
+
+.services-visual-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.services-visual-media.is-fading img {
+  opacity: 0.4;
+  transform: scale(1.03);
+}
+
+.services-visual-body {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.services-visual-category {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.services-visual-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 0.5rem;
+}
+
+.services-visual-desc {
+  font-size: 0.925rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.services-visual-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Accordion List */
+.services-accordion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-service-item {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.accordion-service-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-service-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.accordion-service-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.accordion-service-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-slate-light);
+  width: 28px;
+}
+
+.accordion-service-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  transition: color var(--transition-fast);
+}
+
+.accordion-service-item.is-active .accordion-service-title,
+.accordion-service-item:hover .accordion-service-title {
+  color: var(--color-primary);
+}
+
+/* Circular Arrow Button */
+.accordion-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-warm);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.accordion-service-item.is-active .accordion-arrow-btn {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+[dir="rtl"] .accordion-service-item.is-active .accordion-arrow-btn {
+  transform: rotate(-90deg);
+}
+
+.accordion-service-body {
+  display: none;
+  padding-top: var(--space-md);
+  padding-left: calc(28px + var(--space-md));
+  color: var(--color-slate);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+[dir="rtl"] .accordion-service-body {
+  padding-left: 0;
+  padding-right: calc(28px + var(--space-md));
+}
+
+.accordion-service-item.is-active .accordion-service-body {
+  display: block;
+}
+
+.accordion-specs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+}
+
+.accordion-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-secondary);
+}
+
+/* ==============================================================================
+   CoolFix 5-Step Card Deck ("How It Works")
+   ============================================================================== */
+.coolfix-steps-section {
+  padding-block: var(--space-5xl);
+  background-color: #FFFFFF;
+}
+
+.coolfix-steps-deck {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-3xl);
+}
+
+@media (max-width: 1100px) {
+  .coolfix-steps-deck {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .coolfix-steps-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coolfix-step-card {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 380px;
+  position: relative;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.coolfix-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px rgba(10, 15, 29, 0.08);
+}
+
+.coolfix-step-card.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 16px 36px -4px rgba(37, 99, 235, 0.35);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+}
+
+.step-card-num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-slate-light);
+}
+
+.coolfix-step-card.is-active .step-card-num {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.step-card-glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+.coolfix-step-card.is-active .step-card-glyph {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.step-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+  margin-bottom: var(--space-xs);
+}
+
+.coolfix-step-card.is-active .step-card-title {
+  color: #FFFFFF;
+}
+
+.step-card-desc {
+  font-size: 0.875rem;
+  color: var(--color-slate);
+  line-height: 1.55;
+  margin-bottom: var(--space-lg);
+}
+
+.coolfix-step-card.is-active .step-card-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.step-card-action {
+  margin-top: auto;
+}
+
+/* ==============================================================================
+   Obsidian Dark Section (#0A0F1D) — Reviews Carousel & FAQ
+   ============================================================================== */
+.obsidian-dark-section {
+  background-color: #0A0F1D;
+  color: #FFFFFF;
+  padding-block: var(--space-5xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.obsidian-dark-section .section-head-editorial h2,
+.obsidian-dark-section h2 {
+  color: #FFFFFF;
+}
+
+.obsidian-dark-section .section-head-editorial p,
+.obsidian-dark-section p {
+  color: #94A3B8;
+}
+
+/* Review Cards */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-3xl);
+  margin-bottom: var(--space-5xl);
+}
+
+@media (max-width: 960px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-card-dark {
+  background-color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.review-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.review-stars {
+  color: #F59E0B;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-md);
+}
+
+.review-quote {
+  font-size: 0.975rem;
+  color: #E2E8F0;
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.review-author-name {
+  font-weight: 700;
+  font-size: 0.925rem;
+  color: #FFFFFF;
+}
+
+.review-author-location {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+}
+
+/* CoolFix Dark FAQ Accordion */
+.coolfix-faq-list {
+  max-width: 860px;
+  margin: var(--space-3xl) auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.coolfix-faq-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: var(--space-lg);
+  cursor: pointer;
+}
+
+.coolfix-faq-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.coolfix-faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.coolfix-faq-q {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0;
+  transition: color var(--transition-fast);
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-q {
+  color: #60A5FA;
+}
+
+.coolfix-faq-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-icon {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: rotate(45deg);
+}
+
+.coolfix-faq-body {
+  display: none;
+  padding-top: var(--space-md);
+  color: #94A3B8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-body {
+  display: block;
+}
+
+/* ==============================================================================
+   CoolFix Bottom Re-Engagement Banner ("Breathe Easy — We've Got This")
+   ============================================================================== */
+.coolfix-bottom-banner {
+  margin: var(--space-4xl) auto var(--space-3xl);
+  max-width: 1200px;
+  border-radius: 28px;
+  background-color: #111827;
+  background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(10, 15, 29, 0.95) 100%), url('../assets/images/hero-living-room.webp');
+  background-size: cover;
+  background-position: center;
+  padding: clamp(var(--space-2xl), 5vw, var(--space-4xl)) clamp(var(--space-xl), 5vw, var(--space-3xl));
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  flex-wrap: wrap;
+  box-shadow: 0 20px 50px -10px rgba(10, 15, 29, 0.2);
+}
+
+.bottom-banner-content {
+  max-width: 600px;
+}
+
+.bottom-banner-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-xs);
+}
+
+.bottom-banner-content p {
+  color: #CBD5E1;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.bottom-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
 }
 
 /* === css/rtl.css === */

@@ -226,12 +226,134 @@ export function initAnimations() {
         }
       );
     }
+
+    // 6. CoolFix Stat Numbers Slide-Up
+    const statNums = document.querySelectorAll('.stat-giant-num');
+    if (statNums.length > 0) {
+      gsap.fromTo(statNums,
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.coolfix-stats-reel',
+            start: 'top 85%'
+          }
+        }
+      );
+    }
+
+    // CoolFix Steps Deck Reveal
+    const stepCards = document.querySelectorAll('.coolfix-step-card');
+    if (stepCards.length > 0) {
+      gsap.fromTo(stepCards,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.coolfix-steps-deck',
+            start: 'top 85%'
+          }
+        }
+      );
+    }
   }
 
-  // 5. Desktop Hero Interactive 3D Perspective Tilt & Lighting
+  // 7. CoolFix Services Interactive Vertical Accordion
+  const accordionItems = document.querySelectorAll('.accordion-service-item');
+  const stickyMediaWrap = document.getElementById('sticky-media-wrap');
+  const stickyImg = document.getElementById('sticky-service-img');
+  const stickyCat = document.getElementById('sticky-service-cat');
+  const stickyTitle = document.getElementById('sticky-service-title');
+  const stickyDesc = document.getElementById('sticky-service-desc');
+  const stickyCta = document.getElementById('sticky-service-cta');
+  const stickyLink = document.getElementById('sticky-service-link');
+
+  if (accordionItems.length > 0) {
+    accordionItems.forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.classList.contains('is-active')) return;
+
+        accordionItems.forEach(i => i.classList.remove('is-active'));
+        item.classList.add('is-active');
+
+        // Extract dataset
+        const img = item.getAttribute('data-img');
+        const cat = item.getAttribute('data-cat');
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
+        const wa = item.getAttribute('data-wa');
+        const link = item.getAttribute('data-link');
+
+        // Smooth image cross-fade
+        if (stickyMediaWrap && stickyImg && img) {
+          stickyMediaWrap.classList.add('is-fading');
+          setTimeout(() => {
+            stickyImg.src = img;
+            stickyImg.alt = title || '';
+            stickyMediaWrap.classList.remove('is-fading');
+          }, 180);
+        }
+
+        if (stickyCat && cat) stickyCat.textContent = cat;
+        if (stickyTitle && title) stickyTitle.innerHTML = title;
+        if (stickyDesc && desc) stickyDesc.textContent = desc;
+        if (stickyCta && wa) {
+          const isAr = document.documentElement.lang === 'ar';
+          if (isAr) {
+            stickyCta.href = `https://wa.me/971547369321?text=${encodeURIComponent('مرحباً بليسفول لخدمات التنظيف، أود الاستفسار عن حجز خدمة ' + decodeURIComponent(wa))}`;
+          } else {
+            stickyCta.href = `https://wa.me/971547369321?text=Hello%20Blissful%20Cleaning,%20I%20would%20like%20to%20inquire%20about%20${wa}.`;
+          }
+        }
+        if (stickyLink && link) stickyLink.href = link;
+      });
+    });
+  }
+
+  // 8. CoolFix 5-Step Card Deck Interactive Active State
+  const stepDeckCards = document.querySelectorAll('.coolfix-step-card');
+  if (stepDeckCards.length > 0) {
+    stepDeckCards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        stepDeckCards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      });
+      card.addEventListener('click', () => {
+        stepDeckCards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      });
+    });
+  }
+
+  // 9. CoolFix Dark FAQ Accordion
+  const faqItems = document.querySelectorAll('.coolfix-faq-item');
+  if (faqItems.length > 0) {
+    faqItems.forEach(item => {
+      const header = item.querySelector('.coolfix-faq-header');
+      if (header) {
+        header.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          faqItems.forEach(i => i.classList.remove('is-open'));
+          if (!isOpen) {
+            item.classList.add('is-open');
+          }
+        });
+      }
+    });
+  }
+
+  // 10. Desktop Hero Interactive 3D Perspective Tilt & Lighting
   if (isDesktop && !isReducedMotion) {
-    const heroSection = document.querySelector('.hero-section');
-    const heroCard = document.querySelector('.hero-visual-card');
+    const heroSection = document.querySelector('.hero-section, .coolfix-hero');
+    const heroCard = document.querySelector('.hero-visual-card, .coolfix-hero-frame');
 
     if (heroSection && heroCard) {
       let currentTiltX = 0;
@@ -245,8 +367,8 @@ export function initAnimations() {
         const cardCenterY = rect.top + rect.height / 2;
         const deltaX = (e.clientX - cardCenterX) / (window.innerWidth / 2);
         const deltaY = (e.clientY - cardCenterY) / (window.innerHeight / 2);
-        targetTiltX = -deltaY * 5.0; // Subtle, elegant architectural tilt
-        targetTiltY = deltaX * 6.0;
+        targetTiltX = -deltaY * 3.5;
+        targetTiltY = deltaX * 4.0;
       }, { passive: true });
 
       heroSection.addEventListener('mouseleave', () => {

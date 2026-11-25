@@ -3,22 +3,22 @@
    Bespoke Editorial Agency Direction — Zero AI Clichés — High-Character UI
    ============================================================================== */
 
-/* Top Business Utility Bar (Authentic Dubai Corporate Presence) */
+/* Top Corporate Business Bar — Minimal Sleek Utility */
 .top-bar {
   background-color: var(--color-ink);
   color: #CBD5E1;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .top-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--topbar-height);
-  padding-block: 0.35rem;
+  height: 36px;
+  padding-block: 0.25rem;
 }
 
 .top-bar-contact {
@@ -30,9 +30,10 @@
 .top-bar-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #CBD5E1;
+  gap: 0.45rem;
+  color: #94A3B8;
   text-decoration: none;
+  font-weight: 500;
   transition: color var(--transition-fast);
 }
 
@@ -45,6 +46,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
@@ -70,13 +73,10 @@
 }
 
 @keyframes pulseLive {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
-
   50% {
     opacity: 0.4;
     transform: scale(0.8);
@@ -112,37 +112,50 @@
   right: 0;
 }
 
-/* Header & Primary Navigation */
+/* Header & Primary Navigation — CoolFix Floating Island Pill */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 1000;
-  background-color: rgba(253, 253, 253, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
-  transition: padding var(--transition-fast), background-color var(--transition-fast);
+  margin: 0.75rem auto;
+  max-width: min(1200px, 94%);
+  background-color: transparent;
+  transition: all var(--transition-normal);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
+  height: 64px;
+  padding: 0.4rem 1rem 0.4rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 20px -2px rgba(10, 15, 29, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.site-header.is-condensed .header-inner {
+  box-shadow: 0 10px 30px -4px rgba(10, 15, 29, 0.1);
+  background-color: rgba(255, 255, 255, 0.96);
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.75rem;
   text-decoration: none;
   color: var(--color-ink);
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
+  border-radius: 50%;
 }
 
 .brand-text {
@@ -152,7 +165,7 @@
 
 .brand-name {
   font-family: var(--font-body);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-ink);
   line-height: 1.1;
@@ -161,13 +174,13 @@
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   color: var(--color-slate);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   font-weight: 500;
 }
 
-/* Navigation Menu */
+/* Nav Links Centered Pill Cluster */
 .nav-desktop {
   display: flex;
   align-items: center;
@@ -177,65 +190,84 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 0.25rem;
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-ink-secondary);
-  padding: var(--space-xs) 0;
-  position: relative;
-  transition: color var(--transition-fast);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: all var(--transition-fast);
 }
 
-.nav-link:hover,
-.nav-link.is-active {
+.nav-link:hover {
   color: var(--color-ink);
+  background-color: var(--color-surface-warm);
+}
+
+.nav-link.is-active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
   font-weight: 600;
 }
 
 .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1.5px;
-  background-color: var(--color-ink);
-  transition: width var(--transition-fast);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  width: 100%;
+  display: none;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.65rem;
+}
+
+/* Header Phone Pill */
+.header-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-warm);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.header-phone-pill:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.header-phone-pill .live-status-dot {
+  width: 7px;
+  height: 7px;
 }
 
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--color-ink);
+  color: var(--color-ink-secondary);
   background-color: transparent;
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   text-decoration: none;
   transition: all var(--transition-fast);
 }
 
 .lang-switch:hover {
-  background-color: var(--color-surface);
-  border-color: var(--color-ink);
+  background-color: var(--color-surface-warm);
+  border-color: var(--color-border-dark);
+  color: var(--color-ink);
 }
 
 /* Mobile Nav Toggle */
@@ -250,7 +282,7 @@
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-pill);
   z-index: 1002;
 }
 
@@ -284,6 +316,30 @@
   }
 }
 
+@media (max-width: 768px) {
+  .header-phone-pill {
+    display: none;
+  }
+
+  .header-actions .btn {
+    display: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .site-header {
+    top: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .header-inner {
+    height: 56px;
+    padding: 0.35rem 0.75rem 0.35rem 1rem;
+  }
+}
+
 /* Mobile Menu Drawer */
 .mobile-menu {
   position: fixed;
@@ -300,6 +356,19 @@
   transform: translateX(100%);
   transition: transform var(--transition-normal);
   overflow-y: auto;
+}
+
+@media (min-width: 1025px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+html[dir="rtl"] .mobile-menu {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
 }
 
 .mobile-menu.is-open {
@@ -327,8 +396,7 @@
 }
 
 /* ==============================================================================
-   Buttons — Tailored Architectural Geometry & Restrained Precision
-   No Bubble Pills — No Glowing Rainbow Gradients
+   Buttons — CoolFix Precision Pill Buttons
    ============================================================================== */
 .btn {
   display: inline-flex;
@@ -338,10 +406,10 @@
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   line-height: 1;
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-xs);
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -357,30 +425,30 @@
 }
 
 .btn-primary {
-  background-color: var(--color-ink);
+  background-color: var(--color-primary);
   color: #FFFFFF;
-  border-color: var(--color-ink);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
 }
 
 .btn-primary:hover {
-  background-color: #000000;
-  border-color: #000000;
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
   color: #FFFFFF;
 }
 
 .btn-whatsapp {
-  background-color: var(--color-accent);
+  background-color: #059669;
   color: #FFFFFF;
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-sm);
+  border-color: #059669;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.22);
 }
 
 .btn-whatsapp:hover {
-  background-color: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
-  box-shadow: var(--shadow-md);
+  background-color: #047857;
+  border-color: #047857;
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.32);
   color: #FFFFFF;
 }
 
@@ -391,20 +459,118 @@
 }
 
 .btn-outline:hover {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface-warm);
   border-color: var(--color-ink);
   color: var(--color-ink);
-  box-shadow: var(--shadow-xs);
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 .btn-sm {
-  padding: 0.55rem 1.15rem;
+  padding: 0.5rem 1.05rem;
   font-size: 0.8125rem;
 }
 
 .btn-lg {
   padding: 0.95rem 1.95rem;
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
+}
+
+/* ==============================================================================
+   CoolFix Signature Design Elements: Kickers, Avatar Stacks, Badges
+   ============================================================================== */
+.coolfix-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.coolfix-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.coolfix-kicker-dark {
+  color: #60A5FA;
+}
+
+.coolfix-kicker-dark::before {
+  background-color: #60A5FA;
+}
+
+.coolfix-kicker-center {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+/* Team Avatar Stack (Advantages Section) */
+.team-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--space-lg);
+  padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(10, 15, 29, 0.04);
+}
+
+.avatar-bubbles {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  margin-right: -8px;
+  object-fit: cover;
+  background-color: var(--color-surface-warm);
+}
+
+[dir="rtl"] .avatar-bubble {
+  margin-right: 0;
+  margin-left: -8px;
+}
+
+.avatar-label {
+  margin-left: 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+[dir="rtl"] .avatar-label {
+  margin-left: 0;
+  margin-right: 14px;
+}
+
+.avatar-label-sub {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* Section Header Typography */

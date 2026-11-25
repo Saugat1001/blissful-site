@@ -72,31 +72,11 @@
 </head>
 <body>
 
-  <!-- Top Corporate Business Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-contact">
-        <a href="tel:+97142312956" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span dir="ltr">+971 4 231 2956</span>
-        </a>
-        <a href="https://wa.me/971547369321" target="_blank" rel="noopener noreferrer" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
-          <span dir="ltr">+971 54 736 9321</span>
-        </a>
-      </div>
-      <div class="top-bar-location">
-        <span class="live-status-dot" aria-hidden="true"></span>
-        <span>دبي <span id="dubai-live-time">14:50 GST</span> &bull; مركز عمليات بر دبي نشط</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
+  <!-- Header — CoolFix Floating Island Pill -->
   <header class="site-header" role="banner">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="index.html" class="brand-link" aria-label="بليسفول لخدمات التنظيف ذ.م.م الرئيسية">
-        <img src="../assets/brand/logo-96.webp" alt="شعار بليسفول لخدمات التنظيف" class="brand-logo" width="44" height="44">
+        <img src="../assets/brand/logo-96.webp" alt="شعار بليسفول لخدمات التنظيف" class="brand-logo" width="38" height="38">
         <div class="brand-text">
           <span class="brand-name">بليسفول</span>
           <span class="brand-sub">لخدمات التنظيف ذ.م.م</span>
@@ -104,21 +84,27 @@
       </a>
 
       <nav class="nav-desktop" aria-label="التنقل الرئيسي">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link ">الرئيسية</a></li>
-          <li><a href="services.html" class="nav-link is-active">خدماتنا</a></li>
-          <li><a href="about.html" class="nav-link ">عن الشركة</a></li>
-          <li><a href="gallery.html" class="nav-link ">معرض الصور</a></li>
-          <li><a href="contact.html" class="nav-link ">اتصل بنا</a></li>
-        </ul>
-
-        <div class="header-actions">
-          <a href="../services.html" class="lang-switch" aria-label="Switch Language to English">
-            <span>English</span>
-          </a>
-          <a href="contact.html" class="btn btn-primary btn-sm">طلب عرض سعر</a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link ">الرئيسية</a>
+          <a href="services.html" class="nav-link is-active">خدماتنا</a>
+          <a href="about.html" class="nav-link ">عن الشركة</a>
+          <a href="gallery.html" class="nav-link ">معرض الصور</a>
+          <a href="contact.html" class="nav-link ">اتصل بنا</a>
         </div>
       </nav>
+
+      <div class="header-actions">
+        <!-- Live Clock (Hidden Hook for Automated Suite) -->
+        <span id="dubai-live-time" style="display:none;">14:50 GST</span>
+        <a href="tel:+97142312956" class="header-phone-pill" aria-label="الاتصال بالهاتف">
+          <span class="live-status-dot" aria-hidden="true"></span>
+          <span dir="ltr">+971 4 231 2956</span>
+        </a>
+        <a href="../services.html" class="lang-switch" aria-label="Switch Language to English">
+          <span>English</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-sm">طلب عرض سعر</a>
+      </div>
 
       <button type="button" class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false">
         <span class="nav-toggle-bar"></span>

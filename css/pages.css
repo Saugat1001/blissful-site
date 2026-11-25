@@ -1574,3 +1574,706 @@ html[dir="rtl"] .estimator-type-btn {
 .gallery-plate-item:hover .gallery-plate-media img {
   transform: scale(1.03);
 }
+
+/* ==============================================================================
+   COOLFIX DESIGN SYSTEM — PHENOMENON STUDIO ARCHITECTURAL SUITE
+   Aesthetics: 20px/28px radii, Cerulean Blue (#2563EB), Pill geometry,
+   Interactive sticky accordion, 5-step cards, Obsidian dark canvas (#0A0F1D)
+   ============================================================================== */
+
+/* CoolFix Centered Hero */
+.coolfix-hero {
+  position: relative;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-4xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+.coolfix-hero-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.coolfix-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-md);
+  max-width: 20ch;
+}
+
+.coolfix-hero-lead {
+  font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.2rem);
+  color: var(--color-slate);
+  line-height: 1.6;
+  max-width: 64ch;
+  margin-bottom: var(--space-xl);
+}
+
+.coolfix-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3xl);
+}
+
+.coolfix-hero-frame {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(10, 15, 29, 0.12);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  position: relative;
+}
+
+.coolfix-hero-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Advantages Section (Title & Avatar stack left, Giant Typographic stats right) */
+.coolfix-advantages-section {
+  padding-block: var(--space-4xl);
+  background-color: #FFFFFF;
+}
+
+.coolfix-advantages-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-4xl);
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .coolfix-advantages-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.advantages-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.advantages-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw + 0.5rem, 3rem);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-md);
+}
+
+.advantages-lead {
+  font-size: 1.05rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+}
+
+/* CoolFix Giant Stat Ticker */
+.coolfix-stats-reel {
+  display: flex;
+  flex-direction: column;
+}
+
+.coolfix-stat-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.coolfix-stat-row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .coolfix-stat-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding-block: var(--space-lg);
+  }
+}
+
+.stat-giant-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 4vw, 4rem);
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stat-desc-wrap h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 0.25rem;
+}
+
+.stat-desc-wrap p {
+  font-size: 0.925rem;
+  color: var(--color-slate);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* ==============================================================================
+   CoolFix Interactive Services Accordion (Sticky Showcase Left, Accordion Right)
+   ============================================================================== */
+.coolfix-services-section {
+  padding-block: var(--space-4xl);
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-accordion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--space-3xl);
+  align-items: flex-start;
+  margin-top: var(--space-3xl);
+}
+
+@media (max-width: 960px) {
+  .services-accordion-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+/* Sticky Visual Card */
+.services-visual-sticky {
+  position: sticky;
+  top: 6.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -4px rgba(10, 15, 29, 0.06);
+}
+
+.services-visual-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-surface-warm);
+}
+
+.services-visual-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.services-visual-media.is-fading img {
+  opacity: 0.4;
+  transform: scale(1.03);
+}
+
+.services-visual-body {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.services-visual-category {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.services-visual-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 0.5rem;
+}
+
+.services-visual-desc {
+  font-size: 0.925rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.services-visual-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Accordion List */
+.services-accordion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-service-item {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.accordion-service-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-service-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.accordion-service-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.accordion-service-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-slate-light);
+  width: 28px;
+}
+
+.accordion-service-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  transition: color var(--transition-fast);
+}
+
+.accordion-service-item.is-active .accordion-service-title,
+.accordion-service-item:hover .accordion-service-title {
+  color: var(--color-primary);
+}
+
+/* Circular Arrow Button */
+.accordion-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-warm);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.accordion-service-item.is-active .accordion-arrow-btn {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+[dir="rtl"] .accordion-service-item.is-active .accordion-arrow-btn {
+  transform: rotate(-90deg);
+}
+
+.accordion-service-body {
+  display: none;
+  padding-top: var(--space-md);
+  padding-left: calc(28px + var(--space-md));
+  color: var(--color-slate);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+[dir="rtl"] .accordion-service-body {
+  padding-left: 0;
+  padding-right: calc(28px + var(--space-md));
+}
+
+.accordion-service-item.is-active .accordion-service-body {
+  display: block;
+}
+
+.accordion-specs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+}
+
+.accordion-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-secondary);
+}
+
+/* ==============================================================================
+   CoolFix 5-Step Card Deck ("How It Works")
+   ============================================================================== */
+.coolfix-steps-section {
+  padding-block: var(--space-5xl);
+  background-color: #FFFFFF;
+}
+
+.coolfix-steps-deck {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-3xl);
+}
+
+@media (max-width: 1100px) {
+  .coolfix-steps-deck {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .coolfix-steps-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coolfix-step-card {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 380px;
+  position: relative;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.coolfix-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px rgba(10, 15, 29, 0.08);
+}
+
+.coolfix-step-card.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 16px 36px -4px rgba(37, 99, 235, 0.35);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+}
+
+.step-card-num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-slate-light);
+}
+
+.coolfix-step-card.is-active .step-card-num {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.step-card-glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+.coolfix-step-card.is-active .step-card-glyph {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.step-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+  margin-bottom: var(--space-xs);
+}
+
+.coolfix-step-card.is-active .step-card-title {
+  color: #FFFFFF;
+}
+
+.step-card-desc {
+  font-size: 0.875rem;
+  color: var(--color-slate);
+  line-height: 1.55;
+  margin-bottom: var(--space-lg);
+}
+
+.coolfix-step-card.is-active .step-card-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.step-card-action {
+  margin-top: auto;
+}
+
+/* ==============================================================================
+   Obsidian Dark Section (#0A0F1D) — Reviews Carousel & FAQ
+   ============================================================================== */
+.obsidian-dark-section {
+  background-color: #0A0F1D;
+  color: #FFFFFF;
+  padding-block: var(--space-5xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.obsidian-dark-section .section-head-editorial h2,
+.obsidian-dark-section h2 {
+  color: #FFFFFF;
+}
+
+.obsidian-dark-section .section-head-editorial p,
+.obsidian-dark-section p {
+  color: #94A3B8;
+}
+
+/* Review Cards */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-3xl);
+  margin-bottom: var(--space-5xl);
+}
+
+@media (max-width: 960px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-card-dark {
+  background-color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.review-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.review-stars {
+  color: #F59E0B;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-md);
+}
+
+.review-quote {
+  font-size: 0.975rem;
+  color: #E2E8F0;
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.review-author-name {
+  font-weight: 700;
+  font-size: 0.925rem;
+  color: #FFFFFF;
+}
+
+.review-author-location {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+}
+
+/* CoolFix Dark FAQ Accordion */
+.coolfix-faq-list {
+  max-width: 860px;
+  margin: var(--space-3xl) auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.coolfix-faq-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: var(--space-lg);
+  cursor: pointer;
+}
+
+.coolfix-faq-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.coolfix-faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.coolfix-faq-q {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0;
+  transition: color var(--transition-fast);
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-q {
+  color: #60A5FA;
+}
+
+.coolfix-faq-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-icon {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: rotate(45deg);
+}
+
+.coolfix-faq-body {
+  display: none;
+  padding-top: var(--space-md);
+  color: #94A3B8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.coolfix-faq-item.is-open .coolfix-faq-body {
+  display: block;
+}
+
+/* ==============================================================================
+   CoolFix Bottom Re-Engagement Banner ("Breathe Easy — We've Got This")
+   ============================================================================== */
+.coolfix-bottom-banner {
+  margin: var(--space-4xl) auto var(--space-3xl);
+  max-width: 1200px;
+  border-radius: 28px;
+  background-color: #111827;
+  background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(10, 15, 29, 0.95) 100%), url('../assets/images/hero-living-room.webp');
+  background-size: cover;
+  background-position: center;
+  padding: clamp(var(--space-2xl), 5vw, var(--space-4xl)) clamp(var(--space-xl), 5vw, var(--space-3xl));
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xl);
+  flex-wrap: wrap;
+  box-shadow: 0 20px 50px -10px rgba(10, 15, 29, 0.2);
+}
+
+.bottom-banner-content {
+  max-width: 600px;
+}
+
+.bottom-banner-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-xs);
+}
+
+.bottom-banner-content p {
+  color: #CBD5E1;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.bottom-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
