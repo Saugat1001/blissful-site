@@ -33,9 +33,9 @@
   --color-border-dark: #CBD5E1;
   --color-border-focus: #0056C6;
 
-  /* Editorial & Architectural Typography System */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  /* Minimal Architectural Typography System */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Space Mono', Consolas, monospace;
   --font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;

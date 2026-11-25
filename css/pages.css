@@ -26,6 +26,7 @@
     padding-top: var(--space-2xl);
     padding-bottom: var(--space-3xl);
   }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
@@ -71,15 +72,16 @@
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 4.5vw + 1rem, 4.25rem);
   color: var(--color-ink);
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   margin-bottom: var(--space-md);
 }
 
 .hero-title .font-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--color-primary);
 }
 
@@ -651,7 +653,8 @@ html[dir="rtl"] .estimator-type-btn {
 .estimator-stat-val {
   font-family: var(--font-display);
   font-size: 1.65rem;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   line-height: 1.15;
 }
@@ -684,15 +687,16 @@ html[dir="rtl"] .estimator-type-btn {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 4vw + 0.5rem, 3.75rem);
   color: var(--color-ink);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   margin-bottom: var(--space-sm);
 }
 
 .page-title .font-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--color-primary);
 }
 
