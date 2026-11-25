@@ -115,6 +115,16 @@ html[dir="rtl"] .hero-ledger-cell:last-child {
   border-left: none;
 }
 
+html[dir="rtl"] .hero-floating-card {
+  left: auto;
+  right: 18px;
+}
+
+html[dir="rtl"] .hero-floating-badge {
+  right: auto;
+  left: 16px;
+}
+
 html[dir="rtl"] .sequence-grid {
   border-left: none;
   border-right: 1px solid var(--color-border-dark);

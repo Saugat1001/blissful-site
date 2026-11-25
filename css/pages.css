@@ -4,14 +4,15 @@
    ============================================================================== */
 
 /* ==============================================================================
-   Hero Section (Asymmetric Editorial Broadsheet)
+   Hero Section (Architectural Care & Dynamic Visual Showcase)
    ============================================================================== */
 .hero-section {
   position: relative;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-  padding-top: var(--space-3xl);
+  padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
+  overflow: hidden;
 }
 
 .hero-grid {
@@ -38,59 +39,77 @@
   flex-direction: column;
 }
 
-.editorial-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  margin-bottom: var(--space-md);
-  text-transform: uppercase;
-}
-
-.editorial-meta .live-dot {
-  width: 6px;
-  height: 6px;
-  background-color: #10B981;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.hero-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--space-xs);
-}
-
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 4.5vw + 1rem, 4.25rem);
+  font-size: clamp(2.75rem, 4.5vw + 1rem, 4.35rem);
   color: var(--color-ink);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   margin-bottom: var(--space-md);
 }
 
+.hero-accent-text,
 .hero-title .font-serif {
   font-family: inherit;
   font-style: normal;
   font-weight: inherit;
   color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0369A1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .hero-lead {
   font-size: clamp(1.05rem, 0.5vw + 0.95rem, 1.2rem);
   color: var(--color-slate);
   line-height: 1.6;
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
   max-width: 62ch;
+}
+
+/* Core Service Fast-Pills */
+.hero-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-service-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 100px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.hero-service-pill:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.12);
+}
+
+.hero-service-pill .pill-spark {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  transition: transform 0.25s ease;
+}
+
+.hero-service-pill:hover .pill-spark {
+  transform: rotate(45deg) scale(1.15);
 }
 
 .hero-actions {
@@ -101,13 +120,16 @@
   margin-bottom: var(--space-2xl);
 }
 
-/* Hero Ledger Strip (Hairline Grid Columns) */
+/* Hero Ledger Strip (Hairline Grid Columns with Active Direct Links) */
 .hero-ledger-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   margin-top: var(--space-md);
+  background: #FFFFFF;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
 }
 
 @media (max-width: 640px) {
@@ -122,10 +144,17 @@
   flex-direction: column;
   gap: 0.2rem;
   border-right: 1px solid var(--color-border);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .hero-ledger-cell:last-child {
   border-right: none;
+}
+
+.hero-ledger-cell:hover {
+  background-color: var(--color-surface-subtle);
 }
 
 .ledger-label {
@@ -142,19 +171,43 @@
   color: var(--color-ink);
 }
 
-/* Hero Framed Visual */
+.ledger-action {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: 0.25rem;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero-ledger-cell:hover .ledger-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Dynamic Visual Card (3D Tilt & Specular Luster) */
 .hero-frame-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  perspective: 1200px;
+}
+
+.hero-visual-card {
+  position: relative;
+  border-radius: var(--radius-sm);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px var(--color-border);
 }
 
 .hero-visual {
   position: relative;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-surface);
 }
 
 .hero-visual img {
@@ -162,11 +215,111 @@
   height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-visual:hover img {
-  transform: scale(1.02);
+.hero-visual-card:hover .hero-visual img {
+  transform: scale(1.03);
+}
+
+/* Specular Glass Luster Sweep Across Windows */
+.hero-glass-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.2) 55%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visual-card:hover .hero-glass-sweep {
+  transform: translateX(120%);
+}
+
+/* Floating Quality Benchmark Glass Card */
+.hero-floating-card {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.16);
+  border-radius: var(--radius-xs);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.floating-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(2, 132, 199, 0.1);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.floating-card-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.floating-card-desc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-slate);
+  letter-spacing: 0.04em;
+  margin-top: 0.15rem;
+}
+
+/* Floating Active Radar Dispatch Pill */
+.hero-floating-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  padding: 0.4rem 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: radarPulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes radarPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .hero-plate-caption {

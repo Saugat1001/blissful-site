@@ -71,47 +71,83 @@ export function initAnimations() {
   // 3. Hero Entrance Choreography
   const heroTitle = document.querySelector('.hero-title');
   const heroLead = document.querySelector('.hero-lead');
+  const heroPills = document.querySelectorAll('.hero-service-pill');
   const heroActions = document.querySelector('.hero-actions');
-  const heroTrust = document.querySelector('.hero-trust-bar');
-  const heroVisual = document.querySelector('.hero-visual');
+  const heroLedgerCells = document.querySelectorAll('.hero-ledger-cell');
+  const heroVisualCard = document.querySelector('.hero-visual-card');
+  const heroFloatingCard = document.querySelector('.hero-floating-card');
+  const heroFloatingBadge = document.querySelector('.hero-floating-badge');
 
   if (heroTitle) {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
     tl.fromTo(heroTitle, 
-      { opacity: 0, y: 35 }, 
-      { opacity: 1, y: 0, duration: 0.9, delay: 0.1 }
+      { opacity: 0, y: 30 }, 
+      { opacity: 1, y: 0, duration: 0.65, delay: 0.05 }
     );
 
     if (heroLead) {
       tl.fromTo(heroLead, 
-        { opacity: 0, y: 20 }, 
-        { opacity: 1, y: 0, duration: 0.7 }, 
-        '-=0.6'
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.5 }, 
+        '-=0.45'
+      );
+    }
+
+    if (heroPills.length > 0) {
+      tl.fromTo(heroPills,
+        { opacity: 0, y: 12, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05 },
+        '-=0.35'
       );
     }
 
     if (heroActions) {
       tl.fromTo(heroActions, 
-        { opacity: 0, y: 15 }, 
-        { opacity: 1, y: 0, duration: 0.6 }, 
-        '-=0.5'
+        { opacity: 0, y: 12 }, 
+        { opacity: 1, y: 0, duration: 0.45 }, 
+        '-=0.3'
       );
     }
 
-    if (heroTrust) {
-      tl.fromTo(heroTrust.children, 
+    if (heroLedgerCells.length > 0) {
+      tl.fromTo(heroLedgerCells, 
         { opacity: 0, y: 10 }, 
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.04 }, 
+        '-=0.3'
+      );
+    }
+
+    if (heroVisualCard) {
+      tl.fromTo(heroVisualCard,
+        { opacity: 0, scale: 0.96, y: 15 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+        '-=0.65'
+      );
+    }
+
+    if (heroFloatingCard) {
+      tl.fromTo(heroFloatingCard,
+        { opacity: 0, y: 15, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.2)' },
         '-=0.4'
       );
+      // Subtle ambient hover float
+      gsap.to(heroFloatingCard, {
+        y: '-=4',
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 0.6
+      });
     }
 
-    if (heroVisual) {
-      tl.fromTo(heroVisual,
-        { opacity: 0, scale: 0.96 },
-        { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' },
-        '-=0.9'
+    if (heroFloatingBadge) {
+      tl.fromTo(heroFloatingBadge,
+        { opacity: 0, y: -10, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'power2.out' },
+        '-=0.5'
       );
     }
   }
@@ -192,78 +228,39 @@ export function initAnimations() {
     }
   }
 
-  // 5. Desktop Domain-Crafted Cleanliness Sparkle & Luster Cursor
-  if (isDesktop) {
-    const cursorGleam = document.createElement('div');
-    cursorGleam.className = 'custom-cursor-gleam';
-    cursorGleam.setAttribute('aria-hidden', 'true');
-    cursorGleam.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 0C12 7.5 16.5 12 24 12C16.5 12 12 16.5 12 24C12 16.5 7.5 12 0 12C7.5 12 12 7.5 12 0Z" fill="url(#sparkle-grad-cursor)"/>
-        <circle cx="12" cy="12" r="2.5" fill="#FFFFFF"/>
-        <defs>
-          <linearGradient id="sparkle-grad-cursor" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#00D2FF"/>
-            <stop offset="100%" stop-color="#0066DB"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    `;
+  // 5. Desktop Hero Interactive 3D Perspective Tilt & Lighting
+  if (isDesktop && !isReducedMotion) {
+    const heroSection = document.querySelector('.hero-section');
+    const heroCard = document.querySelector('.hero-visual-card');
 
-    const cursorTrail = document.createElement('div');
-    cursorTrail.className = 'custom-cursor-trail';
-    cursorTrail.setAttribute('aria-hidden', 'true');
-    cursorTrail.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C12 8 16 12 22 12C16 12 12 16 12 22C12 16 8 12 2 12C8 12 12 8 12 2Z" fill="#00D2FF" opacity="0.85"/>
-      </svg>
-    `;
+    if (heroSection && heroCard) {
+      let currentTiltX = 0;
+      let currentTiltY = 0;
+      let targetTiltX = 0;
+      let targetTiltY = 0;
 
-    document.body.appendChild(cursorGleam);
-    document.body.appendChild(cursorTrail);
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const cardCenterX = rect.left + rect.width / 2;
+        const cardCenterY = rect.top + rect.height / 2;
+        const deltaX = (e.clientX - cardCenterX) / (window.innerWidth / 2);
+        const deltaY = (e.clientY - cardCenterY) / (window.innerHeight / 2);
+        targetTiltX = -deltaY * 5.0; // Subtle, elegant architectural tilt
+        targetTiltY = deltaX * 6.0;
+      }, { passive: true });
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let trailX = -100;
-    let trailY = -100;
+      heroSection.addEventListener('mouseleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
 
-    window.addEventListener('pointermove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorGleam.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-    }, { passive: true });
-
-    // Clean Water Ripple on Click
-    window.addEventListener('pointerdown', (e) => {
-      const ripple = document.createElement('div');
-      ripple.className = 'cursor-water-ripple';
-      ripple.setAttribute('aria-hidden', 'true');
-      ripple.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-      document.body.appendChild(ripple);
-      setTimeout(() => {
-        ripple.remove();
-      }, 650);
-    }, { passive: true });
-
-    function renderCursor() {
-      trailX += (mouseX - trailX) * 0.18;
-      trailY += (mouseY - trailY) * 0.18;
-      cursorTrail.style.transform = `translate(${trailX}px, ${trailY}px)`;
-      requestAnimationFrame(renderCursor);
+      function renderHeroTilt() {
+        currentTiltX += (targetTiltX - currentTiltX) * 0.1;
+        currentTiltY += (targetTiltY - currentTiltY) * 0.1;
+        heroCard.style.transform = `perspective(1100px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+        requestAnimationFrame(renderHeroTilt);
+      }
+      requestAnimationFrame(renderHeroTilt);
     }
-    requestAnimationFrame(renderCursor);
-
-    // Interactive Hover States
-    const interactives = document.querySelectorAll('a, button, .service-card, .benchmark-card, .wipe-handle, .estimator-type-btn, input[type="range"]');
-    interactives.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursorGleam.classList.add('is-hovering');
-        cursorTrail.classList.add('is-hovering');
-      });
-      el.addEventListener('mouseleave', () => {
-        cursorGleam.classList.remove('is-hovering');
-        cursorTrail.classList.remove('is-hovering');
-      });
-    });
   }
 }
