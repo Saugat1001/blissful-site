@@ -1132,7 +1132,7 @@ html[dir="rtl"] .standard-protocol-box {
    ============================================================================== */
 .wipe-section {
   position: relative;
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 80px 80px;
@@ -1369,9 +1369,9 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .estimator-type-btn.is-active {
-  background-color: var(--color-ink);
+  background-color: var(--color-primary);
   color: #FFFFFF;
-  border-color: var(--color-ink);
+  border-color: var(--color-primary);
 }
 
 .estimator-slider-wrapper {
@@ -1400,7 +1400,7 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .estimator-results-card {
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   color: #FFFFFF;
   border-radius: var(--radius-xs);
   padding: var(--space-2xl);

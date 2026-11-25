@@ -6,8 +6,10 @@
 import { initAnimations } from './animations.js';
 import { initWipe } from './wipe.js';
 import { initEstimator } from './estimator.js';
+import { initTheme } from './theme.js';
 
 export async function initApp() {
+  initTheme();
   const lang = document.documentElement.getAttribute('lang') || 'en';
   const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
 

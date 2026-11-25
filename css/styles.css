@@ -615,6 +615,52 @@
   --safe-right: env(safe-area-inset-right, 0px);
 }
 
+/* ==============================================================================
+   Dark Theme Palette — Obsidian Luxury & Precision Midnight Contrast
+   ============================================================================== */
+[data-theme="dark"] {
+  /* Brand Palette Tokens */
+  --color-primary: #3B82F6;
+  --color-primary-hover: #60A5FA;
+  --color-primary-dark: #2563EB;
+  --color-primary-deep: #1E3A8A;
+  --color-primary-light: rgba(59, 130, 246, 0.15);
+  --color-primary-subtle: rgba(59, 130, 246, 0.1);
+
+  --color-accent: #10B981;
+  --color-accent-dark: #059669;
+  --color-accent-light: rgba(16, 185, 129, 0.15);
+  --color-accent-subtle: rgba(16, 185, 129, 0.1);
+
+  /* Deep Ink, Neutral Slate & Text Scale (Inverted for Dark Mode) */
+  --color-ink: #F8FAFC;
+  --color-ink-secondary: #CBD5E1;
+  --color-slate: #94A3B8;
+  --color-slate-light: #64748B;
+  --color-slate-subtle: #1E293B;
+
+  /* Surfaces & Obsidian Canvas */
+  --color-bg: #070B14;
+  --color-surface: #0E1526;
+  --color-surface-subtle: #131C31;
+  --color-surface-warm: #18223C;
+  --color-surface-hover: #1E2B4A;
+  --color-dark-bg: #05080F;
+  --color-dark-surface: #0E1526;
+
+  /* Hairline Precision Dividers in Dark Mode */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-dark: rgba(255, 255, 255, 0.16);
+  --color-border-focus: #3B82F6;
+
+  /* Shadows for Dark Mode */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.7);
+}
+
 
 /* === css/base.css === */
 /* ==============================================================================
@@ -1068,6 +1114,35 @@ ul, ol {
   background-color: var(--color-surface-warm);
   border-color: var(--color-border-dark);
   color: var(--color-ink);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-warm);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: scale(1.06);
+}
+
+.theme-toggle-btn svg {
+  pointer-events: none;
+  width: 17px;
+  height: 17px;
 }
 
 /* Mobile Nav Toggle */
@@ -1704,7 +1779,7 @@ html[dir="rtl"] .mobile-menu {
    Call to Action Banner (Obsidian Ink Canvas — No Orbs, No Rainbows)
    ============================================================================== */
 .cta-banner {
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   color: #FFFFFF;
   border-radius: var(--radius-sm);
   padding: var(--space-3xl);
@@ -1825,7 +1900,7 @@ select.form-control {
 
 /* Site Footer */
 .site-footer {
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   color: #CBD5E1;
   padding-top: var(--space-4xl);
   padding-bottom: var(--space-2xl);
@@ -1990,6 +2065,202 @@ select.form-control {
 
 .gallery-item:hover img {
   transform: scale(1.03);
+}
+
+/* ==============================================================================
+   Dark Theme Component Overrides
+   ============================================================================== */
+[data-theme="dark"] .site-header .header-inner {
+  background-color: rgba(14, 21, 38, 0.84);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .site-header.is-condensed .header-inner {
+  background-color: rgba(14, 21, 38, 0.96);
+  box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] .brand-link {
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .header-phone-pill {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .header-phone-pill:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .lang-switch {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .lang-switch:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .nav-toggle-bar {
+  background-color: var(--color-ink);
+}
+
+[data-theme="dark"] .mobile-menu {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .team-avatar-stack {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .coolfix-hero-frame {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .coolfix-advantages-section,
+[data-theme="dark"] .coolfix-services-section,
+[data-theme="dark"] .coolfix-steps-section {
+  background-color: transparent;
+}
+
+[data-theme="dark"] .coolfix-stat-row {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .stat-giant-num {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .services-visual-sticky {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .accordion-service-item {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .accordion-service-item:last-child {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .accordion-arrow-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .accordion-spec-chip {
+  background-color: #131C31;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-ink-secondary);
+}
+
+[data-theme="dark"] .coolfix-step-card {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .coolfix-step-card .step-card-glyph {
+  background-color: #131C31;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .coolfix-step-card.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .coolfix-step-card.is-active .step-card-glyph {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .estimator-workbench {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .estimator-type-btn {
+  background-color: #131C31;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .estimator-type-btn:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .estimator-type-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .service-detail-row,
+[data-theme="dark"] .dossier-card,
+[data-theme="dark"] .trust-fact-card,
+[data-theme="dark"] .contact-info-card,
+[data-theme="dark"] .form-card,
+[data-theme="dark"] .gallery-item,
+[data-theme="dark"] .gallery-modal-content {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .btn-outline {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: #131C31;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
 }
 
 /* === css/pages.css === */
@@ -3127,7 +3398,7 @@ html[dir="rtl"] .standard-protocol-box {
    ============================================================================== */
 .wipe-section {
   position: relative;
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 80px 80px;
@@ -3364,9 +3635,9 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .estimator-type-btn.is-active {
-  background-color: var(--color-ink);
+  background-color: var(--color-primary);
   color: #FFFFFF;
-  border-color: var(--color-ink);
+  border-color: var(--color-primary);
 }
 
 .estimator-slider-wrapper {
@@ -3395,7 +3666,7 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .estimator-results-card {
-  background-color: var(--color-ink);
+  background-color: #0A0F1D;
   color: #FFFFFF;
   border-radius: var(--radius-xs);
   padding: var(--space-2xl);

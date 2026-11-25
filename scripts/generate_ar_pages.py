@@ -92,6 +92,15 @@ def common_head_ar(title, description, canonical_page, active_page="home"):
     }}
   }}
   </script>
+  <script>
+    (function() {{
+      try {{
+        var s = localStorage.getItem('blissful-theme');
+        var p = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', s || p);
+      }} catch (e) {{}}
+    }})();
+  </script>
 </head>
 <body>
 """
@@ -126,6 +135,9 @@ def header_ar(active_page="home"):
           <span class="live-status-dot" aria-hidden="true"></span>
           <span dir="ltr">{b['phone_landline']}</span>
         </a>
+        <button type="button" class="theme-toggle-btn" aria-label="تبديل الوضع">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <a href="{en_target}" class="lang-switch" aria-label="Switch Language to English">
           <span>English</span>
         </a>
@@ -150,6 +162,10 @@ def header_ar(active_page="home"):
       <li><a href="contact.html" class="mobile-nav-link {'is-active' if active_page == 'contact' else ''}">اتصل بنا</a></li>
     </ul>
     <div style="display: flex; gap: var(--space-md); flex-direction: column; margin-top: var(--space-lg);">
+      <button type="button" class="theme-toggle-btn" style="width: auto; justify-content: flex-start; gap: 0.6rem; padding: 0.65rem 1.25rem;" aria-label="تبديل الوضع">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-toggle-text">الوضع الليلي / النهاري</span>
+      </button>
       <a href="contact.html" class="btn btn-primary btn-lg">طلب تقدير مجاني</a>
       <a href="https://wa.me/971547369321?text={urllib_quote('مرحباً بليسفول لخدمات التنظيف، أود الاستفسار عن خدماتكم.')}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">تواصل عبر واتساب</a>
       <a href="{en_target}" class="lang-switch" style="align-self: flex-start;" aria-label="Switch to English website">
@@ -1450,6 +1466,15 @@ def generate_404_ar():
   <link rel="canonical" href="https://blissfulcleaning.ae/ar/404.html">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
   <link rel="stylesheet" href="../css/styles.min.css">
+  <script>
+    (function() {{
+      try {{
+        var s = localStorage.getItem('blissful-theme');
+        var p = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', s || p);
+      }} catch (e) {{}}
+    }})();
+  </script>
 </head>
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 """
@@ -1472,7 +1497,7 @@ def generate_404_ar():
     <div class="container text-center" style="max-width: 640px; text-align: center;">
       <div class="editorial-meta" style="justify-content: center; margin-bottom: var(--space-sm);">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>رمز الخطأ // المسار غير متوفر &bull; مركز عمليات بر دبي</span>
+        <span>رمز الخطأ // 404 &bull; الصفحة غير موجودة</span>
       </div>
       <h1 style="font-family: var(--font-display); font-size: clamp(4rem, 8vw, 7rem); font-weight: 400; line-height: 1; margin-bottom: var(--space-xs); color: var(--color-ink);">404</h1>
       <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: var(--space-xs); color: var(--color-primary);"><span class="font-serif">الصفحة غير موجودة في السجل</span></h2>
