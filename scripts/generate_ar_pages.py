@@ -380,12 +380,6 @@ def generate_index_ar():
                 <span class="floating-card-desc">مواد متعادلة &bull; بدون شوائب &bull; معايير هندسية</span>
               </div>
             </div>
-
-            <!-- Floating Active Radar Dispatch Pill -->
-            <div class="hero-floating-badge hero-floating-top" aria-hidden="true">
-              <span class="radar-dot"></span>
-              <span class="radar-text">عمليات بر دبي &bull; جاهزية وتغطية فورية</span>
-            </div>
           </div>
 
           <div class="hero-plate-caption">

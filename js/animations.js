@@ -76,7 +76,6 @@ export function initAnimations() {
   const heroLedgerCells = document.querySelectorAll('.hero-ledger-cell');
   const heroVisualCard = document.querySelector('.hero-visual-card');
   const heroFloatingCard = document.querySelector('.hero-floating-card');
-  const heroFloatingBadge = document.querySelector('.hero-floating-badge');
 
   if (heroTitle) {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -141,14 +140,6 @@ export function initAnimations() {
         ease: 'sine.inOut',
         delay: 0.6
       });
-    }
-
-    if (heroFloatingBadge) {
-      tl.fromTo(heroFloatingBadge,
-        { opacity: 0, y: -10, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'power2.out' },
-        '-=0.5'
-      );
     }
   }
 
