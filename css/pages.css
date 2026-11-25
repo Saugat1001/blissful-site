@@ -1133,6 +1133,9 @@ html[dir="rtl"] .standard-protocol-box {
 .wipe-section {
   position: relative;
   background-color: var(--color-ink);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
   color: #FFFFFF;
   padding-block: var(--space-4xl);
   overflow: hidden;
