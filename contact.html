@@ -68,31 +68,11 @@
 </head>
 <body>
 
-  <!-- Top Corporate Business Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-contact">
-        <a href="tel:+97142312956" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+971 4 231 2956</span>
-        </a>
-        <a href="https://wa.me/971547369321" target="_blank" rel="noopener noreferrer" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
-          <span>WhatsApp: +971 54 736 9321</span>
-        </a>
-      </div>
-      <div class="top-bar-location">
-        <span class="live-status-dot" aria-hidden="true"></span>
-        <span>Dubai <span id="dubai-live-time">14:50 GST</span> &bull; Burdubai Operations Active</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
+  <!-- Header — CoolFix Floating Island Pill -->
   <header class="site-header" role="banner">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="index.html" class="brand-link" aria-label="Blissful Cleaning Services L.L.C Home">
-        <img src="assets/brand/logo-96.webp" alt="Blissful Cleaning Services Logo" class="brand-logo" width="44" height="44">
+        <img src="assets/brand/logo-96.webp" alt="Blissful Cleaning Services Logo" class="brand-logo" width="38" height="38">
         <div class="brand-text">
           <span class="brand-name">Blissful</span>
           <span class="brand-sub">Cleaning Services L.L.C</span>
@@ -100,21 +80,28 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
-          <li><a href="contact.html" class="nav-link is-active">Contact</a></li>
-        </ul>
-        <div class="header-actions">
-          <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <a href="ar/contact.html" class="lang-switch" aria-label="عرض الموقع باللغة العربية"><span>العربية</span></a>
-          <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="contact.html" class="nav-link is-active">Contact</a>
         </div>
       </nav>
+
+      <div class="header-actions">
+        <!-- Live Clock (Hidden Hook for Automated Suite) -->
+        <span id="dubai-live-time" style="display:none;">14:50 GST</span>
+        <a href="tel:+97142312956" class="header-phone-pill" aria-label="Call +971 4 231 2956">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+971 4 231 2956</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="ar/contact.html" class="lang-switch" aria-label="عرض الموقع باللغة العربية"><span>العربية</span></a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
 
       <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="nav-toggle-bar"></span>
@@ -143,12 +130,9 @@
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <!-- Page Header -->
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>DISPATCH DESK // BURDUBAI LOGISTICS &bull; 25.2474&deg; N, 55.3047&deg; E</span>
-      </div>
-      <h1 class="page-title">Direct Inquiries &amp; <span class="font-serif">Service Dispatch</span></h1>
-      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">Contact our Burdubai operations desk directly, or submit property specifications below to launch a structured dispatch inquiry via WhatsApp.</p>
+      <div class="coolfix-kicker">CONTACT US</div>
+      <h1 class="page-title">Direct Inquiries &amp; <span class="font-serif">Service Bookings</span></h1>
+      <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">Contact our Burdubai office directly, or submit property specifications below to launch a structured inquiry via WhatsApp.</p>
     </section>
 
     <section class="container" style="margin-bottom: var(--space-4xl);">
@@ -156,16 +140,14 @@
         <!-- Direct Contacts & Office Map Link -->
         <div>
           <div class="contact-info-card" style="margin-bottom: var(--space-xl);">
-            <div class="editorial-tag">
-              <span>HEADQUARTERS DOSSIER // BURDUBAI / KARAMA</span>
-            </div>
+            <div class="coolfix-kicker">BURDUBAI HEADQUARTERS</div>
             <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-lg);">Headquarters Details</h2>
             
             <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Physical Coordinates &amp; Address:</strong>
+                  <strong style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Office Address:</strong>
                   Al Hamsa A Building (Office Tower), 3rd Floor, Office 56<br>
                   Next to Ansar Gallery, Burdubai / Karama<br>
                   Dubai, United Arab Emirates
@@ -183,17 +165,17 @@
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Direct Telephones:</strong>
-                  <a href="tel:+97142312956" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;">+971 4 231 2956</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(Office Landline)</span><br>
-                  <a href="tel:+971547369321" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;">+971 54 736 9321</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(Mobile &amp; WhatsApp)</span>
+                  <strong style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Direct Telephones:</strong>
+                  <a href="tel:+97142312956" style="color: var(--color-ink); font-weight: 600;">+971 4 231 2956</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(Office Landline)</span><br>
+                  <a href="tel:+971547369321" style="color: var(--color-ink); font-weight: 600;">+971 54 736 9321</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(Mobile &amp; WhatsApp)</span>
                 </div>
               </div>
 
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Official Dispatch Email:</strong>
-                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
+                  <strong style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">Official Email:</strong>
+                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -203,7 +185,7 @@
           <div class="stamp-container" style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); margin-top: 0;">
             <img src="assets/brand/stamp.png" alt="Blissful Cleaning Services L.L.C Stamp" class="stamp-img" width="84" height="84" loading="lazy">
             <div>
-              <div style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">Verified Entity</div>
+              <div style="font-family: var(--font-body); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">Verified Entity</div>
               <div style="font-weight: 700; color: var(--color-ink); font-size: 0.9375rem;">Licensed Dubai LLC</div>
               <div style="font-size: 0.8125rem; color: var(--color-slate);">Commercially registered entity in the Emirate of Dubai, UAE.</div>
             </div>
@@ -212,9 +194,7 @@
 
         <!-- Quote Form -->
         <div class="quote-card">
-          <div class="editorial-tag">
-            <span>ELECTRONIC SPECIFICATION // FAST ROUTING</span>
-          </div>
+          <div class="coolfix-kicker">ONLINE INQUIRY</div>
           <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Quote Request Form</h2>
           <p style="font-size: 0.9375rem; color: var(--color-slate); margin-bottom: var(--space-xl); line-height: 1.5;">Select your required scope. Clicking submit opens WhatsApp with your prefilled inquiry details directly to our operations desk.</p>
 

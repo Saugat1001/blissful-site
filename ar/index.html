@@ -106,7 +106,7 @@
         <!-- Live Clock (Hidden Hook for Automated Suite) -->
         <span id="dubai-live-time" style="display:none;">14:50 GST</span>
         <a href="tel:+97142312956" class="header-phone-pill" aria-label="الاتصال بالهاتف">
-          <span class="live-status-dot" aria-hidden="true"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span dir="ltr">+971 4 231 2956</span>
         </a>
         <button type="button" class="theme-toggle-btn" aria-label="تبديل الوضع">
@@ -149,28 +149,33 @@
   </div>
 
   <main id="main-content">
-    <!-- HERO SECTION — COOLFIX CENTERED AIRY COMPOSITION -->
-    <section class="coolfix-hero" aria-labelledby="hero-heading">
-      <div class="container coolfix-hero-inner">
-        <div class="coolfix-kicker coolfix-kicker-center">عناية معمارية وترميم تخصصي بدبي</div>
-        <h1 id="hero-heading" class="coolfix-hero-title">العناية المعمارية والترميم الفاخر &mdash; عندما تبحث عن الإتقان التام</h1>
-        <p class="coolfix-hero-lead">حلول تطهير دقيقة، جلي ومعالجة الرخام الطبيعي، وتنظيف تسليم واستلام العقارات الفاخرة للفلل الخاصة والمكاتب التنفيذية في دبي وفق بروتوكولات هندسية معتمدة.</p>
-        
-        <div class="coolfix-hero-actions">
-          <a href="contact.html" class="btn btn-primary btn-lg">
-            <span>طلب حجز خدمة</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: rotate(180deg);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-          <a href="#coolfix-services" class="btn btn-outline btn-lg">خدماتنا التخصصية</a>
-        </div>
+    <!-- IMMERSIVE COOLFIX HERO CANVAS -->
+    <section class="coolfix-hero-canvas" aria-labelledby="hero-heading">
+      <div class="hero-canvas-backdrop" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
+          <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
+          <img src="../assets/images/hero-living-room.webp" alt="تصميم داخلي لغرفة معيشة فاخرة في دبي مع أرضيات رخامية مصقولة وإضاءة بانورامية" width="1672" height="941" fetchpriority="high" class="hero-canvas-img">
+        </picture>
+        <div class="hero-canvas-tint"></div>
+      </div>
 
-        <!-- Wide Showcase Visual Frame -->
-        <div class="coolfix-hero-frame">
-          <picture>
-            <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
-            <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
-            <img src="../assets/images/hero-living-room.webp" alt="تصميم داخلي لغرفة معيشة فاخرة في دبي مع أرضيات رخامية مصقولة وإضاءة بانورامية" width="1672" height="941" fetchpriority="high">
-          </picture>
+      <div class="container hero-canvas-content">
+        <h1 id="hero-heading" class="coolfix-hero-title">
+          العناية المعمارية والترميم الفاخر &mdash; عندما تبحث عن الإتقان التام.
+        </h1>
+
+        <p class="coolfix-hero-lead">
+          تطهير فائق الدقة. جلي ومعالجة الرخام الطبيعي.<br>
+          ضمان الرضا التام بنسبة 100% في كافة أنحاء دبي.
+        </p>
+
+        <div class="coolfix-hero-actions">
+          <a href="contact.html" class="btn btn-hero-primary btn-lg">
+            <span>طلب حجز خدمة</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#coolfix-services" class="btn btn-hero-frosted btn-lg">خدماتنا التخصصية</a>
         </div>
       </div>
     </section>
@@ -420,9 +425,7 @@
     <section class="wipe-section" aria-labelledby="wipe-heading">
       <div class="container">
         <div class="wipe-header">
-          <div class="editorial-tag" style="color: #93C5FD; justify-content: center;">
-            <span>معيار استعادة المواد والأسطح // مختبر دبي</span>
-          </div>
+          <div class="coolfix-kicker coolfix-kicker-center" style="color: #93C5FD; border-color: rgba(147, 197, 253, 0.3); background-color: rgba(147, 197, 253, 0.1);">مقارنة الفارق قبل وبعد التنظيف</div>
           <h2 id="wipe-heading">استعادة نقاء المواد وجودتها الأصلية</h2>
           <p>اسحب الفاصل للكشف عن كيفية إزالة غبار الصحراء والرواسب واستعادة بريق وتشطيب الأسطح الفاخرة وفق بروتوكولات آمنة بنسبة 100%.</p>
         </div>

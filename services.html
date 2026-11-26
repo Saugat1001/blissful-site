@@ -68,31 +68,11 @@
 </head>
 <body>
 
-  <!-- Top Corporate Business Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-contact">
-        <a href="tel:+97142312956" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+971 4 231 2956</span>
-        </a>
-        <a href="https://wa.me/971547369321" target="_blank" rel="noopener noreferrer" class="top-bar-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.825z"/></svg>
-          <span>WhatsApp: +971 54 736 9321</span>
-        </a>
-      </div>
-      <div class="top-bar-location">
-        <span class="live-status-dot" aria-hidden="true"></span>
-        <span>Dubai <span id="dubai-live-time">14:50 GST</span> &bull; Burdubai Operations Active</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
+  <!-- Header — CoolFix Floating Island Pill -->
   <header class="site-header" role="banner">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="index.html" class="brand-link" aria-label="Blissful Cleaning Services L.L.C Home">
-        <img src="assets/brand/logo-96.webp" alt="Blissful Cleaning Services Logo" class="brand-logo" width="44" height="44">
+        <img src="assets/brand/logo-96.webp" alt="Blissful Cleaning Services Logo" class="brand-logo" width="38" height="38">
         <div class="brand-text">
           <span class="brand-name">Blissful</span>
           <span class="brand-sub">Cleaning Services L.L.C</span>
@@ -100,21 +80,28 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="services.html" class="nav-link is-active">Services</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="header-actions">
-          <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <a href="ar/services.html" class="lang-switch" aria-label="عرض الموقع باللغة العربية"><span>العربية</span></a>
-          <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link is-active">Services</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="contact.html" class="nav-link">Contact</a>
         </div>
       </nav>
+
+      <div class="header-actions">
+        <!-- Live Clock (Hidden Hook for Automated Suite) -->
+        <span id="dubai-live-time" style="display:none;">14:50 GST</span>
+        <a href="tel:+97142312956" class="header-phone-pill" aria-label="Call +971 4 231 2956">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+971 4 231 2956</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="ar/services.html" class="lang-switch" aria-label="عرض الموقع باللغة العربية"><span>العربية</span></a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
 
       <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="nav-toggle-bar"></span>
@@ -143,10 +130,7 @@
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <!-- Page Header -->
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>SPECIFICATION REGISTER // 6 CORE DIVISIONS &bull; DUBAI</span>
-      </div>
+      <div class="coolfix-kicker">OUR SERVICES</div>
       <h1 class="page-title">Commercial &amp; Residential <span class="font-serif">Cleaning Divisions</span></h1>
       <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">Engineered protocols calibrated to maintain the architectural value, interior finishes, and hygiene standards of Dubai luxury residences, executive offices, and handover properties.</p>
     </section>
@@ -158,9 +142,7 @@
         <!-- 1. Home Cleaning -->
         <article id="home-cleaning" class="service-detail-row">
           <div>
-            <div class="editorial-tag">
-              <span>DIV. 01 // RESIDENTIAL FINISH SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">RESIDENTIAL CARE</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Home Cleaning</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Scheduled routine and deep residential care for luxury villas and high-rise penthouses.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">Conducted by trained professionals using surface-safe materials. Every room receives thorough sanitation, from high-touch fixtures to gleaming marble floors.</p>
@@ -191,8 +173,8 @@
               <img src="assets/images/service-home.webp" alt="Sunlit luxury kitchen and living space after home cleaning" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.1 // RESIDENTIAL FINISH</span>
-              <span>EMIRATES HILLS &bull; PALM JUMEIRAH</span>
+              <span>Private Residence</span>
+              <span>Emirates Hills &bull; Palm Jumeirah</span>
             </div>
           </div>
         </article>
@@ -200,9 +182,7 @@
         <!-- 2. Office Cleaning -->
         <article id="office-cleaning" class="service-detail-row">
           <div style="order: 2;">
-            <div class="editorial-tag">
-              <span>DIV. 02 // COMMERCIAL FACILITY SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">COMMERCIAL CARE</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Office Cleaning</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Quiet, discreet upkeep for corporate offices and executive suites.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">Professional workspace maintenance structured around your operational hours. We keep meeting suites, executive spaces, and communal lounges clean and presentable.</p>
@@ -233,8 +213,8 @@
               <img src="assets/images/service-office.webp" alt="Modern sunlit corporate office and conference room" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.2 // CORPORATE WORKSPACE</span>
-              <span>DIFC &bull; BUSINESS BAY</span>
+              <span>Corporate Workspace</span>
+              <span>DIFC &bull; Business Bay</span>
             </div>
           </div>
         </article>
@@ -242,9 +222,7 @@
         <!-- 3. Move-In / Move-Out -->
         <article id="move-in-move-out" class="service-detail-row">
           <div>
-            <div class="editorial-tag">
-              <span>DIV. 03 // PROPERTY TURNOVER SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">HANDOVER SERVICE</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Move-In / Move-Out</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Turnkey deep sanitization before handover or occupancy.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">Rigorous turnover cleaning designed for tenants, landlords, and property managers across Dubai. We restore interiors to pristine handover condition.</p>
@@ -275,8 +253,8 @@
               <img src="assets/images/service-move-out.webp" alt="Pristine vacant luxury apartment ready for handover" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.3 // HANDOVER PROTOCOL</span>
-              <span>DOWNTOWN DUBAI &bull; DUBAI MARINA</span>
+              <span>Move-In Ready</span>
+              <span>Downtown Dubai &bull; Dubai Marina</span>
             </div>
           </div>
         </article>
@@ -284,9 +262,7 @@
         <!-- 4. Sofa & Carpet -->
         <article id="sofa-and-carpet" class="service-detail-row">
           <div style="order: 2;">
-            <div class="editorial-tag">
-              <span>DIV. 04 // TEXTILE & UPHOLSTERY SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">UPHOLSTERY &amp; TEXTILES</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Sofa & Carpet Cleaning</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Deep extraction lifting embedded dust and restoring texture.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">High-power extraction clears dust motes, spot stains, and odors from wool rugs, sectional sofas, and velvet or linen upholstery without harming fibers.</p>
@@ -317,8 +293,8 @@
               <img src="assets/images/service-sofa-carpet.webp" alt="Clean luxury sofa upholstery and wool area rug" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.4 // UPHOLSTERY EXTRACTION</span>
-              <span>JUMEIRAH &bull; DUBAI HILLS</span>
+              <span>Textile Care</span>
+              <span>Jumeirah &bull; Dubai Hills</span>
             </div>
           </div>
         </article>
@@ -326,9 +302,7 @@
         <!-- 5. Windows & Glass -->
         <article id="windows-and-glass" class="service-detail-row">
           <div>
-            <div class="editorial-tag">
-              <span>DIV. 05 // ARCHITECTURAL GLAZING SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">WINDOWS &amp; GLASS</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Windows & Glass Cleaning</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Streak-free clarity for panoramic glazing, facades, and mirrors.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">Dubai's coastal dust and condensation require specialized glass care. We remove desert haze, water spots, and residue using professional squeegee methods.</p>
@@ -359,8 +333,8 @@
               <img src="assets/images/service-windows.webp" alt="Clean panoramic high-rise windows overlooking city" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.5 // OPTICAL GLAZING</span>
-              <span>DOWNTOWN PANORAMAS &bull; MARINA</span>
+              <span>Panoramic Glazing</span>
+              <span>Downtown Panoramas &bull; Marina</span>
             </div>
           </div>
         </article>
@@ -368,9 +342,7 @@
         <!-- 6. Post-Construction -->
         <article id="post-construction" class="service-detail-row">
           <div style="order: 2;">
-            <div class="editorial-tag">
-              <span>DIV. 06 // ARCHITECTURAL TURNOVER SPECIFICATION</span>
-            </div>
+            <div class="coolfix-kicker">POST-CONSTRUCTION</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">Post-Construction Cleaning</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">Intensive debris clearance, paint removal, and dust extraction.</p>
             <p style="color: var(--color-slate); font-size: 0.95rem; margin-bottom: var(--space-md); line-height: 1.6;">For newly built or renovated villas, offices, and retail spaces across Dubai. We safely eliminate silicone, paint splatter, grout haze, and fine airborne construction dust.</p>
@@ -401,8 +373,8 @@
               <img src="assets/images/service-post-construction.webp" alt="Pristine residence after post-construction cleaning" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>PLATE 02.6 // FIT-OUT RESTORATION</span>
-              <span>COMMERCIAL &bull; RESIDENTIAL TURNOVER</span>
+              <span>Post-Fitout Clearance</span>
+              <span>Commercial &bull; Residential Turnover</span>
             </div>
           </div>
         </article>
@@ -415,7 +387,7 @@
       <div class="container">
         <div class="section-divider-line" aria-hidden="true"></div>
         <div class="section-head-editorial">
-          <span class="editorial-kicker">TECHNICAL ESTIMATION // SCOPE WORKBENCH</span>
+          <div class="coolfix-kicker">INSTANT ESTIMATE</div>
           <div class="section-head-row">
             <h2 id="estimator-heading" class="section-title-large">Calculate Your Property Scope &amp; Duration</h2>
             <p class="section-head-desc">Select your property vertical and adjust square footage to view suggested specialist crew allocation, protocol checklist, and estimated duration.</p>

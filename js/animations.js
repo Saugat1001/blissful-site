@@ -352,8 +352,8 @@ export function initAnimations() {
 
   // 10. Desktop Hero Interactive 3D Perspective Tilt & Lighting
   if (isDesktop && !isReducedMotion) {
-    const heroSection = document.querySelector('.hero-section, .coolfix-hero');
-    const heroCard = document.querySelector('.hero-visual-card, .coolfix-hero-frame');
+    const heroSection = document.querySelector('.hero-section, .coolfix-hero, .coolfix-hero-canvas');
+    const heroCard = document.querySelector('.hero-visual-card, .coolfix-hero-frame, .hero-canvas-img');
 
     if (heroSection && heroCard) {
       let currentTiltX = 0;

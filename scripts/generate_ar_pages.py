@@ -132,7 +132,7 @@ def header_ar(active_page="home"):
         <!-- Live Clock (Hidden Hook for Automated Suite) -->
         <span id="dubai-live-time" style="display:none;">14:50 GST</span>
         <a href="tel:{b['phone_landline'].replace(' ', '')}" class="header-phone-pill" aria-label="الاتصال بالهاتف">
-          <span class="live-status-dot" aria-hidden="true"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span dir="ltr">{b['phone_landline']}</span>
         </a>
         <button type="button" class="theme-toggle-btn" aria-label="تبديل الوضع">
@@ -278,28 +278,33 @@ def generate_index_ar():
     body = f"""{head}
 {header}
   <main id="main-content">
-    <!-- HERO SECTION — COOLFIX CENTERED AIRY COMPOSITION -->
-    <section class="coolfix-hero" aria-labelledby="hero-heading">
-      <div class="container coolfix-hero-inner">
-        <div class="coolfix-kicker coolfix-kicker-center">عناية معمارية وترميم تخصصي بدبي</div>
-        <h1 id="hero-heading" class="coolfix-hero-title">العناية المعمارية والترميم الفاخر &mdash; عندما تبحث عن الإتقان التام</h1>
-        <p class="coolfix-hero-lead">حلول تطهير دقيقة، جلي ومعالجة الرخام الطبيعي، وتنظيف تسليم واستلام العقارات الفاخرة للفلل الخاصة والمكاتب التنفيذية في دبي وفق بروتوكولات هندسية معتمدة.</p>
-        
-        <div class="coolfix-hero-actions">
-          <a href="contact.html" class="btn btn-primary btn-lg">
-            <span>طلب حجز خدمة</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: rotate(180deg);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-          <a href="#coolfix-services" class="btn btn-outline btn-lg">خدماتنا التخصصية</a>
-        </div>
+    <!-- IMMERSIVE COOLFIX HERO CANVAS -->
+    <section class="coolfix-hero-canvas" aria-labelledby="hero-heading">
+      <div class="hero-canvas-backdrop" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
+          <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
+          <img src="../assets/images/hero-living-room.webp" alt="تصميم داخلي لغرفة معيشة فاخرة في دبي مع أرضيات رخامية مصقولة وإضاءة بانورامية" width="1672" height="941" fetchpriority="high" class="hero-canvas-img">
+        </picture>
+        <div class="hero-canvas-tint"></div>
+      </div>
 
-        <!-- Wide Showcase Visual Frame -->
-        <div class="coolfix-hero-frame">
-          <picture>
-            <source media="(max-width: 768px)" srcset="../assets/images/hero-living-room-800.webp" type="image/webp">
-            <source media="(min-width: 769px)" srcset="../assets/images/hero-living-room-1200.webp 1200w, ../assets/images/hero-living-room-1672.webp 1672w" type="image/webp">
-            <img src="../assets/images/hero-living-room.webp" alt="تصميم داخلي لغرفة معيشة فاخرة في دبي مع أرضيات رخامية مصقولة وإضاءة بانورامية" width="1672" height="941" fetchpriority="high">
-          </picture>
+      <div class="container hero-canvas-content">
+        <h1 id="hero-heading" class="coolfix-hero-title">
+          العناية المعمارية والترميم الفاخر &mdash; عندما تبحث عن الإتقان التام.
+        </h1>
+
+        <p class="coolfix-hero-lead">
+          تطهير فائق الدقة. جلي ومعالجة الرخام الطبيعي.<br>
+          ضمان الرضا التام بنسبة 100% في كافة أنحاء دبي.
+        </p>
+
+        <div class="coolfix-hero-actions">
+          <a href="contact.html" class="btn btn-hero-primary btn-lg">
+            <span>طلب حجز خدمة</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#coolfix-services" class="btn btn-hero-frosted btn-lg">خدماتنا التخصصية</a>
         </div>
       </div>
     </section>
@@ -549,9 +554,7 @@ def generate_index_ar():
     <section class="wipe-section" aria-labelledby="wipe-heading">
       <div class="container">
         <div class="wipe-header">
-          <div class="editorial-tag" style="color: #93C5FD; justify-content: center;">
-            <span>معيار استعادة المواد والأسطح // مختبر دبي</span>
-          </div>
+          <div class="coolfix-kicker coolfix-kicker-center" style="color: #93C5FD; border-color: rgba(147, 197, 253, 0.3); background-color: rgba(147, 197, 253, 0.1);">مقارنة الفارق قبل وبعد التنظيف</div>
           <h2 id="wipe-heading">استعادة نقاء المواد وجودتها الأصلية</h2>
           <p>اسحب الفاصل للكشف عن كيفية إزالة غبار الصحراء والرواسب واستعادة بريق وتشطيب الأسطح الفاخرة وفق بروتوكولات آمنة بنسبة 100%.</p>
         </div>
@@ -904,9 +907,7 @@ def generate_services_ar():
         services_detail_markup += f"""        <!-- {idx+1}. {s['title_ar']} -->
         <article id="{s['id']}" class="service-detail-row">
           <div{order_attr_text}>
-            <div class="editorial-tag">
-              <span>القسم 0{idx+1} // مواصفة معمارية</span>
-            </div>
+            <div class="coolfix-kicker">{s['title_ar']}</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">{s['title_ar']}</h2>
             <p class="lead" style="font-size: 1.05rem; margin-bottom: var(--space-md);">{s['description_ar']}</p>
             <ul class="service-features-list" style="margin-block: var(--space-lg);">
@@ -927,7 +928,7 @@ def generate_services_ar():
               <img src="../{s['image'].replace('.webp', '-800.webp')}" alt="{s['alt_ar']}" width="800" height="500" loading="lazy">
             </div>
             <div class="plate-caption">
-              <span>لوحة 02.0{idx+1} // مواصفة التشطيب المعماري</span>
+              <span>تشطيب معماري تخصصي</span>
               <span>دبي</span>
             </div>
           </div>
@@ -942,10 +943,7 @@ def generate_services_ar():
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>سجل المواصفات المعمارية // 6 أقسام تشغيلية &bull; دبي</span>
-      </div>
+      <div class="coolfix-kicker">أقسام خدماتنا التخصصية</div>
       <h1 class="page-title">أقسام التنظيف <span class="font-serif">التجاري والسكني</span></h1>
       <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">خدمات هندسية متكاملة مصممة للحفاظ على القيمة المعمارية وجمالية الأسطح الفاخرة للفلل والشقق والمكاتب في دبي.</p>
     </section>
@@ -962,7 +960,7 @@ def generate_services_ar():
       <div class="container">
         <div class="section-divider-line" aria-hidden="true"></div>
         <div class="section-head-editorial">
-          <span class="editorial-kicker">التقدير الفني // حاسبة النطاق والوقت</span>
+          <div class="coolfix-kicker">حساب التقدير الفوري</div>
           <div class="section-head-row">
             <h2 id="estimator-heading" class="section-title-large">احسب نطاق تنظيف عقاركم والمدة التقديرية</h2>
             <p class="section-head-desc">اختر تصنيف عقاركم وحدد المساحة بالقدم المربع للاطلاع الفوري على حجم الطاقم المتخصص المقترح، والبروتوكول الفني المعتمد، والمدة الزمنية المتوقعة.</p>
@@ -1004,9 +1002,7 @@ def generate_services_ar():
           </div>
 
           <div class="estimator-results-card">
-            <div class="editorial-tag" style="margin-bottom: 0;">
-              <span style="color: #60A5FA;">التقدير الميداني الهندسي</span>
-            </div>
+            <div class="coolfix-kicker" style="margin-bottom: var(--space-xs); color: #60A5FA;">التقدير الفني الميداني</div>
             <div class="estimator-stat-grid">
               <div>
                 <div class="estimator-stat-val" id="estimator-duration">3.5 ساعات تقريباً</div>
@@ -1034,9 +1030,7 @@ def generate_services_ar():
     <!-- FAQ Section -->
     <section class="section" style="background-color: #FFFFFF; border-top: 1px solid var(--color-border); margin-top: var(--space-4xl);">
       <div class="container" style="max-width: 860px;">
-        <div class="editorial-tag">
-          <span>الأسئلة الشائعة // الاستفسارات الفنية</span>
-        </div>
+        <div class="coolfix-kicker">الأسئلة الأكثر شيوعاً</div>
         <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-2xl);">إجابات على استفساراتكم المتكررة</h2>
         <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
 {faqs_markup}
@@ -1047,9 +1041,7 @@ def generate_services_ar():
     <!-- Bottom CTA Banner -->
     <div class="container" style="padding-block: var(--space-3xl);">
       <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="حجز خدمة تنظيف">
-        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
-          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
-        </div>
+        <div class="coolfix-kicker coolfix-kicker-center" style="margin-bottom: var(--space-xs);">حجز فوري مباشر</div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
         <p style="color: #CBD5E1;">فريقنا في بر دبي مستعد للإجابة على كافة متطلباتكم والتنسيق الفوري لمساحتكم.</p>
         <div class="cta-banner-actions">
@@ -1085,10 +1077,7 @@ def generate_about_ar():
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <!-- About Hero -->
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>الملف المؤسسي // كيان تجاري مرخص &bull; دبي</span>
-      </div>
+      <div class="coolfix-kicker">عن بليسفول</div>
       <h1 class="page-title">عن بليسفول <span class="font-serif">لخدمات التنظيف ذ.م.م</span></h1>
       <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">تقدم بليسفول لخدمات التنظيف ذ.م.م (Blissful Cleaning Services L.L.C) مستويات متفوقة من النظافة الهادئة والمشرقة للفلل والشقق السكنية الفاخرة والمكاتب التنفيذية في إمارة دبي.</p>
     </section>
@@ -1107,9 +1096,7 @@ def generate_about_ar():
         </div>
 
         <div class="dossier-card">
-          <div class="editorial-tag">
-            <span>المواصفة المؤسسية والترخيص // دائرة الاقتصاد بدبي</span>
-          </div>
+          <div class="coolfix-kicker">المقر الرئيسي</div>
           <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-sm);">موقع استراتيجي في قلب بر دبي</h2>
           <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-md);">يقع مقرنا الرئيسي في مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56، بجوار أنصار جاليري في منطقة بر دبي / الكرامة. يتيح لنا هذا الموقع الاستراتيجي انطلاقاً منظماً وسريعاً لكافة المناطق والأحياء في إمارة دبي.</p>
           <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-lg);">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
@@ -1134,9 +1121,7 @@ def generate_about_ar():
       <div class="container">
         <div class="section-head">
           <div class="section-head-content">
-            <div class="editorial-tag">
-              <span>ركائز العمل والالتزام // الميثاق التشغيلي</span>
-            </div>
+            <div class="coolfix-kicker">معاييرنا الثابتة</div>
             <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink);">معاييرنا الثابتة في كل زيارة</h2>
             <p style="color: var(--color-slate);">نلتزم بالوضوح والانضباط والجودة الملموسة دون أي مبالغات تسويقية.</p>
           </div>
@@ -1144,22 +1129,22 @@ def generate_about_ar():
 
         <div class="trust-facts-grid">
           <div class="trust-fact-card">
-            <span class="trust-fact-code">مبدأ 01 // سلامة الخامات</span>
+            <span class="trust-fact-code">01 &bull; مواد آمنة ومعتمدة</span>
             <h3>مواد آمنة ومعتمدة</h3>
             <p>نستخدم تركيبات منظفة خالية من المواد الكاوية الضارة، مخصصة لحماية الرخام الإيطالي، والأخشاب الطبيعية، والمعادن المصقولة.</p>
           </div>
           <div class="trust-fact-card">
-            <span class="trust-fact-code">مبدأ 02 // الانضباط</span>
+            <span class="trust-fact-code">02 &bull; انضباط في المواعيد</span>
             <h3>انضباط والتزام بالمواعيد</h3>
             <p>جدولة مرنة تناسب أوقاتكم مع تأكيد مسبق للوصول والانتهاء في الوقت المحدد دون تعطيل لجدول أعمالكم.</p>
           </div>
           <div class="trust-fact-card">
-            <span class="trust-fact-code">مبدأ 03 // المهنية</span>
+            <span class="trust-fact-code">03 &bull; فريق محترف</span>
             <h3>فريق محترف وموثوق</h3>
             <p>طاقم مؤهل تم تدريبه على أعلى معايير اللباقة وحفظ الخصوصية والتعامل الاحترافي مع تفاصيل الممتلكات.</p>
           </div>
           <div class="trust-fact-card">
-            <span class="trust-fact-code">مبدأ 04 // الجودة الميدانية</span>
+            <span class="trust-fact-code">04 &bull; فحص وتسليم</span>
             <h3>معاينة مشتركة قبل الانصراف</h3>
             <p>مراجعة دقيقة لكافة الأعمال المنجزة لضمان استيفاء كافة المواصفات المتفق عليها قبل مغادرة الموقع.</p>
           </div>
@@ -1170,9 +1155,7 @@ def generate_about_ar():
     <!-- Bottom CTA -->
     <div class="container" style="padding-block: var(--space-3xl);">
       <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="تواصل معنا">
-        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
-          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
-        </div>
+        <div class="coolfix-kicker coolfix-kicker-center" style="margin-bottom: var(--space-xs);">حجز مباشر وتأكيد فوري</div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
         <p style="color: #CBD5E1;">تفضلوا بالتواصل مع مكتبنا في بر دبي أو مراسلتنا مباشرة عبر واتساب.</p>
         <div class="cta-banner-actions">
@@ -1204,15 +1187,15 @@ def generate_gallery_ar():
     header = header_ar("gallery")
 
     gallery_items = [
-        ("../assets/images/hero-living-room-800.webp", "غرفة معيشة مضيئة في دبي بأرضيات رخامية ناصعة", "لوحة 01.1 // تشطيب صالات الاستقبال", "وسط مدينة دبي"),
-        ("../assets/images/service-home-800.webp", "مطبخ عصري أنيق بأسطح براقة خالية من الشوائب", "لوحة 01.2 // تلميع رخام المطابخ", "تلال الإمارات"),
-        ("../assets/images/service-office-800.webp", "قاعة اجتماعات تنفيذية جاهزة للعمل والاستقبال", "لوحة 01.3 // قاعات ومكاتب تنفيذية", "مركز دبي المالي (DIFC)"),
-        ("../assets/images/service-move-out-800.webp", "شقة سكنية فاخرة جاهزة للتسليم والانتقال الفوري", "لوحة 01.4 // جاهزية تسليم العقارات", "دبي مارينا"),
-        ("../assets/images/service-sofa-carpet-800.webp", "مفروشات وسجاد بعد الاستخلاص العميق والتنقية", "لوحة 01.5 // استخلاص الأقمشة والسجاد", "نخلة جميرا"),
-        ("../assets/images/service-windows-800.webp", "واجهات زجاجية كريستالية تطل على أفق مدينة دبي", "لوحة 01.6 // تنظيف الواجهات الزجاجية", "الخليج التجاري"),
-        ("../assets/images/service-post-construction-800.webp", "مساحة بعد إتمام أعمال التنظيف لما بعد البناء", "لوحة 01.7 // إزالة مخلفات البناء الدقيقة", "سيتي ووك"),
-        ("../assets/images/about-company-800.webp", "صالة الاستقبال ومركز العمليات في بر دبي", "لوحة 01.8 // مركز العمليات ببر دبي", "مبنى الهمسة أ"),
-        ("../assets/images/texture-water-light-800.webp", "تأثيرات انعكاس الضوء والماء على الأسطح النظيفة", "لوحة 01.9 // نقاء انعكاس الضوء والرخام", "بريق الأسطح")
+        ("../assets/images/hero-living-room-800.webp", "غرفة معيشة مضيئة في دبي بأرضيات رخامية ناصعة", "صالات الاستقبال والرخام", "وسط مدينة دبي"),
+        ("../assets/images/service-home-800.webp", "مطبخ عصري أنيق بأسطح براقة خالية من الشوائب", "تلميع رخام المطابخ", "تلال الإمارات"),
+        ("../assets/images/service-office-800.webp", "قاعة اجتماعات تنفيذية جاهزة للعمل والاستقبال", "قاعات ومكاتب تنفيذية", "مركز دبي المالي (DIFC)"),
+        ("../assets/images/service-move-out-800.webp", "شقة سكنية فاخرة جاهزة للتسليم والانتقال الفوري", "جاهزية تسليم العقارات", "دبي مارينا"),
+        ("../assets/images/service-sofa-carpet-800.webp", "مفروشات وسجاد بعد الاستخلاص العميق والتنقية", "استخلاص الأقمشة والسجاد", "نخلة جميرا"),
+        ("../assets/images/service-windows-800.webp", "واجهات زجاجية كريستالية تطل على أفق مدينة دبي", "تنظيف الواجهات الزجاجية", "الخليج التجاري"),
+        ("../assets/images/service-post-construction-800.webp", "مساحة بعد إتمام أعمال التنظيف لما بعد البناء", "تنظيف ما بعد البناء والتشطيب", "سيتي ووك"),
+        ("../assets/images/about-company-800.webp", "صالة الاستقبال ومركز العمليات في بر دبي", "المقر الرئيسي في بر دبي", "مبنى الهمسة أ"),
+        ("../assets/images/texture-water-light-800.webp", "تأثيرات انعكاس الضوء والماء على الأسطح النظيفة", "بريق الرخام الطبيعي", "بريق الأسطح")
     ]
 
     gallery_markup = "".join([f"""        <div class="gallery-plate-item gallery-item">
@@ -1229,10 +1212,7 @@ def generate_gallery_ar():
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>أرشيف التشطيب المعماري // دليل المعايير البصرية &bull; دبي</span>
-      </div>
+      <div class="coolfix-kicker">معرض المشاريع والتشطيب</div>
       <h1 class="page-title">معرض معايير <span class="font-serif">وتشطيب المساحات</span></h1>
       <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">نتائج ملموسة تعكس دقة المعايير في الفلل والشقق والمقرات التنفيذية في إمارة دبي.</p>
 
@@ -1252,9 +1232,7 @@ def generate_gallery_ar():
     <!-- Bottom CTA -->
     <div class="container" style="padding-block: var(--space-3xl);">
       <aside class="cta-banner" style="background: #0E131F; border: 1px solid rgba(255, 255, 255, 0.12);" aria-label="طلب خدمة">
-        <div class="editorial-tag" style="margin-bottom: var(--space-xs);">
-          <span style="color: #60A5FA;">حجز مباشر // تأكيد فوري</span>
-        </div>
+        <div class="coolfix-kicker coolfix-kicker-center" style="margin-bottom: var(--space-xs);">حجز فوري مباشر</div>
         <h2>احجز موعد التنظيف لمساحتكم في دبي</h2>
         <p style="color: #CBD5E1;">احجز جلسة تنظيف مخصصة أو تواصل مع فريقنا في بر دبي اليوم.</p>
         <div class="cta-banner-actions">
@@ -1289,10 +1267,7 @@ def generate_contact_ar():
 {header}
   <main id="main-content" style="padding-top: var(--space-3xl);">
     <section class="container page-header">
-      <div class="editorial-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>مكتب العمليات واللوجستيات // بر دبي &bull; 25.2474&deg; N, 55.3047&deg; E</span>
-      </div>
+      <div class="coolfix-kicker">اتصل بنا</div>
       <h1 class="page-title">طلب تقدير مجاني <span class="font-serif">وتواصل مباشر</span></h1>
       <p class="lead" style="max-width: 760px; color: var(--color-slate); font-size: 1.125rem; line-height: 1.6;">حدد تفاصيل المساحة المطلوبة لإنشاء رسالة استفسار مسبقة الإعداد عبر واتساب، أو تفضل بالاتصال بمقرنا الرئيسي مباشرة.</p>
     </section>
@@ -1302,16 +1277,14 @@ def generate_contact_ar():
         <!-- Direct Contacts & Office Map Link -->
         <div>
           <div class="contact-info-card" style="margin-bottom: var(--space-xl);">
-            <div class="editorial-tag">
-              <span>الملف المكتبي واللوجستي // بر دبي والكرامة</span>
-            </div>
+            <div class="coolfix-kicker">مقر بر دبي</div>
             <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-lg);">بيانات المقر الرئيسي</h2>
             
             <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">العنوان الفعلي والإحداثيات:</strong>
+                  <strong style="font-family: var(--font-arabic), sans-serif; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">عنوان المقر الرئيسي:</strong>
                   مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56<br>
                   بجوار أنصار جاليري، بر دبي / الكرامة<br>
                   دبي، الإمارات العربية المتحدة
@@ -1329,17 +1302,17 @@ def generate_contact_ar():
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 1.72 12.84 12.84 0 0 0 0.7 2.81 2 2 0 0 1 -0.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11 -0.45 12.84 12.84 0 0 0 2.81 0.7A2 2 0 0 1 22 16.92z"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">أرقام الهاتف المباشرة:</strong>
-                  <a href="tel:+97142312956" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;" dir="ltr">+971 4 231 2956</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(الهاتف المكتبي)</span><br>
-                  <a href="tel:+971547369321" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;" dir="ltr">+971 54 736 9321</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(هاتف متحرك وواتساب)</span>
+                  <strong style="font-family: var(--font-arabic), sans-serif; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">أرقام الهاتف المباشرة:</strong>
+                  <a href="tel:+97142312956" style="color: var(--color-ink); font-weight: 600;" dir="ltr">+971 4 231 2956</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(الهاتف المكتبي)</span><br>
+                  <a href="tel:+971547369321" style="color: var(--color-ink); font-weight: 600;" dir="ltr">+971 54 736 9321</a> <span style="font-size: 0.8125rem; color: var(--color-slate);">(هاتف متحرك وواتساب)</span>
                 </div>
               </div>
 
               <div class="footer-contact-item" style="color: var(--color-ink);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink: 0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <div style="font-size: 0.9375rem; line-height: 1.5;">
-                  <strong style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">البريد الإلكتروني للعمليات:</strong>
-                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-family: var(--font-mono); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
+                  <strong style="font-family: var(--font-arabic), sans-serif; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate); display: block; margin-bottom: 0.2rem;">البريد الإلكتروني الرسمي:</strong>
+                  <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -1349,7 +1322,7 @@ def generate_contact_ar():
           <div class="stamp-container" style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); margin-top: 0;">
             <img src="../assets/brand/stamp.png" alt="ختم شركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="84" height="84" loading="lazy">
             <div>
-              <div style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">الاعتماد التجاري</div>
+              <div style="font-family: var(--font-arabic), sans-serif; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">الاعتماد التجاري</div>
               <div style="font-weight: 700; color: var(--color-ink); font-size: 0.9375rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
               <div style="font-size: 0.8125rem; color: var(--color-slate);">كيان تجاري مرخص ومسجل في إمارة دبي، دولة الإمارات.</div>
             </div>
@@ -1358,9 +1331,7 @@ def generate_contact_ar():
 
         <!-- Quote Form -->
         <div class="quote-card">
-          <div class="editorial-tag">
-            <span>المواصفة الإلكترونية // توجيه مباشر</span>
-          </div>
+          <div class="coolfix-kicker">طلب تقدير مجاني</div>
           <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-ink); margin-bottom: var(--space-xs);">إرسال طلب تقدير</h2>
           <p style="font-size: 0.9375rem; color: var(--color-slate); margin-bottom: var(--space-xl); line-height: 1.5;">حدد تفاصيل الخدمة؛ الضغط على الإرسال يفتح محادثة واتساب مع رسالة جاهزة تتضمن كافة البيانات.</p>
 
@@ -1495,13 +1466,10 @@ def generate_404_ar():
 
   <main id="main-content" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; padding-block: var(--space-4xl);">
     <div class="container text-center" style="max-width: 640px; text-align: center;">
-      <div class="editorial-meta" style="justify-content: center; margin-bottom: var(--space-sm);">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>رمز الخطأ // 404 &bull; الصفحة غير موجودة</span>
-      </div>
-      <h1 style="font-family: var(--font-display); font-size: clamp(4rem, 8vw, 7rem); font-weight: 400; line-height: 1; margin-bottom: var(--space-xs); color: var(--color-ink);">404</h1>
-      <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: var(--space-xs); color: var(--color-primary);"><span class="font-serif">الصفحة غير موجودة في السجل</span></h2>
-      <p style="color: var(--color-slate); font-size: 1rem; max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-2xl); line-height: 1.6;">لم نتمكن من العثور على الصفحة المطلوبة، ربما تم تغيير مسارها أو نقلها. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا مباشرة.</p>
+      <div class="coolfix-kicker coolfix-kicker-center" style="margin-bottom: var(--space-md);">الصفحة غير موجودة</div>
+      <h1 style="font-family: var(--font-display); font-size: clamp(4rem, 8vw, 7rem); font-weight: 700; line-height: 1; margin-bottom: var(--space-xs); color: var(--color-ink);">404</h1>
+      <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: var(--space-xs); color: var(--color-ink);">الصفحة غير موجودة</h2>
+      <p style="color: var(--color-slate); font-size: 1rem; max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-2xl); line-height: 1.6;">لم نتمكن من العثور على الصفحة المطلوبة، ربما تم تغيير مسارها أو نقلها. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا مباشرة عبر واتساب.</p>
       
       <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
         <a href="index.html" class="btn btn-primary btn-md">العودة للرئيسية</a>
