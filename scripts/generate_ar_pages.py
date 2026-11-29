@@ -190,11 +190,6 @@ def footer_ar():
             </div>
           </div>
           <p>بليسفول لخدمات التنظيف ذ.م.م<br>خدمات تنظيف احترافية للمساحات السكنية والتجارية في إمارة دبي، دولة الإمارات العربية المتحدة.</p>
-
-          <div class="stamp-container">
-            <img src="../assets/brand/stamp.png" alt="الختم الرسمي لشركة بليسفول لخدمات التنظيف" class="stamp-img" width="130" height="130" loading="lazy">
-            <span class="stamp-caption">كيان تجاري مرخص رسمياً بدبي</span>
-          </div>
         </div>
 
         <div>
@@ -1099,19 +1094,7 @@ def generate_about_ar():
           <div class="coolfix-kicker">المقر الرئيسي</div>
           <h2 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-ink); margin-bottom: var(--space-sm);">موقع استراتيجي في قلب بر دبي</h2>
           <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-md);">يقع مقرنا الرئيسي في مبنى الهمسة أ (برج المكاتب)، الطابق الثالث، مكتب 56، بجوار أنصار جاليري في منطقة بر دبي / الكرامة. يتيح لنا هذا الموقع الاستراتيجي انطلاقاً منظماً وسريعاً لكافة المناطق والأحياء في إمارة دبي.</p>
-          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: var(--space-lg);">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
-
-          <!-- Company Stamp Presentation -->
-          <div style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs);">
-            <div class="stamp-container" style="margin: 0; background: none; border: none; padding: 0;">
-              <img src="../assets/brand/stamp.png" alt="الختم الرسمي لشركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="90" height="90" loading="lazy">
-            </div>
-            <div>
-              <div style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.25rem;">سجل المنشأة المعتمد</div>
-              <div style="font-weight: 700; color: var(--color-ink); font-size: 1rem; margin-bottom: 0.2rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
-              <div style="font-size: 0.8125rem; color: var(--color-slate); line-height: 1.5;">امتثال قانوني وتجاري كامل وفق ضوابط واشتراطات دائرة الاقتصاد والسياحة في حكومة دبي.</div>
-            </div>
-          </div>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0;">نعتز بتوفير قنوات اتصال نشطة وشفافة باللغتين العربية والإنجليزية، والالتزام بمواعيد دقيقة وبروتوكولات تنظيف تراعي سلامة الرخام الطبيعي، والمفروشات الفاخرة، والواجهات الزجاجية المعمارية.</p>
         </div>
       </div>
     </section>
@@ -1315,16 +1298,6 @@ def generate_contact_ar():
                   <a href="mailto:info.blissfulcleaningsrv@gmail.com" style="color: var(--color-ink); font-weight: 600;">info.blissfulcleaningsrv@gmail.com</a>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Official Stamp Placement -->
-          <div class="stamp-container" style="background-color: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding: var(--space-lg); display: flex; align-items: center; gap: var(--space-md); margin-top: 0;">
-            <img src="../assets/brand/stamp.png" alt="ختم شركة بليسفول لخدمات التنظيف ذ.م.م" class="stamp-img" width="84" height="84" loading="lazy">
-            <div>
-              <div style="font-family: var(--font-arabic), sans-serif; font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.2rem;">الاعتماد التجاري</div>
-              <div style="font-weight: 700; color: var(--color-ink); font-size: 0.9375rem;">شركة ذات مسؤولية محدودة مرخصة بدبي</div>
-              <div style="font-size: 0.8125rem; color: var(--color-slate);">كيان تجاري مرخص ومسجل في إمارة دبي، دولة الإمارات.</div>
             </div>
           </div>
         </div>
