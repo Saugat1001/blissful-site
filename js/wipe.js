@@ -1,6 +1,6 @@
 /**
  * Blissful Cleaning Services L.L.C — Architectural Horizon Wipe Reveal
- * Crafted with GSAP ScrollTrigger + Dual Interactive Drag & Touch
+ * Dual Interactive Drag & Touch + Seamless Viewport Scrubbing
  */
 
 export function initWipe() {
@@ -24,6 +24,8 @@ export function initWipe() {
   }
 
   let currentPercent = 50;
+  let userHasInteracted = false;
+  let isDragging = false;
 
   function updateWipe(percent) {
     const clamped = Math.max(0, Math.min(100, percent));
@@ -31,13 +33,13 @@ export function initWipe() {
 
     if (isRTL) {
       cleanLayer.style.clipPath = `polygon(${clamped}% 0, 100% 0, 100% 100%, ${clamped}% 100%)`;
-      divider.style.left = `${clamped}%`;
     } else {
       cleanLayer.style.clipPath = `polygon(0 0, ${clamped}% 0, ${clamped}% 100%, 0 100%)`;
-      divider.style.left = `${clamped}%`;
     }
 
+    divider.style.left = `${clamped}%`;
     if (handle) {
+      handle.style.left = `${clamped}%`;
       handle.setAttribute('aria-valuenow', Math.round(clamped));
     }
 
@@ -50,68 +52,90 @@ export function initWipe() {
   // 1. Initial position: 50%
   updateWipe(50);
 
-  // 2. GSAP ScrollTrigger Scrubbing
+  // 2. Interactive Manual Drag & Touch & Click-to-Move
+  function getPercentFromEvent(e) {
+    const rect = wipeStage.getBoundingClientRect();
+    const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+    const x = clientX - rect.left;
+    return (x / rect.width) * 100;
+  }
+
+  function onPointerDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+
+    isDragging = true;
+    userHasInteracted = true;
+    wipeStage.classList.add('is-dragging');
+
+    try {
+      wipeStage.setPointerCapture(e.pointerId);
+    } catch (_) {}
+
+    const percent = getPercentFromEvent(e);
+    updateWipe(percent);
+    e.preventDefault();
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging) return;
+    const percent = getPercentFromEvent(e);
+    updateWipe(percent);
+    e.preventDefault();
+  }
+
+  function onPointerUp(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    wipeStage.classList.remove('is-dragging');
+
+    try {
+      if (wipeStage.hasPointerCapture(e.pointerId)) {
+        wipeStage.releasePointerCapture(e.pointerId);
+      }
+    } catch (_) {}
+  }
+
+  wipeStage.addEventListener('pointerdown', onPointerDown);
+  wipeStage.addEventListener('pointermove', onPointerMove);
+  wipeStage.addEventListener('pointerup', onPointerUp);
+  wipeStage.addEventListener('pointercancel', onPointerUp);
+
+  // 3. GSAP Scroll-Triggered Preview / Scrubbing
+  // Only scrubs if the user has NOT manually dragged/clicked yet
   if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined' && wipeSection) {
     window.gsap.registerPlugin(window.ScrollTrigger);
 
     window.ScrollTrigger.create({
       trigger: wipeSection,
-      start: 'top top',
-      end: '+=130%',
-      pin: true,
-      pinSpacing: true,
-      scrub: 0.6,
+      start: 'top 75%',
+      end: 'bottom 25%',
+      scrub: 0.5,
       onUpdate: (self) => {
-        if (!isDragging) {
-          // Map scroll progress 0 -> 1 to percentage 10% -> 90%
-          const target = isRTL ? (90 - self.progress * 80) : (10 + self.progress * 80);
+        if (!userHasInteracted && !isDragging) {
+          const target = isRTL ? (75 - self.progress * 50) : (25 + self.progress * 50);
           updateWipe(target);
         }
       }
     });
   }
 
-  // 3. Interactive Manual Drag & Touch
-  let isDragging = false;
-
-  function onPointerDown(e) {
-    isDragging = true;
-    wipeStage.classList.add('is-dragging');
-    window.addEventListener('pointermove', onPointerMove, { passive: false });
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-  }
-
-  function onPointerMove(e) {
-    if (!isDragging) return;
-    if (e.cancelable) e.preventDefault();
-    const rect = wipeStage.getBoundingClientRect();
-    const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-    const x = clientX - rect.left;
-    const percent = (x / rect.width) * 100;
-    updateWipe(percent);
-  }
-
-  function onPointerUp() {
-    isDragging = false;
-    wipeStage.classList.remove('is-dragging');
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerup', onPointerUp);
-    window.removeEventListener('pointercancel', onPointerUp);
-  }
-
-  wipeStage.addEventListener('pointerdown', onPointerDown);
-
   // 4. Keyboard Accessibility
   if (handle) {
     handle.addEventListener('keydown', (e) => {
-      let step = 5;
+      userHasInteracted = true;
+      const step = 5;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         updateWipe(currentPercent - step);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         updateWipe(currentPercent + step);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        updateWipe(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        updateWipe(100);
       }
     });
   }
