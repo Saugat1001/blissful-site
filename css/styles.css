@@ -2808,6 +2808,7 @@ html[dir="rtl"] .standard-protocol-box {
 }
 
 @media (max-width: 960px) {
+
   .flagship-service-row,
   .flagship-service-row.is-reversed {
     grid-template-columns: 1fr;
@@ -3400,7 +3401,7 @@ html[dir="rtl"] .standard-protocol-box {
   position: relative;
   background-color: #0A0F1D;
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 80px 80px;
   color: #FFFFFF;
   padding-block: var(--space-4xl);

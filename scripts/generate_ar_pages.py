@@ -562,22 +562,22 @@ def generate_index_ar():
         <div class="wipe-stage-wrapper" role="region" aria-label="مقارنة بصرية توضح الفارق قبل وبعد التنظيف">
           <div class="wipe-percent-readout">[ نسبة الاستعادة: 50% ]</div>
 
-          <!-- Dusty Room Base Layer -->
+          <!-- Soiled Lobby Base Layer -->
           <div class="wipe-layer wipe-layer-dirty">
             <picture>
-              <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile-dirty.webp" type="image/webp">
-              <img src="../assets/images/living-room-dirty.webp" alt="غرفة معيشة تغطيها طبقة من غبار الصحراء قبل التنظيف الاحترافي" width="1672" height="941" loading="lazy">
+              <source media="(max-width: 640px)" srcset="../assets/images/lobby-dirty-640.webp" type="image/webp">
+              <img src="../assets/images/lobby-dirty.webp" alt="بهو استقبال فندقي فاخر قبل المعالجة مع اتساخ الأرضيات والرواسب السطحية" width="1024" height="576" loading="lazy">
             </picture>
-            <div class="wipe-label wipe-label-dirty">حالة 01 // رواسب وغبار صحراوي</div>
+            <div class="wipe-label wipe-label-dirty">قبل &bull; أسطح ورواسب غير معالجة</div>
           </div>
 
-          <!-- Pristine Room Clean Layer (Clipped via Scroll & Drag) -->
+          <!-- Pristine Restored Lobby Layer (Clipped via Scroll & Drag) -->
           <div class="wipe-layer wipe-layer-clean">
             <picture>
-              <source media="(max-width: 640px)" srcset="../assets/images/hero-mobile.webp" type="image/webp">
-              <img src="../assets/images/hero-living-room.webp" alt="غرفة معيشة فاخرة ذات أرضيات رخامية متألقة بعد إتمام التنظيف" width="1672" height="941" loading="lazy">
+              <source media="(max-width: 640px)" srcset="../assets/images/lobby-clean-640.webp" type="image/webp">
+              <img src="../assets/images/lobby-clean.webp" alt="بهو استقبال فندقي فاخر برخام مصقول ناصع وأسطح متألقة بعد الاستعادة" width="1024" height="576" loading="lazy">
             </picture>
-            <div class="wipe-label wipe-label-clean">حالة 02 // بريق كريستالي مستعاد</div>
+            <div class="wipe-label wipe-label-clean">بعد &bull; استعادة اللمعان الفاخر</div>
           </div>
 
           <!-- Divider & Metallic Drag Handle -->
