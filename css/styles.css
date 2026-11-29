@@ -2274,13 +2274,29 @@ select.form-control {
 [data-theme="dark"] .service-card,
 [data-theme="dark"] .service-detail-row,
 [data-theme="dark"] .dossier-card,
+[data-theme="dark"] .dossier-cell,
 [data-theme="dark"] .trust-fact-card,
 [data-theme="dark"] .contact-info-card,
+[data-theme="dark"] .quote-card,
 [data-theme="dark"] .form-card,
 [data-theme="dark"] .gallery-item,
-[data-theme="dark"] .gallery-modal-content {
+[data-theme="dark"] .gallery-plate-item,
+[data-theme="dark"] .gallery-modal-content,
+[data-theme="dark"] .services-visual-sticky {
   background-color: #0E1526;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .hero-service-pill {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .hero-service-pill:hover {
+  background-color: #131C31;
+  border-color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 [data-theme="dark"] .btn-outline {
@@ -3360,7 +3376,7 @@ html[dir="rtl"] .standard-protocol-box {
   grid-template-columns: 1.15fr 0.85fr;
   gap: var(--space-3xl);
   align-items: center;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   padding: var(--space-3xl);
@@ -3418,7 +3434,7 @@ html[dir="rtl"] .standard-protocol-box {
 }
 
 .contact-info-card {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   padding: var(--space-2xl);
@@ -3426,7 +3442,7 @@ html[dir="rtl"] .standard-protocol-box {
 }
 
 .quote-card {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   padding: var(--space-2xl);
@@ -3797,7 +3813,7 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .dossier-card {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   padding: var(--space-2xl);
@@ -3816,7 +3832,7 @@ html[dir="rtl"] .estimator-type-btn {
 }
 
 .dossier-cell {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   padding: 0.85rem 1rem;
 }
 
@@ -3864,7 +3880,7 @@ html[dir="rtl"] .estimator-type-btn {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   overflow: hidden;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -4079,7 +4095,7 @@ html[dir="rtl"] .estimator-type-btn {
 /* Advantages Section (Title & Avatar stack left, Giant Typographic stats right) */
 .coolfix-advantages-section {
   padding-block: var(--space-4xl);
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
 }
 
 .coolfix-advantages-grid {
@@ -4197,7 +4213,7 @@ html[dir="rtl"] .estimator-type-btn {
 .services-visual-sticky {
   position: sticky;
   top: 6.5rem;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 24px;
   overflow: hidden;
@@ -4374,7 +4390,7 @@ html[dir="rtl"] .estimator-type-btn {
   padding: 0.35rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   color: var(--color-ink-secondary);
@@ -4385,7 +4401,7 @@ html[dir="rtl"] .estimator-type-btn {
    ============================================================================== */
 .coolfix-steps-section {
   padding-block: var(--space-5xl);
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
 }
 
 .coolfix-steps-deck {
@@ -4460,7 +4476,7 @@ html[dir="rtl"] .estimator-type-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-ink);
 }

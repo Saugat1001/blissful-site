@@ -1428,13 +1428,29 @@ select.form-control {
 [data-theme="dark"] .service-card,
 [data-theme="dark"] .service-detail-row,
 [data-theme="dark"] .dossier-card,
+[data-theme="dark"] .dossier-cell,
 [data-theme="dark"] .trust-fact-card,
 [data-theme="dark"] .contact-info-card,
+[data-theme="dark"] .quote-card,
 [data-theme="dark"] .form-card,
 [data-theme="dark"] .gallery-item,
-[data-theme="dark"] .gallery-modal-content {
+[data-theme="dark"] .gallery-plate-item,
+[data-theme="dark"] .gallery-modal-content,
+[data-theme="dark"] .services-visual-sticky {
   background-color: #0E1526;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .hero-service-pill {
+  background-color: #0E1526;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .hero-service-pill:hover {
+  background-color: #131C31;
+  border-color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 [data-theme="dark"] .btn-outline {
