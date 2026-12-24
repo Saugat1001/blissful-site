@@ -1888,6 +1888,11 @@ html[dir="rtl"] .estimator-type-btn {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
   }
+
+  .services-visual-sticky {
+    position: static;
+    top: auto;
+  }
 }
 
 /* Sticky Visual Card */
