@@ -1,7 +1,0 @@
-{
-  "devDependencies": {
-    "lighthouse": "^13.6.0",
-    "puppeteer-core": "^25.18.1",
-    "serve": "^14.2.8"
-  }
-}
